@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T08:01-08:00",
+ "updated": "2026-11-28T08:25-08:00",
  "date": "2026-11-28",
  "date_line": "Saturday · November 28 2026",
  "weather": {
@@ -94,7 +94,7 @@
    "kind": "world",
    "label": "WORLD",
    "title": "Millions of Children Are Losing Food Stamps",
-   "href": "https://www.nytimes.com/2026/11/28/us/politics/millions-of-children-are-losing-food-stamps.html",
+   "href": "https://www.nytimes.com/2026/11/28/us/politics/snap-cuts-children-trump.html",
    "source": "NYT"
   },
   {
@@ -108,14 +108,14 @@
    "kind": "world",
    "label": "WORLD",
    "title": "Freed From a Notorious Syrian Prison, but Still Trapped by Its Terror",
-   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/freed-from-a-notorious-syrian-prison-but-still-trapped-by-its-terror.html",
+   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/syria-sednaya-prison-survivor.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
    "title": "Millions of Children Are Losing Food Stamps",
-   "href": "https://www.nytimes.com/2026/11/28/us/politics/millions-of-children-are-losing-food-stamps.html",
+   "href": "https://www.nytimes.com/2026/11/28/us/politics/snap-cuts-children-trump.html",
    "source": "NYT"
   },
   {
@@ -125,7 +125,7 @@
   },
   {
    "title": "Freed From a Notorious Syrian Prison, but Still Trapped by Its Terror",
-   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/freed-from-a-notorious-syrian-prison-but-still-trapped-by-its-terror.html",
+   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/syria-sednaya-prison-survivor.html",
    "source": "NYT"
   },
   {
@@ -187,9 +187,7 @@
    "href": "https://track.4px.com/"
   }
  ],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
