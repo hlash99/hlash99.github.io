@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-27T19:26-08:00",
- "date": "2026-11-27",
- "date_line": "Friday · November 27 2026",
+ "updated": "2026-11-28T08:25-08:00",
+ "date": "2026-11-28",
+ "date_line": "Saturday · November 28 2026",
  "weather": {
-  "high": 67,
-  "low": 51,
+  "high": 70,
+  "low": 53,
   "icon": "partly",
   "summary": "Partly sunny"
  },
@@ -13,11 +13,11 @@
   "price": "358.54",
   "change_pct": "+0.83%",
   "dir": "up",
-  "session": "Close",
+  "session": "Close Fri",
   "after": {
    "label": "After hours",
-   "price": "358.99",
-   "change_pct": "+0.13%",
+   "price": "359.25",
+   "change_pct": "+0.20%",
    "dir": "up"
   }
  },
