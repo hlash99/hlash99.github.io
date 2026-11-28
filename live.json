@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T06:15-08:00",
+ "updated": "2026-11-28T08:01-08:00",
  "date": "2026-11-28",
  "date_line": "Saturday · November 28 2026",
  "weather": {
@@ -187,7 +187,9 @@
    "href": "https://track.4px.com/"
   }
  ],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
