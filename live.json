@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28T08:25-08:00",
+ "updated": "2026-11-28T13:47-08:00",
  "date": "2026-11-28",
  "date_line": "Saturday · November 28 2026",
  "weather": {
-  "high": 69,
+  "high": 71,
   "low": 51,
-  "summary": "Partly Sunny",
+  "summary": "Mostly Sunny",
   "icon": "partly"
  },
  "stock": {
@@ -75,7 +75,7 @@
   {
    "kind": "parcel",
    "label": "SONY MZ-RH1",
-   "title": "South Montebello, Parcel departed from facility · Nov 27",
+   "title": "Fremont, Parcel received by destination facility · Nov 27",
    "href": "https://track.4px.com/",
    "source": "4PX",
    "stat": "In transit",
@@ -91,9 +91,9 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Millions of Children Are Losing Food Stamps",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump’s SNAP Cuts Are Costing Millions of Children Food Stamps",
    "href": "https://www.nytimes.com/2026/11/28/us/politics/snap-cuts-children-trump.html",
    "source": "NYT"
   },
@@ -107,14 +107,14 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Freed From a Notorious Syrian Prison, but Still Trapped by Its Terror",
-   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/syria-sednaya-prison-survivor.html",
+   "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
+   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Millions of Children Are Losing Food Stamps",
+   "title": "Trump’s SNAP Cuts Are Costing Millions of Children Food Stamps",
    "href": "https://www.nytimes.com/2026/11/28/us/politics/snap-cuts-children-trump.html",
    "source": "NYT"
   },
@@ -124,13 +124,13 @@
    "source": "NYT"
   },
   {
-   "title": "Freed From a Notorious Syrian Prison, but Still Trapped by Its Terror",
-   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/syria-sednaya-prison-survivor.html",
+   "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
+   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
    "source": "NYT"
   },
   {
-   "title": "My Balloon Training for the Macy’s Thanksgiving Day Parade",
-   "href": "https://www.nytimes.com/2026/11/25/podcasts/the-daily/dont-let-go-my-balloon-training-for-the-macys-thanksgiving-day-parade.html",
+   "title": "Black Friday Shoppers Spend Big on Tech Despite Tight Budgets",
+   "href": "https://www.nytimes.com/2026/11/28/business/black-friday-shopping.html",
    "source": "NYT"
   }
  ],
@@ -180,8 +180,8 @@
   {
    "name": "Sony MZ-RH1",
    "state": "In transit",
-   "event": "Parcel departed from facility",
-   "place": "South Montebello",
+   "event": "Parcel received by destination facility",
+   "place": "Fremont",
    "date": "2026-11-27",
    "carrier": "4PX",
    "href": "https://track.4px.com/"
