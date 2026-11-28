@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-27T20:45-08:00",
- "date": "2026-11-27",
- "date_line": "Friday · November 27 2026",
+ "updated": "2026-11-28T06:15-08:00",
+ "date": "2026-11-28",
+ "date_line": "Saturday · November 28 2026",
  "weather": {
-  "high": 70,
+  "high": 69,
   "low": 51,
-  "summary": "Tomorrow · Partly Sunny",
+  "summary": "Partly Sunny",
   "icon": "partly"
  },
  "stock": {
@@ -68,14 +68,14 @@
    ],
    "vin": "1G1YE2D3XR5604443",
    "title": "Clean (AutoCheck)",
-   "flag": "New, History unconfirmed, Lift unconfirmed"
+   "flag": "History unconfirmed, Lift unconfirmed"
   }
  ],
  "items": [
   {
    "kind": "parcel",
    "label": "SONY MZ-RH1",
-   "title": "In transit, it's progressing through post network · Nov 26",
+   "title": "South Montebello, Parcel departed from facility · Nov 27",
    "href": "https://track.4px.com/",
    "source": "4PX",
    "stat": "In transit",
@@ -93,44 +93,44 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
-   "href": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Supreme Court Rulings Cheered by Republicans Wound Up Hurting Them",
-   "href": "https://www.nytimes.com/2026/11/27/us/politics/supreme-court-rulings-midterms-voting.html",
+   "title": "Millions of Children Are Losing Food Stamps",
+   "href": "https://www.nytimes.com/2026/11/28/us/politics/millions-of-children-are-losing-food-stamps.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Five Big Questions for the 2028 Presidential Race",
-   "href": "https://www.nytimes.com/2026/11/27/us/politics/2028-presidential-race-questions.html",
+   "title": "Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond",
+   "href": "https://www.nytimes.com/2026/11/28/world/europe/ukraine-russia-long-range-strikes.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Freed From a Notorious Syrian Prison, but Still Trapped by Its Terror",
+   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/freed-from-a-notorious-syrian-prison-but-still-trapped-by-its-terror.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Russia’s Big Ambitions for A.I. Are Undercut by Constraints of War",
-   "href": "https://www.nytimes.com/2026/11/27/world/europe/russia-ai-journey-conference.html",
+   "title": "Millions of Children Are Losing Food Stamps",
+   "href": "https://www.nytimes.com/2026/11/28/us/politics/millions-of-children-are-losing-food-stamps.html",
    "source": "NYT"
   },
   {
-   "title": "Supreme Court Rulings Cheered by Republicans Wound Up Hurting Them",
-   "href": "https://www.nytimes.com/2026/11/27/us/politics/supreme-court-rulings-midterms-voting.html",
+   "title": "Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond",
+   "href": "https://www.nytimes.com/2026/11/28/world/europe/ukraine-russia-long-range-strikes.html",
    "source": "NYT"
   },
   {
-   "title": "Five Big Questions for the 2028 Presidential Race",
-   "href": "https://www.nytimes.com/2026/11/27/us/politics/2028-presidential-race-questions.html",
+   "title": "Freed From a Notorious Syrian Prison, but Still Trapped by Its Terror",
+   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/freed-from-a-notorious-syrian-prison-but-still-trapped-by-its-terror.html",
    "source": "NYT"
   },
   {
-   "title": "Andrea Stewart-Cousins, New York’s First Female Senate Majority Leader, Dies",
-   "href": "https://www.nytimes.com/2026/11/27/us/andrea-stewart-cousins-dead.html",
+   "title": "My Balloon Training for the Macy’s Thanksgiving Day Parade",
+   "href": "https://www.nytimes.com/2026/11/25/podcasts/the-daily/dont-let-go-my-balloon-training-for-the-macys-thanksgiving-day-parade.html",
    "source": "NYT"
   }
  ],
@@ -180,9 +180,9 @@
   {
    "name": "Sony MZ-RH1",
    "state": "In transit",
-   "event": "In transit, it's progressing through post network",
-   "place": "",
-   "date": "2026-11-26",
+   "event": "Parcel departed from facility",
+   "place": "South Montebello",
+   "date": "2026-11-27",
    "carrier": "4PX",
    "href": "https://track.4px.com/"
   }
