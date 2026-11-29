@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T09:01-08:00",
+ "updated": "2026-11-29T13:47-08:00",
  "date": "2026-11-29",
  "date_line": "Sunday · November 29 2026",
  "weather": {
   "high": 67,
   "low": 53,
-  "summary": "Light Rain",
-  "icon": "rain"
+  "summary": "Showers And Thunderstorms",
+  "icon": "storm"
  },
  "stock": {
   "symbol": "AAPL",
@@ -96,17 +96,17 @@
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Spain’s Far Right Could Break Through in Elections on Sunday: What to Know",
-   "href": "https://www.nytimes.com/2026/11/29/world/europe/spain-election-what-to-know.html",
+   "kind": "economy",
+   "label": "ECONOMY",
+   "title": "Record Gold Prices Are Fueling Deadly Disease Outbreaks",
+   "href": "https://www.nytimes.com/2026/11/29/world/asia/gold-prices-mining-disease-tuberculosis-malaria-ebola.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "On the Trail With Spain’s Prime Minister, as He Tries to Pull Out a Win",
-   "href": "https://www.nytimes.com/2026/11/21/world/europe/spain-sanchez-interview-election-basketball.html",
+   "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
+   "href": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
    "source": "NYT"
   }
  ],
@@ -122,23 +122,23 @@
    "source": "NYT"
   },
   {
-   "title": "Spain’s Far Right Could Break Through in Elections on Sunday: What to Know",
-   "href": "https://www.nytimes.com/2026/11/29/world/europe/spain-election-what-to-know.html",
+   "title": "Record Gold Prices Are Fueling Deadly Disease Outbreaks",
+   "href": "https://www.nytimes.com/2026/11/29/world/asia/gold-prices-mining-disease-tuberculosis-malaria-ebola.html",
    "source": "NYT"
   },
   {
-   "title": "On the Trail With Spain’s Prime Minister, as He Tries to Pull Out a Win",
-   "href": "https://www.nytimes.com/2026/11/21/world/europe/spain-sanchez-interview-election-basketball.html",
+   "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
+   "href": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 76,
+  "checked": 75,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 57,
-   "BaT": 1
+   "BaT": 0
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
