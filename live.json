@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-28T19:26-08:00",
- "date": "2026-11-28",
- "date_line": "Saturday · November 28 2026",
+ "updated": "2026-11-29T04:02-08:00",
+ "date": "2026-11-29",
+ "date_line": "Sunday · November 29 2026",
  "weather": {
-  "high": 66,
+  "high": 67,
   "low": 51,
   "summary": "Tomorrow · Light Rain",
   "icon": "rain"
@@ -82,69 +82,58 @@
    "alert": true
   },
   {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 2024 Corvette Z06 2LZ coupe, 16k mi, Greensboro, NC",
-   "href": "https://www.billblackauto.com/used/Chevrolet/2024-Chevrolet-Corvette-Z06-ecbe9037ac18317c333ce9bdb9fcf7e4.htm",
-   "source": "CarGurus",
-   "stat": "$93,257",
-   "alert": true
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "G.O.P. Faces ‘Civil War’ Over MAGA Movement’s Future After Midterm Wipeout",
+   "href": "https://www.nytimes.com/2026/11/29/us/politics/trump-republicans-midterms-losses-maga-future.html",
+   "source": "NYT"
   },
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "Black Friday Shoppers Spend Big on Tech Despite Tight Budgets",
-   "href": "https://www.nytimes.com/2026/11/28/business/black-friday-shopping.html",
+   "kind": "local",
+   "label": "LOCAL",
+   "title": "Mover’s Remorse: Conservatives Rethink Leaving California for Texas",
+   "href": "https://www.nytimes.com/2026/11/29/us/california-conservatives-texas-democrats.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
-   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
-   "source": "NYT"
+   "title": "Mike Love, Polarizing and Litigious Beach Boys Singer, Dies at 85",
+   "href": "https://www.nytimes.com/2026/11/28/arts/music/mike-love-dead.html",
+   "source": "NYT",
+   "stat": "85"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond",
-   "href": "https://www.nytimes.com/2026/11/28/world/europe/ukraine-russia-long-range-strikes.html",
+   "title": "A.I. Has Upended Math. Is Physics Next?",
+   "href": "https://www.nytimes.com/2026/11/28/science/ai-math-physics-next.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Black Friday Shoppers Spend Big on Tech Despite Tight Budgets",
-   "href": "https://www.nytimes.com/2026/11/28/business/black-friday-shopping.html",
+   "title": "G.O.P. Faces ‘Civil War’ Over MAGA Movement’s Future After Midterm Wipeout",
+   "href": "https://www.nytimes.com/2026/11/29/us/politics/trump-republicans-midterms-losses-maga-future.html",
    "source": "NYT"
   },
   {
-   "title": "Netanyahu, Under Pressure, Offers Rival Lead in Unity Government",
-   "href": "https://www.nytimes.com/2026/11/28/world/middleeast/israel-netanyahu-eisenkot-unity-government.html",
+   "title": "Mover’s Remorse: Conservatives Rethink Leaving California for Texas",
+   "href": "https://www.nytimes.com/2026/11/29/us/california-conservatives-texas-democrats.html",
    "source": "NYT"
   },
   {
-   "title": "Ukraine’s Deep Strikes Grow in Scale and Scope Across Russia and Beyond",
-   "href": "https://www.nytimes.com/2026/11/28/world/europe/ukraine-russia-long-range-strikes.html",
+   "title": "Mike Love, Polarizing and Litigious Beach Boys Singer, Dies at 85",
+   "href": "https://www.nytimes.com/2026/11/28/arts/music/mike-love-dead.html",
    "source": "NYT"
   },
   {
-   "title": "Travelers Pack Caution and Patience as They Head to Airports",
-   "href": "https://www.nytimes.com/2026/11/28/us/travel-worries-thanksgiving-weekend.html",
+   "title": "A.I. Has Upended Math. Is Physics Next?",
+   "href": "https://www.nytimes.com/2026/11/28/science/ai-math-physics-next.html",
    "source": "NYT"
   }
  ],
- "alerts": {
-  "car:1G1YE2D3XR5604443": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$93,257",
-   "source": "CarGurus",
-   "title": "New listing: 2024 Corvette Z06 2LZ coupe, 16k mi, Greensboro, NC",
-   "href": "https://www.billblackauto.com/used/Chevrolet/2024-Chevrolet-Corvette-Z06-ecbe9037ac18317c333ce9bdb9fcf7e4.htm",
-   "date": "2026-11-25"
-  }
- },
+ "alerts": {},
  "z06_watch": {
   "checked": 76,
   "by_source": {
