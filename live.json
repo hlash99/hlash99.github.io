@@ -1,17 +1,17 @@
 {
- "updated": "2026-11-30T08:26-08:00",
+ "updated": "2026-11-30T13:26-08:00",
  "date": "2026-11-30",
  "date_line": "Monday · November 30 2026",
  "weather": {
   "high": 63,
   "low": 50,
-  "summary": "Chance Light Rain then Mostly Clou",
+  "summary": "Slight Chance Light Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "356.53",
-  "change_pct": "-0.56%",
+  "price": "356.09",
+  "change_pct": "-0.68%",
   "dir": "down"
  },
  "cars": [
@@ -30,18 +30,6 @@
    "source": "duPont Registry",
    "title": "Clean (Carfax)",
    "flag": ""
-  },
-  {
-   "car": "1997 Acura NSX-T 6-Speed",
-   "color": "—",
-   "miles": "57k",
-   "price": "$102,000 bid, ends Nov 30",
-   "seller": "BaT auction",
-   "location": "",
-   "href": "https://bringatrailer.com/listing/1997-acura-nsx-t-32/",
-   "source": "BaT",
-   "title": "Title not stated",
-   "flag": "History unconfirmed"
   },
   {
    "group": "Chevrolet Corvette Z06"
@@ -68,10 +56,10 @@
   {
    "kind": "parcel",
    "label": "SONY MZ-RH1",
-   "title": "Fremont, Parcel received by destination facility · Nov 27",
+   "title": "Menlo Park, Parcel is out for delivery · Nov 29",
    "href": "https://track.4px.com/",
    "source": "4PX",
-   "stat": "In transit",
+   "stat": "Out today",
    "alert": true
   },
   {
@@ -89,18 +77,19 @@
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Vox Party Gains as Spain Swings Right, Sending Shocks Through Europe",
-   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-europe-far-right.html",
+   "kind": "economy",
+   "label": "ECONOMY",
+   "title": "Wall St. Loses Ground for Third Straight Month as A.I. Trade Unravels",
+   "href": "https://www.nytimes.com/2026/11/30/business/stocks-sp500-tech-october.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Spain’s Far Right Weighs Joining Coalition, and Sánchez Quits as Socialist Chief",
-   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-election-results-vox-feijoo.html",
-   "source": "NYT"
+   "title": "Deported to an Unfamiliar Country, a Mother Leaves 4 American Children Behind",
+   "href": "https://www.nytimes.com/2026/11/30/us/ice-deportation-iowa-family.html",
+   "source": "NYT",
+   "stat": "4"
   }
  ],
  "news": [
@@ -115,22 +104,22 @@
    "source": "NYT"
   },
   {
-   "title": "Vox Party Gains as Spain Swings Right, Sending Shocks Through Europe",
-   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-europe-far-right.html",
+   "title": "Wall St. Loses Ground for Third Straight Month as A.I. Trade Unravels",
+   "href": "https://www.nytimes.com/2026/11/30/business/stocks-sp500-tech-october.html",
    "source": "NYT"
   },
   {
-   "title": "Spain’s Far Right Weighs Joining Coalition, and Sánchez Quits as Socialist Chief",
-   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-election-results-vox-feijoo.html",
+   "title": "Deported to an Unfamiliar Country, a Mother Leaves 4 American Children Behind",
+   "href": "https://www.nytimes.com/2026/11/30/us/ice-deportation-iowa-family.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 75,
+  "checked": 76,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 57,
+   "CorvetteForum": 58,
    "BaT": 0
   },
   "label": "Red Mist Z06 · <$100k · lift",
@@ -160,10 +149,10 @@
  "parcels": [
   {
    "name": "Sony MZ-RH1",
-   "state": "In transit",
-   "event": "Parcel received by destination facility",
-   "place": "Fremont",
-   "date": "2026-11-27",
+   "state": "Out today",
+   "event": "Parcel is out for delivery",
+   "place": "Menlo Park",
+   "date": "2026-11-29",
    "carrier": "4PX",
    "href": "https://track.4px.com/"
   }
