@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29T13:47-08:00",
+ "updated": "2026-11-29T19:28-08:00",
  "date": "2026-11-29",
  "date_line": "Sunday · November 29 2026",
  "weather": {
-  "high": 67,
+  "high": 63,
   "low": 53,
-  "summary": "Showers And Thunderstorms",
-  "icon": "storm"
+  "summary": "Tomorrow · Chance Light Rain",
+  "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
@@ -84,51 +84,52 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Republicans Split Over Trump’s MAGA Movement After Midterm Wipeout",
-   "href": "https://www.nytimes.com/2026/11/29/us/politics/trump-republicans-midterms-losses-maga-future.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "local",
-   "label": "LOCAL",
-   "title": "Mover’s Remorse: Conservatives Rethink Leaving California for Texas",
-   "href": "https://www.nytimes.com/2026/11/29/us/california-conservatives-texas-democrats.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "Record Gold Prices Are Fueling Deadly Disease Outbreaks",
-   "href": "https://www.nytimes.com/2026/11/29/world/asia/gold-prices-mining-disease-tuberculosis-malaria-ebola.html",
+   "title": "Pedro Sánchez Loses Re-Election in Spain to Conservatives",
+   "href": "https://www.nytimes.com/2026/11/29/world/europe/spain-election-sanchez-vox-feijoo.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
-   "href": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
+   "title": "Turnout reaches levels rarely seen in 50 years.",
+   "href": "https://www.nytimes.com/live/2026/11/29/world/spain-election-results/spain-election-voter-turnout",
+   "source": "NYT",
+   "stat": "50"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Who Is Alberto Núñez Feijóo, Spain’s Presumed New Leader?",
+   "href": "https://www.nytimes.com/2026/11/29/world/europe/alberto-nunez-feijoo-spain.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Republicans Split Over Trump’s MAGA Movement After Midterm Wipeout",
+   "href": "https://www.nytimes.com/2026/11/29/us/politics/trump-republicans-midterms-losses-maga-future.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
+   "title": "Pedro Sánchez Loses Re-Election in Spain to Conservatives",
+   "href": "https://www.nytimes.com/2026/11/29/world/europe/spain-election-sanchez-vox-feijoo.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Turnout reaches levels rarely seen in 50 years.",
+   "href": "https://www.nytimes.com/live/2026/11/29/world/spain-election-results/spain-election-voter-turnout",
+   "source": "NYT"
+  },
+  {
+   "title": "Who Is Alberto Núñez Feijóo, Spain’s Presumed New Leader?",
+   "href": "https://www.nytimes.com/2026/11/29/world/europe/alberto-nunez-feijoo-spain.html",
+   "source": "NYT"
+  },
+  {
    "title": "Republicans Split Over Trump’s MAGA Movement After Midterm Wipeout",
    "href": "https://www.nytimes.com/2026/11/29/us/politics/trump-republicans-midterms-losses-maga-future.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Mover’s Remorse: Conservatives Rethink Leaving California for Texas",
-   "href": "https://www.nytimes.com/2026/11/29/us/california-conservatives-texas-democrats.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Record Gold Prices Are Fueling Deadly Disease Outbreaks",
-   "href": "https://www.nytimes.com/2026/11/29/world/asia/gold-prices-mining-disease-tuberculosis-malaria-ebola.html",
-   "source": "NYT"
-  },
-  {
-   "title": "No Sign of Unity Deal in Israel as Netanyahu-Eisenkot Talks End",
-   "href": "https://www.nytimes.com/2026/11/29/world/middleeast/unity-government-talks-netanyahu-eisenkot.html",
    "source": "NYT"
   }
  ],
