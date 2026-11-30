@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:34-08:00",
+ "updated": "2026-11-30T08:26-08:00",
  "date": "2026-11-30",
  "date_line": "Monday · November 30 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "357.90",
-  "change_pct": "-0.18%",
+  "price": "356.53",
+  "change_pct": "-0.56%",
   "dir": "down"
  },
  "cars": [
@@ -75,35 +75,45 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Vox Party Gains as Spain Swings Right, Sending Shocks Through Europe",
-   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-europe-far-right.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Spain’s Far Right Weighs Joining Coalition, and Sánchez Quits as Socialist Chief",
-   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-election-results-vox-feijoo.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Who Is Alberto Núñez Feijóo, Spain’s Presumed New Leader?",
-   "href": "https://www.nytimes.com/2026/11/29/world/europe/alberto-nunez-feijoo-spain.html",
-   "source": "NYT"
-  },
-  {
    "kind": "politics",
    "label": "POLITICS",
    "title": "Trump Family’s Ties to Nvidia Draw Questions and Criticism",
    "href": "https://www.nytimes.com/2026/11/30/us/politics/trump-family-nvidia-investments-ai-crypto.html",
    "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Jensen Huang in the Hot Seat",
+   "href": "https://www.nytimes.com/2026/11/30/business/dealbook/jensen-huang-washington-hearings.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Vox Party Gains as Spain Swings Right, Sending Shocks Through Europe",
+   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-europe-far-right.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Spain’s Far Right Weighs Joining Coalition, and Sánchez Quits as Socialist Chief",
+   "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-election-results-vox-feijoo.html",
+   "source": "NYT"
   }
  ],
  "news": [
+  {
+   "title": "Trump Family’s Ties to Nvidia Draw Questions and Criticism",
+   "href": "https://www.nytimes.com/2026/11/30/us/politics/trump-family-nvidia-investments-ai-crypto.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Jensen Huang in the Hot Seat",
+   "href": "https://www.nytimes.com/2026/11/30/business/dealbook/jensen-huang-washington-hearings.html",
+   "source": "NYT"
+  },
   {
    "title": "Vox Party Gains as Spain Swings Right, Sending Shocks Through Europe",
    "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-europe-far-right.html",
@@ -112,16 +122,6 @@
   {
    "title": "Spain’s Far Right Weighs Joining Coalition, and Sánchez Quits as Socialist Chief",
    "href": "https://www.nytimes.com/2026/11/30/world/europe/spain-election-results-vox-feijoo.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Who Is Alberto Núñez Feijóo, Spain’s Presumed New Leader?",
-   "href": "https://www.nytimes.com/2026/11/29/world/europe/alberto-nunez-feijoo-spain.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Trump Family’s Ties to Nvidia Draw Questions and Criticism",
-   "href": "https://www.nytimes.com/2026/11/30/us/politics/trump-family-nvidia-investments-ai-crypto.html",
    "source": "NYT"
   }
  ],
