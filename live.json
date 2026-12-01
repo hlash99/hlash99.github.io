@@ -1,25 +1,18 @@
 {
- "updated": "2026-11-30T22:56-08:00",
- "date": "2026-11-30",
- "date_line": "Monday · November 30 2026",
+ "updated": "2026-12-01T07:48-08:00",
+ "date": "2026-12-01",
+ "date_line": "Tuesday · December 1 2026",
  "weather": {
   "high": 61,
-  "low": 50,
-  "summary": "Tomorrow · Slight Chance Light Rai",
-  "icon": "rain"
+  "low": 48,
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "354.00",
-  "change_pct": "-1.27%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "354.08",
-   "change_pct": "+0.02%",
-   "dir": "up"
-  }
+  "price": "350.47",
+  "change_pct": "-1.00%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -70,53 +63,54 @@
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "A White House Ally Could Soon Assume Watchdog Role",
-   "href": "https://www.nytimes.com/2026/11/30/us/politics/trump-eric-ueland-gao.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
+   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Judge Delays Execution of Fort Hood Shooter",
-   "href": "https://www.nytimes.com/2026/11/30/us/politics/fort-hood-nidal-hasan-execution.html",
+   "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
+   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Pete Hegseth Is Reviving Firing Squads. Here’s What Happened the Last Time.",
-   "href": "https://www.nytimes.com/2026/11/30/us/hegseth-army-firing-squad-execution-fort-hood.html",
-   "source": "NYT"
+   "title": "Israeli Extremists Attack 2 Churches in West Bank",
+   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/west-bank-settlers-violence.html",
+   "source": "NYT",
+   "stat": "2"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "An Earthquake Rattled Nerves in L.A. Now Comes a ‘Life-Threatening’ Storm.",
-   "href": "https://www.nytimes.com/2026/11/30/us/los-angeles-rain-earthquake-anxiety.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
+   "href": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "A White House Ally Could Soon Assume Watchdog Role",
-   "href": "https://www.nytimes.com/2026/11/30/us/politics/trump-eric-ueland-gao.html",
+   "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
+   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
    "source": "NYT"
   },
   {
-   "title": "Judge Delays Execution of Fort Hood Shooter",
-   "href": "https://www.nytimes.com/2026/11/30/us/politics/fort-hood-nidal-hasan-execution.html",
+   "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
+   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
    "source": "NYT"
   },
   {
-   "title": "Pete Hegseth Is Reviving Firing Squads. Here’s What Happened the Last Time.",
-   "href": "https://www.nytimes.com/2026/11/30/us/hegseth-army-firing-squad-execution-fort-hood.html",
+   "title": "Israeli Extremists Attack 2 Churches in West Bank",
+   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/west-bank-settlers-violence.html",
    "source": "NYT"
   },
   {
-   "title": "An Earthquake Rattled Nerves in L.A. Now Comes a ‘Life-Threatening’ Storm.",
-   "href": "https://www.nytimes.com/2026/11/30/us/los-angeles-rain-earthquake-anxiety.html",
+   "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
+   "href": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
    "source": "NYT"
   }
  ],
