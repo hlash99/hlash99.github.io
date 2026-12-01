@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-01T08:26-08:00",
+ "updated": "2026-12-01T13:26-08:00",
  "date": "2026-12-01",
  "date_line": "Tuesday · December 1 2026",
  "weather": {
   "high": 61,
-  "low": 48,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "low": 47,
+  "summary": "Sunny",
+  "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "350.47",
-  "change_pct": "-1.00%",
+  "price": "351.22",
+  "change_pct": "-0.79%",
   "dir": "down"
  },
  "cars": [
@@ -63,17 +63,17 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Schumer Elected Majority Leader, Defeating Challenge From the Left",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Chuck Schumer Elected Senate Majority Leader, Defeating Chris Van Hollen",
    "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-van-hollen-senate-majority-leader-contest.html",
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Democrats Are Quietly Rewriting Their Climate Agenda",
-   "href": "https://www.nytimes.com/2026/12/01/climate/democrats-climate-agenda-congress-states.html",
+   "kind": "sports",
+   "label": "SPORTS",
+   "title": "Playing the Inside Game, Schumer Returns as Majority Leader",
+   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-majority-leader-insider.html",
    "source": "NYT"
   },
   {
@@ -93,13 +93,13 @@
  ],
  "news": [
   {
-   "title": "Schumer Elected Majority Leader, Defeating Challenge From the Left",
+   "title": "Chuck Schumer Elected Senate Majority Leader, Defeating Chris Van Hollen",
    "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-van-hollen-senate-majority-leader-contest.html",
    "source": "NYT"
   },
   {
-   "title": "Democrats Are Quietly Rewriting Their Climate Agenda",
-   "href": "https://www.nytimes.com/2026/12/01/climate/democrats-climate-agenda-congress-states.html",
+   "title": "Playing the Inside Game, Schumer Returns as Majority Leader",
+   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-majority-leader-insider.html",
    "source": "NYT"
   },
   {
@@ -115,11 +115,11 @@
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 76,
+  "checked": 77,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 58,
-   "BaT": 0
+   "BaT": 1
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
