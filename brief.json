@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:26-08:00",
+ "updated": "2026-11-30T19:25-08:00",
  "date": "2026-11-30",
  "date_line": "Monday · November 30 2026",
  "weather": {
@@ -10,9 +10,10 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "356.53",
-  "change_pct": "-0.56%",
-  "dir": "down"
+  "price": "356.09",
+  "change_pct": "-0.68%",
+  "dir": "down",
+  "session": "Close"
  },
  "cars": [
   {
@@ -30,19 +31,6 @@
    "href": "https://www.dupontregistry.com/car/acura/nsx/1997/JH4NA2160VT000148/647060",
    "source": "duPont Registry",
    "vin": "JH4NA2160VT000148"
-  },
-  {
-   "car": "1997 NSX-T 6-speed",
-   "color": "Kaiser Silver / Onyx",
-   "miles": "57k",
-   "price": "$102,000 bid (last seen), ended 10:47 AM",
-   "title": "Clean (Carfax), TX exemp",
-   "seller": "gklee01 (private)",
-   "location": "Spring, TX",
-   "flag": "History unconfirmed",
-   "href": "https://bringatrailer.com/listing/1997-acura-nsx-t-32/",
-   "source": "Bring a Trailer",
-   "vin": "JH4NA2163VT000225"
   },
   {
    "group": "Chevrolet Corvette Z06"
