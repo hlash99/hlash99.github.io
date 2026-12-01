@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T07:48-08:00",
+ "updated": "2026-12-01T08:26-08:00",
  "date": "2026-12-01",
  "date_line": "Tuesday · December 1 2026",
  "weather": {
@@ -65,6 +65,20 @@
   {
    "kind": "world",
    "label": "WORLD",
+   "title": "Schumer Elected Majority Leader, Defeating Challenge From the Left",
+   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-van-hollen-senate-majority-leader-contest.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Democrats Are Quietly Rewriting Their Climate Agenda",
+   "href": "https://www.nytimes.com/2026/12/01/climate/democrats-climate-agenda-congress-states.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
    "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
    "href": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
    "source": "NYT"
@@ -74,26 +88,21 @@
    "label": "WORLD",
    "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
    "href": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Israeli Extremists Attack 2 Churches in West Bank",
-   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/west-bank-settlers-violence.html",
-   "source": "NYT",
-   "stat": "2"
-  },
-  {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
-   "href": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
+   "title": "Schumer Elected Majority Leader, Defeating Challenge From the Left",
+   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-van-hollen-senate-majority-leader-contest.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Democrats Are Quietly Rewriting Their Climate Agenda",
+   "href": "https://www.nytimes.com/2026/12/01/climate/democrats-climate-agenda-congress-states.html",
+   "source": "NYT"
+  },
+  {
    "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
    "href": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
    "source": "NYT"
@@ -101,16 +110,6 @@
   {
    "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
    "href": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Israeli Extremists Attack 2 Churches in West Bank",
-   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/west-bank-settlers-violence.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Nvidia Ignored Warning Signs as Chinese Chip Smuggling Fears Rose",
-   "href": "https://www.nytimes.com/2026/12/01/technology/nvidia-huang-china-warning-signs.html",
    "source": "NYT"
   }
  ],
