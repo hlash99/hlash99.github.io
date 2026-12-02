@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-02T04:30-08:00",
+ "updated": "2026-12-02T08:04-08:00",
  "date": "2026-12-02",
  "date_line": "Wednesday · December 2 2026",
  "weather": {
   "high": 64,
-  "low": 47,
-  "summary": "Tomorrow · Sunny",
+  "low": 48,
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "351.19",
-  "change_pct": "-0.79%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "351.64",
-   "change_pct": "+0.13%",
-   "dir": "up"
-  }
+  "price": "350.89",
+  "change_pct": "-0.09%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -71,6 +64,20 @@
    "alert": true
   },
   {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Tracking Assault Weapons Bans Across the Country as Court Battles Continue",
+   "href": "https://www.nytimes.com/2026/09/19/us/politics/assault-weapons-bans-court-cases.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "How The New York Times Covers Supreme Court Arguments",
+   "href": "https://www.nytimes.com/2026/12/02/insider/how-reporters-cover-supreme-court-arguments.html",
+   "source": "NYT"
+  },
+  {
    "kind": "politics",
    "label": "POLITICS",
    "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
@@ -80,44 +87,30 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Silicon Valley’s A.I. Giants Have Become Prize Targets for Spies",
+   "title": "Silicon Valley’s Spying Problem Goes Beyond Nvidia",
    "href": "https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Nvidia’s Top Lawyer to Testify Before Congress Behind Closed Doors",
-   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "White House Confirms Lutnick Will Testify, Reversing Earlier Refusal",
-   "href": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
    "source": "NYT"
   }
  ],
  "news": [
+  {
+   "title": "Tracking Assault Weapons Bans Across the Country as Court Battles Continue",
+   "href": "https://www.nytimes.com/2026/09/19/us/politics/assault-weapons-bans-court-cases.html",
+   "source": "NYT"
+  },
+  {
+   "title": "How The New York Times Covers Supreme Court Arguments",
+   "href": "https://www.nytimes.com/2026/12/02/insider/how-reporters-cover-supreme-court-arguments.html",
+   "source": "NYT"
+  },
   {
    "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
    "href": "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
    "source": "NYT"
   },
   {
-   "title": "Silicon Valley’s A.I. Giants Have Become Prize Targets for Spies",
+   "title": "Silicon Valley’s Spying Problem Goes Beyond Nvidia",
    "href": "https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Nvidia’s Top Lawyer to Testify Before Congress Behind Closed Doors",
-   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
-   "source": "NYT"
-  },
-  {
-   "title": "White House Confirms Lutnick Will Testify, Reversing Earlier Refusal",
-   "href": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
    "source": "NYT"
   }
  ],
