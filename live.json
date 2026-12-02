@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T19:26-08:00",
- "date": "2026-12-01",
- "date_line": "Tuesday · December 1 2026",
+ "updated": "2026-12-02T04:30-08:00",
+ "date": "2026-12-02",
+ "date_line": "Wednesday · December 2 2026",
  "weather": {
-  "high": 63,
+  "high": 64,
   "low": 47,
   "summary": "Tomorrow · Sunny",
   "icon": "sun"
@@ -63,10 +63,11 @@
   {
    "kind": "parcel",
    "label": "SONY MZ-RH1",
-   "title": "Menlo Park, Parcel is out for delivery · Nov 29",
+   "title": "Menlo Park, Parcel has been delivered.(front door) · Dec 1",
    "href": "https://track.4px.com/",
    "source": "4PX",
-   "stat": "Out today",
+   "stat": "Delivered",
+   "dir": "up",
    "alert": true
   },
   {
@@ -77,26 +78,25 @@
    "source": "NYT"
   },
   {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Silicon Valley’s A.I. Giants Have Become Prize Targets for Spies",
+   "href": "https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Nvidia’s Top Lawyer to Testify Before Congress Behind Closed Doors",
+   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
+   "source": "NYT"
+  },
+  {
    "kind": "politics",
    "label": "POLITICS",
    "title": "White House Confirms Lutnick Will Testify, Reversing Earlier Refusal",
    "href": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
    "source": "NYT"
-  },
-  {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
-   "href": "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "markets",
-   "label": "MARKETS",
-   "title": "Warren Buffett, Billionaire Investor of Berkshire Hathaway, Dies at 96",
-   "href": "https://www.nytimes.com/2026/12/01/business/warren-buffett-dead.html",
-   "source": "NYT",
-   "stat": "96"
   }
  ],
  "news": [
@@ -106,18 +106,18 @@
    "source": "NYT"
   },
   {
+   "title": "Silicon Valley’s A.I. Giants Have Become Prize Targets for Spies",
+   "href": "https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Nvidia’s Top Lawyer to Testify Before Congress Behind Closed Doors",
+   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
+   "source": "NYT"
+  },
+  {
    "title": "White House Confirms Lutnick Will Testify, Reversing Earlier Refusal",
    "href": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
-   "href": "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Warren Buffett, Billionaire Investor of Berkshire Hathaway, Dies at 96",
-   "href": "https://www.nytimes.com/2026/12/01/business/warren-buffett-dead.html",
    "source": "NYT"
   }
  ],
@@ -156,12 +156,13 @@
  "parcels": [
   {
    "name": "Sony MZ-RH1",
-   "state": "Out today",
-   "event": "Parcel is out for delivery",
+   "state": "Delivered",
+   "event": "Parcel has been delivered.(front door)",
    "place": "Menlo Park",
-   "date": "2026-11-29",
+   "date": "2026-12-01",
    "carrier": "4PX",
-   "href": "https://track.4px.com/"
+   "href": "https://track.4px.com/",
+   "delivered": "2026-12-01"
   }
  ],
  "stale": [],
