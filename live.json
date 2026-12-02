@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-01T13:26-08:00",
+ "updated": "2026-12-01T19:26-08:00",
  "date": "2026-12-01",
  "date_line": "Tuesday · December 1 2026",
  "weather": {
-  "high": 61,
+  "high": 63,
   "low": 47,
-  "summary": "Sunny",
+  "summary": "Tomorrow · Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "351.22",
+  "price": "351.19",
   "change_pct": "-0.79%",
-  "dir": "down"
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "351.64",
+   "change_pct": "+0.13%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -65,51 +72,52 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Chuck Schumer Elected Senate Majority Leader, Defeating Chris Van Hollen",
-   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-van-hollen-senate-majority-leader-contest.html",
+   "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
+   "href": "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
    "source": "NYT"
   },
   {
-   "kind": "sports",
-   "label": "SPORTS",
-   "title": "Playing the Inside Game, Schumer Returns as Majority Leader",
-   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-majority-leader-insider.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "White House Confirms Lutnick Will Testify, Reversing Earlier Refusal",
+   "href": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
-   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
+   "href": "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
-   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
-   "source": "NYT"
+   "kind": "markets",
+   "label": "MARKETS",
+   "title": "Warren Buffett, Billionaire Investor of Berkshire Hathaway, Dies at 96",
+   "href": "https://www.nytimes.com/2026/12/01/business/warren-buffett-dead.html",
+   "source": "NYT",
+   "stat": "96"
   }
  ],
  "news": [
   {
-   "title": "Chuck Schumer Elected Senate Majority Leader, Defeating Chris Van Hollen",
-   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-van-hollen-senate-majority-leader-contest.html",
+   "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
+   "href": "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
    "source": "NYT"
   },
   {
-   "title": "Playing the Inside Game, Schumer Returns as Majority Leader",
-   "href": "https://www.nytimes.com/2026/12/01/us/politics/schumer-majority-leader-insider.html",
+   "title": "White House Confirms Lutnick Will Testify, Reversing Earlier Refusal",
+   "href": "https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html",
    "source": "NYT"
   },
   {
-   "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
-   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/eisenkot-coalition-forming-new-government.html",
+   "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
+   "href": "https://www.nytimes.com/2026/12/01/business/nvidia-china-ai-chips.html",
    "source": "NYT"
   },
   {
-   "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
-   "href": "https://www.nytimes.com/2026/12/01/world/middleeast/israel-war-crimes-lebanon-un.html",
+   "title": "Warren Buffett, Billionaire Investor of Berkshire Hathaway, Dies at 96",
+   "href": "https://www.nytimes.com/2026/12/01/business/warren-buffett-dead.html",
    "source": "NYT"
   }
  ],
