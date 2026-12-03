@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T08:26-08:00",
+ "updated": "2026-12-03T08:38-08:00",
  "date": "2026-12-03",
  "date_line": "Thursday · December 3 2026",
  "weather": {
@@ -64,6 +64,13 @@
    "alert": true
   },
   {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Republicans Unleash on Nvidia CEO Jensen Huang, Deepening a Rift With Trump",
+   "href": "https://www.nytimes.com/2026/12/03/business/nvidia-ceo-jensen-huang-gop-trump.html",
+   "source": "NYT"
+  },
+  {
    "kind": "tech",
    "label": "TECH",
    "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
@@ -83,16 +90,14 @@
    "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
    "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
    "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Warren Buffett’s Unconventional Approach to Marriage, Before Open Relationships Hit the Mainstream",
-   "href": "https://www.nytimes.com/2026/12/02/style/warren-buffett-astrid-menks-susie-buffett-marriage.html",
-   "source": "NYT"
   }
  ],
  "news": [
+  {
+   "title": "Republicans Unleash on Nvidia CEO Jensen Huang, Deepening a Rift With Trump",
+   "href": "https://www.nytimes.com/2026/12/03/business/nvidia-ceo-jensen-huang-gop-trump.html",
+   "source": "NYT"
+  },
   {
    "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
    "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
@@ -106,11 +111,6 @@
   {
    "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
    "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Warren Buffett’s Unconventional Approach to Marriage, Before Open Relationships Hit the Mainstream",
-   "href": "https://www.nytimes.com/2026/12/02/style/warren-buffett-astrid-menks-susie-buffett-marriage.html",
    "source": "NYT"
   }
  ],
