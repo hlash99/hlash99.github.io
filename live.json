@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-02T08:04-08:00",
+ "updated": "2026-12-02T19:26-08:00",
  "date": "2026-12-02",
  "date_line": "Wednesday · December 2 2026",
  "weather": {
-  "high": 64,
+  "high": 59,
   "low": 48,
-  "summary": "Sunny",
-  "icon": "sun"
+  "summary": "Tomorrow · Rain Showers",
+  "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "350.89",
-  "change_pct": "-0.09%",
-  "dir": "down"
+  "price": "350.95",
+  "change_pct": "-0.07%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "351.10",
+   "change_pct": "+0.04%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -64,63 +71,63 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Tracking Assault Weapons Bans Across the Country as Court Battles Continue",
-   "href": "https://www.nytimes.com/2026/09/19/us/politics/assault-weapons-bans-court-cases.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "How The New York Times Covers Supreme Court Arguments",
-   "href": "https://www.nytimes.com/2026/12/02/insider/how-reporters-cover-supreme-court-arguments.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
+   "href": "https://www.nytimes.com/2026/12/02/us/politics/iran-trump-iran-war-hormuz.html",
    "source": "NYT"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
-   "href": "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
+   "title": "Democrats Cool to Shutdown Fight Over Defunding the Iran War",
+   "href": "https://www.nytimes.com/2026/12/02/us/politics/democrats-shutdown-fight-iran-war.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Silicon Valley’s Spying Problem Goes Beyond Nvidia",
-   "href": "https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html",
+   "title": "Jensen Huang and Nvidia Lawyer Tim Teter Gave Contradicting Information, Lawmakers Say",
+   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Jensen Huang Surprises Audience With Appearance at Nvidia’s GTC Conference",
+   "href": "https://www.nytimes.com/2026/12/02/technology/jensen-huang-nvidia-gtc-conference.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Tracking Assault Weapons Bans Across the Country as Court Battles Continue",
-   "href": "https://www.nytimes.com/2026/09/19/us/politics/assault-weapons-bans-court-cases.html",
+   "title": "Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
+   "href": "https://www.nytimes.com/2026/12/02/us/politics/iran-trump-iran-war-hormuz.html",
    "source": "NYT"
   },
   {
-   "title": "How The New York Times Covers Supreme Court Arguments",
-   "href": "https://www.nytimes.com/2026/12/02/insider/how-reporters-cover-supreme-court-arguments.html",
+   "title": "Democrats Cool to Shutdown Fight Over Defunding the Iran War",
+   "href": "https://www.nytimes.com/2026/12/02/us/politics/democrats-shutdown-fight-iran-war.html",
    "source": "NYT"
   },
   {
-   "title": "Nvidia’s Jensen Huang Tells Congress He Doesn’t Think He Revealed Secrets During Affair",
-   "href": "https://www.nytimes.com/2026/12/01/us/politics/congress-jensen-huang-hearings.html",
+   "title": "Jensen Huang and Nvidia Lawyer Tim Teter Gave Contradicting Information, Lawmakers Say",
+   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
    "source": "NYT"
   },
   {
-   "title": "Silicon Valley’s Spying Problem Goes Beyond Nvidia",
-   "href": "https://www.nytimes.com/2026/12/02/business/silicon-valley-spying-ai-nvidia.html",
+   "title": "Jensen Huang Surprises Audience With Appearance at Nvidia’s GTC Conference",
+   "href": "https://www.nytimes.com/2026/12/02/technology/jensen-huang-nvidia-gtc-conference.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 77,
+  "checked": 78,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 58,
-   "BaT": 1
+   "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
