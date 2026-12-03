@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-02T19:26-08:00",
- "date": "2026-12-02",
- "date_line": "Wednesday · December 2 2026",
+ "updated": "2026-12-03T07:57-08:00",
+ "date": "2026-12-03",
+ "date_line": "Thursday · December 3 2026",
  "weather": {
   "high": 59,
-  "low": 48,
-  "summary": "Tomorrow · Rain Showers",
+  "low": 45,
+  "summary": "Light Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "350.95",
-  "change_pct": "-0.07%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "351.10",
-   "change_pct": "+0.04%",
-   "dir": "up"
-  }
+  "price": "344.43",
+  "change_pct": "-1.86%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -71,53 +64,53 @@
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
-   "href": "https://www.nytimes.com/2026/12/02/us/politics/iran-trump-iran-war-hormuz.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Democrats Cool to Shutdown Fight Over Defunding the Iran War",
-   "href": "https://www.nytimes.com/2026/12/02/us/politics/democrats-shutdown-fight-iran-war.html",
-   "source": "NYT"
-  },
-  {
    "kind": "world",
    "label": "WORLD",
-   "title": "Jensen Huang and Nvidia Lawyer Tim Teter Gave Contradicting Information, Lawmakers Say",
-   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
+   "title": "How the Nvidia Spy Scandal Revealed the A.I. Arms Race of Our Time",
+   "href": "https://www.nytimes.com/2026/12/03/us/politics/nvidia-china-ai-huang.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Jensen Huang Surprises Audience With Appearance at Nvidia’s GTC Conference",
-   "href": "https://www.nytimes.com/2026/12/02/technology/jensen-huang-nvidia-gtc-conference.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
+   "href": "https://www.nytimes.com/2026/12/03/business/cybersecurity-encryption-ai-nsa.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "economy",
+   "label": "ECONOMY",
+   "title": "Crypto Prices Plunge on Fears of A.I. Attacking Encryption Systems",
+   "href": "https://www.nytimes.com/2026/12/03/business/bitcoin-price-crypto-stocks-crash.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
+   "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Iran Strikes Ships and U.S. Drones in Hormuz as Trump Weighs Next Move",
-   "href": "https://www.nytimes.com/2026/12/02/us/politics/iran-trump-iran-war-hormuz.html",
+   "title": "How the Nvidia Spy Scandal Revealed the A.I. Arms Race of Our Time",
+   "href": "https://www.nytimes.com/2026/12/03/us/politics/nvidia-china-ai-huang.html",
    "source": "NYT"
   },
   {
-   "title": "Democrats Cool to Shutdown Fight Over Defunding the Iran War",
-   "href": "https://www.nytimes.com/2026/12/02/us/politics/democrats-shutdown-fight-iran-war.html",
+   "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
+   "href": "https://www.nytimes.com/2026/12/03/business/cybersecurity-encryption-ai-nsa.html",
    "source": "NYT"
   },
   {
-   "title": "Jensen Huang and Nvidia Lawyer Tim Teter Gave Contradicting Information, Lawmakers Say",
-   "href": "https://www.nytimes.com/2026/12/02/technology/nvidia-tim-teter-congress.html",
+   "title": "Crypto Prices Plunge on Fears of A.I. Attacking Encryption Systems",
+   "href": "https://www.nytimes.com/2026/12/03/business/bitcoin-price-crypto-stocks-crash.html",
    "source": "NYT"
   },
   {
-   "title": "Jensen Huang Surprises Audience With Appearance at Nvidia’s GTC Conference",
-   "href": "https://www.nytimes.com/2026/12/02/technology/jensen-huang-nvidia-gtc-conference.html",
+   "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
+   "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
    "source": "NYT"
   }
  ],
