@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-03T08:38-08:00",
+ "updated": "2026-12-03T13:26-08:00",
  "date": "2026-12-03",
  "date_line": "Thursday · December 3 2026",
  "weather": {
   "high": 59,
   "low": 45,
-  "summary": "Light Rain",
+  "summary": "Slight Chance Rain Showers",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "345.58",
-  "change_pct": "-1.53%",
-  "dir": "down"
+  "price": "346.85",
+  "change_pct": "-1.17%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "346.74",
+   "change_pct": "-0.03%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -66,8 +73,22 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Republicans Unleash on Nvidia CEO Jensen Huang, Deepening a Rift With Trump",
-   "href": "https://www.nytimes.com/2026/12/03/business/nvidia-ceo-jensen-huang-gop-trump.html",
+   "title": "Trump Signals That His Support for Nvidia’s Jensen Huang Has Its Limits",
+   "href": "https://www.nytimes.com/2026/12/03/us/politics/trump-nvidia-jensen-huang.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Nvidia’s Jensen Huang Faces Public Scolding at Senate Hearing",
+   "href": "https://www.nytimes.com/2026/12/03/technology/jensen-huang-nvidia-senate.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Jensen Huang Grilled About Affair With Alice Huang in Senate Testimony",
+   "href": "https://www.nytimes.com/2026/12/03/business/jensen-huang-alice-huang-senate-hearing.html",
    "source": "NYT"
   },
   {
@@ -76,41 +97,27 @@
    "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
    "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
    "source": "NYT"
-  },
-  {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "Crypto Prices Plunge on Fears of A.I. Attacking Encryption Systems",
-   "href": "https://www.nytimes.com/2026/12/03/business/bitcoin-price-crypto-stocks-crash.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
-   "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
-   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Republicans Unleash on Nvidia CEO Jensen Huang, Deepening a Rift With Trump",
-   "href": "https://www.nytimes.com/2026/12/03/business/nvidia-ceo-jensen-huang-gop-trump.html",
+   "title": "Trump Signals That His Support for Nvidia’s Jensen Huang Has Its Limits",
+   "href": "https://www.nytimes.com/2026/12/03/us/politics/trump-nvidia-jensen-huang.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Nvidia’s Jensen Huang Faces Public Scolding at Senate Hearing",
+   "href": "https://www.nytimes.com/2026/12/03/technology/jensen-huang-nvidia-senate.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Jensen Huang Grilled About Affair With Alice Huang in Senate Testimony",
+   "href": "https://www.nytimes.com/2026/12/03/business/jensen-huang-alice-huang-senate-hearing.html",
    "source": "NYT"
   },
   {
    "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
    "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Crypto Prices Plunge on Fears of A.I. Attacking Encryption Systems",
-   "href": "https://www.nytimes.com/2026/12/03/business/bitcoin-price-crypto-stocks-crash.html",
-   "source": "NYT"
-  },
-  {
-   "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
-   "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
    "source": "NYT"
   }
  ],
@@ -158,7 +165,9 @@
    "delivered": "2026-12-01"
   }
  ],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
