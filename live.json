@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T07:57-08:00",
+ "updated": "2026-12-03T08:26-08:00",
  "date": "2026-12-03",
  "date_line": "Thursday · December 3 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "344.43",
-  "change_pct": "-1.86%",
+  "price": "345.58",
+  "change_pct": "-1.53%",
   "dir": "down"
  },
  "cars": [
@@ -64,17 +64,10 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "How the Nvidia Spy Scandal Revealed the A.I. Arms Race of Our Time",
-   "href": "https://www.nytimes.com/2026/12/03/us/politics/nvidia-china-ai-huang.html",
-   "source": "NYT"
-  },
-  {
    "kind": "tech",
    "label": "TECH",
    "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
-   "href": "https://www.nytimes.com/2026/12/03/business/cybersecurity-encryption-ai-nsa.html",
+   "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
    "source": "NYT"
   },
   {
@@ -90,17 +83,19 @@
    "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
    "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
    "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Warren Buffett’s Unconventional Approach to Marriage, Before Open Relationships Hit the Mainstream",
+   "href": "https://www.nytimes.com/2026/12/02/style/warren-buffett-astrid-menks-susie-buffett-marriage.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "How the Nvidia Spy Scandal Revealed the A.I. Arms Race of Our Time",
-   "href": "https://www.nytimes.com/2026/12/03/us/politics/nvidia-china-ai-huang.html",
-   "source": "NYT"
-  },
-  {
    "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
-   "href": "https://www.nytimes.com/2026/12/03/business/cybersecurity-encryption-ai-nsa.html",
+   "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
    "source": "NYT"
   },
   {
@@ -111,6 +106,11 @@
   {
    "title": "Eisenkot Overcomes Political Snag in Israel in Effort to Oust Netanyahu",
    "href": "https://www.nytimes.com/2026/12/03/world/middleeast/israel-eisenkot-bennett.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Warren Buffett’s Unconventional Approach to Marriage, Before Open Relationships Hit the Mainstream",
+   "href": "https://www.nytimes.com/2026/12/02/style/warren-buffett-astrid-menks-susie-buffett-marriage.html",
    "source": "NYT"
   }
  ],
