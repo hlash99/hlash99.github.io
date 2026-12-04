@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-04T08:25-08:00",
+ "updated": "2026-12-04T14:01-08:00",
  "date": "2026-12-04",
  "date_line": "Friday · December 4 2026",
  "weather": {
   "high": 59,
   "low": 41,
-  "summary": "Chance Rain Showers then Mostly Su",
-  "icon": "rain"
+  "summary": "Sunny",
+  "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "346.85",
-  "change_pct": "-1.17%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "Pre-market",
-   "price": "348.69",
-   "change_pct": "+0.53%",
-   "dir": "up"
-  }
+  "price": "345.66",
+  "change_pct": "-0.34%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -73,51 +66,52 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Scams, Lawsuits and Data Centers: The Man Married to Alice Huang",
-   "href": "https://www.nytimes.com/2026/12/04/business/alice-huang-husband-nvidia.html",
+   "title": "Jensen Huang’s Testimony Reveals Blind Spot on China",
+   "href": "https://www.nytimes.com/2026/12/04/us/politics/jensen-huang-china-blind-spot.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Taiwan Chip Giant’s U.S. Factory In the Spotlight Amid Global A.I. Contest",
+   "href": "https://www.nytimes.com/2026/12/04/technology/taiwan-tsmc-ai-chips-arizona-trump.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Nvidia’s Future Is One of Unrelenting Scrutiny",
-   "href": "https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html",
-   "source": "NYT"
+   "title": "John Bolton Is Sentenced to 6 Months for Mishandling Classified Information",
+   "href": "https://www.nytimes.com/2026/12/04/us/politics/bolton-prison-classified-information.html",
+   "source": "NYT",
+   "stat": "6"
   },
   {
-   "kind": "markets",
-   "label": "MARKETS",
-   "title": "How a Falling Unemployment Rate Squares With a Drop in Hiring",
-   "href": "https://www.nytimes.com/2026/12/04/business/economy/jobs-economy-labor-market-size.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Eric Trump’s New Venture Fund, Perigon, Promises Special Access to Deals",
-   "href": "https://www.nytimes.com/2026/12/04/us/politics/eric-trump-perigon.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies",
+   "href": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Scams, Lawsuits and Data Centers: The Man Married to Alice Huang",
-   "href": "https://www.nytimes.com/2026/12/04/business/alice-huang-husband-nvidia.html",
+   "title": "Jensen Huang’s Testimony Reveals Blind Spot on China",
+   "href": "https://www.nytimes.com/2026/12/04/us/politics/jensen-huang-china-blind-spot.html",
    "source": "NYT"
   },
   {
-   "title": "Nvidia’s Future Is One of Unrelenting Scrutiny",
-   "href": "https://www.nytimes.com/2026/12/04/technology/nvidia-jensen-huang-future.html",
+   "title": "Taiwan Chip Giant’s U.S. Factory In the Spotlight Amid Global A.I. Contest",
+   "href": "https://www.nytimes.com/2026/12/04/technology/taiwan-tsmc-ai-chips-arizona-trump.html",
    "source": "NYT"
   },
   {
-   "title": "How a Falling Unemployment Rate Squares With a Drop in Hiring",
-   "href": "https://www.nytimes.com/2026/12/04/business/economy/jobs-economy-labor-market-size.html",
+   "title": "John Bolton Is Sentenced to 6 Months for Mishandling Classified Information",
+   "href": "https://www.nytimes.com/2026/12/04/us/politics/bolton-prison-classified-information.html",
    "source": "NYT"
   },
   {
-   "title": "Eric Trump’s New Venture Fund, Perigon, Promises Special Access to Deals",
-   "href": "https://www.nytimes.com/2026/12/04/us/politics/eric-trump-perigon.html",
+   "title": "Aided by A.I., China Is Said to Have Hacked Several U.S. Agencies",
+   "href": "https://www.nytimes.com/2026/12/04/us/politics/ai-china-computer-security.html",
    "source": "NYT"
   }
  ],
