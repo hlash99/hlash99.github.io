@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03T13:26-08:00",
+ "updated": "2026-12-03T19:26-08:00",
  "date": "2026-12-03",
  "date_line": "Thursday · December 3 2026",
  "weather": {
   "high": 59,
   "low": 45,
-  "summary": "Slight Chance Rain Showers",
+  "summary": "Tomorrow · Slight Chance Rain Show",
   "icon": "rain"
  },
  "stock": {
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "346.74",
-   "change_pct": "-0.03%",
+   "price": "346.40",
+   "change_pct": "-0.13%",
    "dir": "down"
   }
  },
@@ -73,13 +73,6 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump Signals That His Support for Nvidia’s Jensen Huang Has Its Limits",
-   "href": "https://www.nytimes.com/2026/12/03/us/politics/trump-nvidia-jensen-huang.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
    "title": "Nvidia’s Jensen Huang Faces Public Scolding at Senate Hearing",
    "href": "https://www.nytimes.com/2026/12/03/technology/jensen-huang-nvidia-senate.html",
    "source": "NYT"
@@ -87,37 +80,45 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Jensen Huang Grilled About Affair With Alice Huang in Senate Testimony",
-   "href": "https://www.nytimes.com/2026/12/03/business/jensen-huang-alice-huang-senate-hearing.html",
+   "title": "Trump Signals That His Support for Nvidia’s Jensen Huang Has Its Limits",
+   "href": "https://www.nytimes.com/2026/12/03/us/politics/trump-nvidia-jensen-huang.html",
    "source": "NYT"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
-   "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Senators Rebuke Nvidia CEO Jensen Huang in Combative 3-Hour Hearing",
+   "href": "https://www.nytimes.com/2026/12/03/technology/jensen-huang-nvidia-senate-hearing.html",
+   "source": "NYT",
+   "stat": "3"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Takeaways From a Contentious Senate Hearing With Jensen Huang, Nvidia’s CEO",
+   "href": "https://www.nytimes.com/2026/12/03/business/jensen-huang-senate-hearing-takeaways.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump Signals That His Support for Nvidia’s Jensen Huang Has Its Limits",
-   "href": "https://www.nytimes.com/2026/12/03/us/politics/trump-nvidia-jensen-huang.html",
-   "source": "NYT"
-  },
-  {
    "title": "Nvidia’s Jensen Huang Faces Public Scolding at Senate Hearing",
    "href": "https://www.nytimes.com/2026/12/03/technology/jensen-huang-nvidia-senate.html",
    "source": "NYT"
   },
   {
-   "title": "Jensen Huang Grilled About Affair With Alice Huang in Senate Testimony",
-   "href": "https://www.nytimes.com/2026/12/03/business/jensen-huang-alice-huang-senate-hearing.html",
+   "title": "Trump Signals That His Support for Nvidia’s Jensen Huang Has Its Limits",
+   "href": "https://www.nytimes.com/2026/12/03/us/politics/trump-nvidia-jensen-huang.html",
    "source": "NYT"
   },
   {
-   "title": "Amazon, Anthropic, Google and Others Urge Encryption Updates Over AI Concerns",
-   "href": "https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html",
+   "title": "Senators Rebuke Nvidia CEO Jensen Huang in Combative 3-Hour Hearing",
+   "href": "https://www.nytimes.com/2026/12/03/technology/jensen-huang-nvidia-senate-hearing.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Takeaways From a Contentious Senate Hearing With Jensen Huang, Nvidia’s CEO",
+   "href": "https://www.nytimes.com/2026/12/03/business/jensen-huang-senate-hearing-takeaways.html",
    "source": "NYT"
   }
  ],
