@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-03T19:26-08:00",
- "date": "2026-12-03",
- "date_line": "Thursday · December 3 2026",
+ "updated": "2026-12-04T01:11-08:00",
+ "date": "2026-12-04",
+ "date_line": "Friday · December 4 2026",
  "weather": {
   "high": 59,
   "low": 45,
-  "summary": "Tomorrow · Slight Chance Rain Show",
+  "summary": "Tomorrow · Chance Light Rain then ",
   "icon": "rain"
  },
  "stock": {
@@ -15,10 +15,10 @@
   "dir": "down",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "346.40",
-   "change_pct": "-0.13%",
-   "dir": "down"
+   "label": "Pre-market",
+   "price": "348.41",
+   "change_pct": "+0.45%",
+   "dir": "up"
   }
  },
  "cars": [
@@ -166,9 +166,7 @@
    "delivered": "2026-12-01"
   }
  ],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
