@@ -1,19 +1,25 @@
 {
- "updated": "2026-12-04T19:25-08:00",
- "date": "2026-12-04",
- "date_line": "Friday · December 4 2026",
+ "updated": "2026-12-05T07:15-08:00",
+ "date": "2026-12-05",
+ "date_line": "Saturday · December 5 2026",
  "weather": {
-  "high": 59,
-  "low": 45,
+  "high": 58,
+  "low": 43,
   "icon": "sun",
-  "summary": "Sunny"
+  "summary": "Fog, then sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "345.76",
-  "change_pct": "-0.31%",
+  "price": "345.87",
+  "change_pct": "-0.28%",
   "dir": "down",
-  "session": "Close"
+  "session": "Close Fri",
+  "after": {
+   "label": "After hours",
+   "price": "344.86",
+   "change_pct": "-0.29%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -43,7 +49,7 @@
    "title": "Clean (AutoCheck)",
    "seller": "Bill Black Chevrolet",
    "location": "Greensboro, NC",
-   "flag": "History, lift and wing unconfirmed",
+   "flag": "Lift and wing unconfirmed",
    "href": "https://www.billblackauto.com/used/Chevrolet/2024-Chevrolet-Corvette-Z06-ecbe9037ac18317c333ce9bdb9fcf7e4.htm",
    "source": "CarGurus",
    "vin": "1G1YE2D3XR5604443"
