@@ -18,13 +18,16 @@
     const BG = require('./engine.js');
     let net = null;
     if (!(typeof process !== 'undefined' && process.env && process.env.BGAI_NO_NET)) {
-      try { net = require('./net.js'); } catch (e) { net = null; }
+      // wildbg nets (wnet.js) are the strongest evaluator; the home-trained TD net (net.js) is the fallback.
+      // BGAI_NET=td forces the TD net (benchmarks).
+      if (process.env.BGAI_NET !== 'td') { try { net = require('./wnet.js'); } catch (e) { net = null; } }
+      if (!net) { try { net = require('./net.js'); } catch (e) { net = null; } }
     }
     module.exports = factory(BG, net, null);
   } else {
     let src = null;
     try { if (typeof document !== 'undefined' && document.currentScript) src = document.currentScript.src || null; } catch (e) { src = null; }
-    root.BGAI = factory(root.BG, root.BGNet || null, src);
+    root.BGAI = factory(root.BG, root.BGWild || root.BGNet || null, src);
   }
 })(typeof self !== 'undefined' ? self : this, function (BG, initialNet, scriptUrl) {
   'use strict';

@@ -1483,7 +1483,7 @@
           report.luck ? el('tr', null, [el('td', { text: 'Luck (equity gained from dice)' }), el('td', { class: 'n', text: eq(report.luck.you) }), el('td', { class: 'n', text: eq(report.luck.opp) })]) : null])])),
         el('div', { class: 'bgc-note', text: (report.luck ? report.luck.verdict + ' ' : '') + 'Expected: 16.7% doubles, 8.17 pips per roll. Both sides use the same fair dice.' })]));
       add(b, card('', [el('details', { class: 'bgc-details' }, [el('summary', { text: 'What the PR number means' }),
-        el('p', { class: 'bgc-note', text: 'PR (performance rating) is the average equity you gave up per unforced decision × 500 — the convention used by eXtreme Gammon. This is an estimate: the built-in engine is weaker than XG, so treat the band as a guide and watch the trend.' }), bandTable(report.pr)])]));
+        el('p', { class: 'bgc-note', text: 'PR (performance rating) is the average equity you gave up per unforced decision × 500 — the convention used by eXtreme Gammon. This is an estimate: the analysis engine (wildbg, 2-ply) is weaker than XG, so treat the band as a guide and watch the trend.' }), bandTable(report.pr)])]));
       add(b, el('div', { class: 'bgc-actions end' }, [el('button', { class: 'bgc-btn', text: 'Copy for Claude', title: 'Copies the transcript and your mistakes as text you can paste into Claude for deeper coaching', onclick: e => copyText(report.claudeExport, e.currentTarget) })]));
     }
     function renderReplay(b, record, report, sh, startI, ctx) {
