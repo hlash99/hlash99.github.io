@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T05:35-08:00",
+ "updated": "2026-12-06T08:25-08:00",
  "date": "2026-12-06",
  "date_line": "Sunday · December 6 2026",
  "weather": {
   "high": 58,
-  "low": 42,
-  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "low": 39,
+  "summary": "Patchy Fog then Mostly Sunny",
   "icon": "fog"
  },
  "stock": {
@@ -61,12 +61,26 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Schumer Will Retire in 2028, Ending a Nearly Half-Century Run",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Chuck Schumer, Senate Democratic Leader, Will Retire in 2028, Ending a Nearly Half-Century Run",
    "href": "https://www.nytimes.com/2026/12/06/us/politics/chuck-schumer-retiring-2028.html",
    "source": "NYT",
    "stat": "2028,"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Israeli strike kills Hamas military chief in Gaza",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Criticism grows of potential BBC funding proposal as licence fee decision looms",
+   "href": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "tech",
@@ -74,31 +88,17 @@
    "title": "California could be the first state to require standards for powerful AI models",
    "href": "https://www.npr.org/2026/12/06/nx-s1-5094150/california-could-be-the-first-state-to-require-standards-for-powerful-ai-models",
    "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Criticism grows of potential BBC funding proposal as licence fee decision looms",
-   "href": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "A Timeline of Chuck Schumer’s Long Political Career",
-   "href": "https://www.nytimes.com/2026/12/06/us/politics/schumer-political-career-timeline.html",
-   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Schumer Will Retire in 2028, Ending a Nearly Half-Century Run",
+   "title": "Chuck Schumer, Senate Democratic Leader, Will Retire in 2028, Ending a Nearly Half-Century Run",
    "href": "https://www.nytimes.com/2026/12/06/us/politics/chuck-schumer-retiring-2028.html",
    "source": "NYT"
   },
   {
-   "title": "California could be the first state to require standards for powerful AI models",
-   "href": "https://www.npr.org/2026/12/06/nx-s1-5094150/california-could-be-the-first-state-to-require-standards-for-powerful-ai-models",
+   "title": "Israeli strike kills Hamas military chief in Gaza",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-6067055/israeli-strike-kills-hamas-military-chief-in-gaza",
    "source": "NPR"
   },
   {
@@ -107,9 +107,9 @@
    "source": "BBC"
   },
   {
-   "title": "A Timeline of Chuck Schumer’s Long Political Career",
-   "href": "https://www.nytimes.com/2026/12/06/us/politics/schumer-political-career-timeline.html",
-   "source": "NYT"
+   "title": "California could be the first state to require standards for powerful AI models",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-5094150/california-could-be-the-first-state-to-require-standards-for-powerful-ai-models",
+   "source": "NPR"
   }
  ],
  "alerts": {},
@@ -145,9 +145,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
