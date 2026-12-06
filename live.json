@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-05T21:23-08:00",
- "date": "2026-12-05",
- "date_line": "Saturday · December 5 2026",
+ "updated": "2026-12-06T05:35-08:00",
+ "date": "2026-12-06",
+ "date_line": "Sunday · December 6 2026",
  "weather": {
   "high": 58,
   "low": 42,
@@ -63,53 +63,53 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Nidal Hasan, Fort Hood Shooter, Is Executed by Firing Squad",
-   "href": "https://www.nytimes.com/2026/12/05/us/politics/nidal-hasan-fort-hood-execution-firing-squad.html",
-   "source": "NYT"
+   "title": "Schumer Will Retire in 2028, Ending a Nearly Half-Century Run",
+   "href": "https://www.nytimes.com/2026/12/06/us/politics/chuck-schumer-retiring-2028.html",
+   "source": "NYT",
+   "stat": "2028,"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump renames 2 California landmarks in honor of John Wayne after airport name change",
-   "href": "https://www.npr.org/2026/12/05/nx-s1-6066541/trump-renames-2-california-landmarks-in-honor-of-john-wayne-after-airport-name-change",
-   "source": "NPR",
-   "stat": "2"
+   "kind": "tech",
+   "label": "TECH",
+   "title": "California could be the first state to require standards for powerful AI models",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-5094150/california-could-be-the-first-state-to-require-standards-for-powerful-ai-models",
+   "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Young Nigerians going off campus and getting online as social media industry booms",
-   "href": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms",
-   "source": "NPR"
+   "title": "Criticism grows of potential BBC funding proposal as licence fee decision looms",
+   "href": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "What you need to know about new White House press secretary Mike Waltz",
-   "href": "https://www.npr.org/2026/12/05/nx-s1-6066553/white-house-press-secretary-mike-waltz",
-   "source": "NPR"
+   "title": "A Timeline of Chuck Schumer’s Long Political Career",
+   "href": "https://www.nytimes.com/2026/12/06/us/politics/schumer-political-career-timeline.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Nidal Hasan, Fort Hood Shooter, Is Executed by Firing Squad",
-   "href": "https://www.nytimes.com/2026/12/05/us/politics/nidal-hasan-fort-hood-execution-firing-squad.html",
+   "title": "Schumer Will Retire in 2028, Ending a Nearly Half-Century Run",
+   "href": "https://www.nytimes.com/2026/12/06/us/politics/chuck-schumer-retiring-2028.html",
    "source": "NYT"
   },
   {
-   "title": "Trump renames 2 California landmarks in honor of John Wayne after airport name change",
-   "href": "https://www.npr.org/2026/12/05/nx-s1-6066541/trump-renames-2-california-landmarks-in-honor-of-john-wayne-after-airport-name-change",
+   "title": "California could be the first state to require standards for powerful AI models",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-5094150/california-could-be-the-first-state-to-require-standards-for-powerful-ai-models",
    "source": "NPR"
   },
   {
-   "title": "Young Nigerians going off campus and getting online as social media industry booms",
-   "href": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms",
-   "source": "NPR"
+   "title": "Criticism grows of potential BBC funding proposal as licence fee decision looms",
+   "href": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "title": "What you need to know about new White House press secretary Mike Waltz",
-   "href": "https://www.npr.org/2026/12/05/nx-s1-6066553/white-house-press-secretary-mike-waltz",
-   "source": "NPR"
+   "title": "A Timeline of Chuck Schumer’s Long Political Career",
+   "href": "https://www.nytimes.com/2026/12/06/us/politics/schumer-political-career-timeline.html",
+   "source": "NYT"
   }
  ],
  "alerts": {},
