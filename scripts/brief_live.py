@@ -641,9 +641,27 @@ def bat_live():
     return spiders, nsx, z06
 
 
+_STOP = set("""about after again against ahead amid among back been before being could does down
+    from have here into just know less more most much need over says said show some than that their them
+    then there these they this those what when where which while will with would your year years news
+    live update updates first last week today takes take make makes made want wants plan plans call calls
+    faces face amid report reports""".split())
+
+
+def _story_stems(title):
+    """Significant word stems of a headline. 'Executed'/'Execution' and 'Shooter'/'Shooting' share one."""
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", title.lower()) if w not in _STOP}
+
+
+def _same_story(a, b):
+    """Two headlines cover one event when they share two or more significant stems."""
+    return len(a & b) >= 2
+
+
 def headlines(only=None, limit=4):
-    """Top stories in the feed's own order, deduped across feeds."""
-    out, seen, errors = [], set(), 0
+    """Top stories, one per event: feeds take turns, and a headline about a story already shown
+    (the same outlet often runs several pieces on one event) is skipped."""
+    per_feed, errors = [], 0
     for name, url in FEEDS:
         try:
             feed = get(url)
@@ -651,6 +669,7 @@ def headlines(only=None, limit=4):
             print(f"{name} feed failed: {e}", file=sys.stderr)
             errors += 1
             continue
+        rows = []
         for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
             t = re.search(r"<title[^>]*>(.*?)</title>", item, re.S)
             h = re.search(r"<link>(.*?)</link>", item, re.S)
@@ -658,17 +677,26 @@ def headlines(only=None, limit=4):
                 continue
             clean = lambda x: html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", x)).strip()
             title, href = clean(t.group(1)), clean(h.group(1))
-            key = re.sub(r"\W+", "", title.lower())[:40]
-            if not href.startswith("https://") or key in seen or SKIP_WORDS.search(title):
+            if not href.startswith("https://") or SKIP_WORDS.search(title):
                 continue
             if only and not only.search(title):
                 continue
-            seen.add(key)
-            out.append({"title": title[:110], "href": href[:300], "source": name})
-            if len(out) >= limit:
-                return out
+            rows.append({"title": title[:110], "href": href[:300], "source": name})
+        per_feed.append(rows)
     if errors == len(FEEDS):
         raise RuntimeError("all news feeds failed")
+    out, shown = [], []
+    for rank in range(max((len(r) for r in per_feed), default=0)):
+        for rows in per_feed:
+            if rank >= len(rows):
+                continue
+            stems = _story_stems(rows[rank]["title"])
+            if any(_same_story(stems, s) for s in shown):
+                continue
+            shown.append(stems)
+            out.append(rows[rank])
+            if len(out) >= limit:
+                return out
     return out
 
 
