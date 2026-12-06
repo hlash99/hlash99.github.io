@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:25-08:00",
+ "updated": "2026-12-06T08:39-08:00",
  "date": "2026-12-06",
  "date_line": "Sunday · December 6 2026",
  "weather": {
@@ -114,10 +114,10 @@
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 79,
+  "checked": 77,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 59,
+   "CorvetteForum": 57,
    "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
