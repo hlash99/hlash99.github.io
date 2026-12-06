@@ -28,7 +28,7 @@
 <body>
 <main>
   <h1>Coach demo</h1>
-  <p>Simulates a full game (sloppy "human" vs the engine), analyses it and opens the coach overlays. Uses an in-memory store, so your real record is not touched. Add <code>?ai=stub</code> to force the stub evaluator, <code>?view=stats|quiz|none</code> to pick what opens, <code>?seed=N</code> for another game.</p>
+  <p>Simulates a full game (sloppy "human" vs the engine), analyses it and opens the coach overlays. Uses an in-memory store, so your real record is not touched. Add <code>?ai=stub</code> to force the stub evaluator, <code>?view=stats|quiz|none</code> to pick what opens, <code>?seed=N</code> for another game, <code>?verify=0</code> to switch the automatic rollout check off, <code>?verifyMs=2000</code> to shorten it per decision.</p>
   <div class="row">
     <button id="bReview">Open review</button>
     <button id="bFresh">Review with live analysis</button>
@@ -88,7 +88,7 @@
           decisions: [], mistakes: [], luck: null, timeline: [], diceStats: { 0: {}, 1: {} } });
     }
   }
-  const opts = () => ({ ai: client, onDrill: (d, extra) => { log('onDrill → ' + (d ? d.id + ' ' + d.dice.join('-') : '(none)') + (extra && extra.queue ? ' queue=' + extra.queue.length : '')); alert('onDrill(' + (d ? d.id : '') + ') — the real UI would load this position on the board.'); } });
+  const opts = () => ({ ai: client, verify: Q.get('verify') !== '0', verifyMs: +(Q.get('verifyMs') || 0) || undefined, onReport: r => { if (r.verified) log('rollout check: ' + JSON.stringify(r.verified) + ' PR ' + (r.engine && r.engine.pr != null ? r.engine.pr.toFixed(1) : '?') + ' → ' + (r.pr != null ? r.pr.toFixed(1) : '?')); }, onDrill: (d, extra) => { log('onDrill → ' + (d ? d.id + ' ' + d.dice.join('-') : '(none)') + (extra && extra.queue ? ' queue=' + extra.queue.length : '')); alert('onDrill(' + (d ? d.id : '') + ') — the real UI would load this position on the board.'); } });
   async function fresh() {
     record = simulate(seed);
     log('simulated game ' + record.id + ': ' + record.turns.length + ' turns, result ' + JSON.stringify(record.result));
@@ -100,9 +100,9 @@
   }
   (async function boot() {
     let real = false;
-    if (Q.get('ai') !== 'stub') { await load('../net.js'); real = await load('../ai.js') && window.BGAI && BGAI.rankTurns; }
+    if (Q.get('ai') !== 'stub') { await load('../wnet.js'); if (!window.BGWild) await load('../net.js'); real = await load('../ai.js') && window.BGAI && BGAI.rankTurns; }
     await load('../coach.js');
-    AI = real ? BGAI : BGAIStub; aiName = real ? 'real ai.js' + (window.BGNet ? ' + net.js' : ' (no net)') : 'stub';
+    AI = real ? BGAI : BGAIStub; aiName = real ? 'real ai.js' + (window.BGWild ? ' + wnet.js (wildbg)' : window.BGNet ? ' + net.js' : ' (no net)') + (BGAI.rolloutBatch ? ', rollouts available' : ', NO rolloutBatch') : 'stub';
     try { client = real && BGAI.client ? BGAI.client() : BGAIStub.client(); } catch (e) { client = AI; }
     BGCoach.store = BGCoach.makeStore(BGCoach.memoryStorage());   // never touch the owner's real data
     document.getElementById('log').textContent = 'AI: ' + aiName;

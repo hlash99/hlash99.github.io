@@ -160,14 +160,14 @@ section('rankTurns / chooseTurn basics and legality', () => {
   const r = AI.rankTurns(s, 0, [3, 1]);
   assert.strictEqual(r.length, 16);
   for (let i = 1; i < r.length; i++) assert.ok(r[i - 1].equity >= r[i].equity, 'sorted best first');
-  assert.ok(r[0].plies === 2 && r[r.length - 1].plies === 1);
+  assert.ok(r[0].plies >= 2 && r[r.length - 1].plies === 1);
   for (const t of r) { assert.ok(Array.isArray(t.moves) && t.pos && t.key === BG.key(t.pos)); assert.ok(Number.isFinite(t.equity)); }
   const shallow = AI.rankTurns(s, 0, [3, 1], { deep: false });
   assert.ok(shallow.every(t => t.plies === 1));
   // mustInclude forces a deep look at a named play
   const last = shallow[shallow.length - 1];
   const forced = AI.rankTurns(s, 0, [3, 1], { mustInclude: [last.key] });
-  assert.strictEqual(forced.find(t => t.key === last.key).plies, 2);
+  assert.ok(forced.find(t => t.key === last.key).plies >= 2);
   // forced pass → null / []
   const q = E(); q.bar[0] = 1; q.off[0] = 14; for (let i = 18; i < 24; i++) q.pts[i] = -2; q.off[1] = 3;
   for (const l of AI.LEVELS) assert.strictEqual(AI.chooseTurn(q, 0, [3, 4], l.id), null);
@@ -190,7 +190,7 @@ section('rankTurns / chooseTurn basics and legality', () => {
 section('2-ply equals an independent brute-force computation', () => {
   const pos = P({ 24: 1, 21: 1, 13: 4, 8: 3, 6: 4, 5: 2 }, { 24: 2, 13: 4, 8: 2, 7: 2, 6: 3, 4: 2 });
   const dice = [4, 2];
-  const r = AI.rankTurns(pos, 0, dice, { maxDeep: 3 });
+  const r = AI.rankTurns(pos, 0, dice, { maxDeep: 3, plies3: false });
   const money = e => e.equity;
   for (const t of r.filter(x => x.plies === 2)) {
     let eq = 0;
@@ -205,6 +205,46 @@ section('2-ply equals an independent brute-force computation', () => {
   }
   // 1-ply equity = −(opponent's on-roll equity)
   for (const t of AI.rankTurns(pos, 0, dice, { deep: false })) near(t.equity, -AI.evaluate(t.pos, 1).equity, 1e-9);
+});
+
+section('selective 3-ply search', () => {
+  const pos = P({ 24: 1, 21: 1, 13: 4, 8: 3, 6: 4, 5: 2 }, { 24: 2, 13: 4, 8: 2, 7: 2, 6: 3, 4: 2 });
+  let found = 0;
+  for (const dice of [[4, 2], [3, 1], [5, 2], [6, 3], [2, 1]]) {
+    const two = AI.rankTurns(pos, 0, dice, { plies3: false });
+    assert.ok(two.every(t => t.plies <= 2));
+    const three = AI.rankTurns(pos, 0, dice, { plies3: true });      // opt-in: 3-ply on close leaders
+    for (let i = 1; i < three.length; i++) assert.ok(three[i - 1].equity >= three[i].equity);
+    const deep = three.filter(t => t.plies === 3);
+    if (!deep.length) { assert.deepStrictEqual(three.map(t => t.key), two.map(t => t.key)); continue; }
+    found++;
+    assert.ok(deep.length >= 2 && deep.length <= 3);
+    assert.strictEqual(three[0].plies, 3, 'the top play is always one that was searched deepest');
+    for (const t of deep) {
+      near(t.equity, t.equity3, 1e-12); assert.ok(Number.isFinite(t.equity2));
+      near(two.find(x => x.key === t.key).equity, t.equity2, 1e-9, '2-ply value is kept');
+      // independent 3-ply: opponent's best 1-ply reply to each roll, then my best play for each of my rolls
+      let eq = 0;
+      for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) {
+        const replies = BG.legalTurns(t.pos, 1, [a, b]);
+        let node = t.pos, worst = Infinity;
+        for (const rp of replies) { const v = AI.evaluate(rp.pos, 0).equity; if (v < worst) { worst = v; node = rp.pos; } }
+        if (BG.result(node)) { eq += AI.evaluate(node, 0).equity / 36; continue; }
+        for (let c = 1; c <= 6; c++) for (let d = 1; d <= 6; d++) {
+          const mine = BG.legalTurns(node, 0, [c, d]);
+          let best = mine.length ? -Infinity : -AI.evaluate(node, 1).equity;
+          for (const m of mine) best = Math.max(best, -AI.evaluate(m.pos, 1).equity);
+          eq += best / 1296;
+        }
+      }
+      near(t.equity3, eq, 1e-9, '3-ply equity (no pruning with the heuristic evaluator)');
+    }
+  }
+  assert.ok(found >= 1, 'at least one close decision went to 3 plies');
+  // a hopeless time budget still returns a legal play quickly
+  const saved = AI.config.expertBudgetMs; AI.config.expertBudgetMs = 0;
+  const t = AI.chooseTurn(pos, 0, [4, 2], 'expert'); AI.config.expertBudgetMs = saved;
+  assert.ok(BG.legalTurns(pos, 0, [4, 2]).some(x => x.key === t.key));
 });
 
 section('obvious plays', () => {
@@ -273,7 +313,7 @@ section('cube: money', () => {
   // not on roll / dice already thrown → never
   assert.strictEqual(AI.shouldDouble(g, 1, 'expert'), false);
   // huge race lead → double, pass
-  g = moneyGame(P({ 6: 3, 5: 3, 4: 2 }, { 8: 3, 6: 5, 5: 4, 4: 3 }), 0);
+  g = moneyGame(P({ 6: 3, 5: 3, 4: 2 }, { 6: 5, 5: 4, 4: 3, 3: 2 }), 0);
   a = AI.analyzeCube(g, 0);
   assert.strictEqual(a.best, 'double-pass'); assert.ok(a.shouldDouble && !a.shouldTake && !a.tooGood);
   for (const l of AI.LEVELS) assert.strictEqual(AI.shouldDouble(g, 0, l.id), true, l.id);
@@ -290,7 +330,7 @@ section('cube: money', () => {
   assert.ok(a.pGammonWin > 0.5, 'closed-out three checkers is very gammonish: ' + a.pGammonWin);
   assert.ok(a.tooGood && a.best === 'no-double' && !a.shouldTake, 'too good to double');
   // holding the cube: opponent owns it → cannot double
-  g = moneyGame(P({ 6: 3, 5: 3, 4: 2 }, { 8: 3, 6: 5, 5: 4, 4: 3 }), 0); g.cube = 2; g.cubeOwner = 1;
+  g = moneyGame(P({ 6: 3, 5: 3, 4: 2 }, { 6: 5, 5: 4, 4: 3, 3: 2 }), 0); g.cube = 2; g.cubeOwner = 1;
   a = AI.analyzeCube(g, 0); assert.strictEqual(a.shouldDouble, false); assert.strictEqual(AI.shouldDouble(g, 0, 'expert'), false);
   // owning the cube makes the holder slower to redouble than to double
   const mid = P({ 13: 3, 8: 3, 6: 5, 5: 2, 4: 2 }, { 13: 3, 8: 3, 6: 5, 5: 2, 3: 2 });
@@ -318,7 +358,7 @@ section('cube: races follow the 8-9-12 rule and report race info', () => {
 });
 
 section('cube: match play', () => {
-  const lead = P({ 6: 3, 5: 3, 4: 2 }, { 8: 3, 6: 5, 5: 4, 4: 3 });
+  const lead = P({ 6: 3, 5: 3, 4: 2 }, { 6: 5, 5: 4, 4: 3, 3: 2 });
   // Crawford game: no doubling at all
   let g = moneyGame(lead, 0, { matchLen: 5, score: [3, 4], crawford: true });
   assert.strictEqual(AI.analyzeCube(g, 0).shouldDouble, false);
@@ -335,7 +375,7 @@ section('cube: match play', () => {
   for (const id of ['casual', 'intermediate', 'advanced', 'expert']) assert.strictEqual(AI.shouldDouble(g, 0, id), true, id + ' post-Crawford double');
   g = moneyGame(start, 0, { matchLen: 5, score: [1, 4], crawfordDone: true });   // trailer needs 4 (even): still doubles
   assert.ok(AI.analyzeCube(g, 0).shouldDouble);
-  const behind = P({ 8: 3, 6: 5, 5: 4, 4: 3 }, { 13: 3, 8: 4, 6: 5, 5: 3 });
+  const behind = P({ 13: 4, 8: 4, 6: 5, 5: 2 }, { 13: 3, 8: 4, 6: 5, 5: 3 });
   g = moneyGame(behind, 0, { matchLen: 5, score: [1, 4], crawfordDone: true });
   assert.ok(AI.analyzeCube(g, 0).shouldDouble, 'even as an underdog');
   // the leader at match point cannot double
@@ -365,6 +405,119 @@ section('cube: match play', () => {
   a = AI.analyzeCube(g, 0); assert.strictEqual(a.best, 'no-double'); assert.ok(a.shouldTake);
 });
 
+section('fast after-state generator matches the rules engine', () => {
+  const I = AI._internals, rng = mulberry32(21), die = () => 1 + Math.floor(rng() * 6);
+  let n = 0;
+  for (let g = 0; g < 40; g++) {
+    let pos = BG.newPosition(), turn = g & 1;
+    for (let k = 0; k < 300 && !BG.result(pos); k++) {
+      for (let rr = 0; rr < 3; rr++) {
+        const d = [die(), die()];
+        const a = BG.legalTurns(pos, turn, d).map(x => x.key).sort(), b = I.afterStates(pos, turn, d).map(x => x.key).sort();
+        assert.deepStrictEqual(b, a, 'after-states differ for ' + JSON.stringify(pos) + ' p' + turn + ' ' + d);
+        n++;
+      }
+      const t = AI.chooseTurn(pos, turn, [die(), die()], ['beginner', 'casual', 'advanced'][g % 3]);
+      if (t) pos = t.pos;
+      turn = 1 - turn;
+    }
+  }
+  assert.ok(n > 3000);
+});
+
+section('rolloutBatch', () => {
+  const s = BG.newPosition();
+  const ranked = AI.rankTurns(s, 0, [3, 1]);
+  const ps = [ranked[0].pos, ranked[1].pos, ranked[2].pos];
+  // determinism and reproducible extension by offset
+  const a = AI.rolloutBatch(ps, 1, { trials: 36, plies: 6, seed: 5 }), b = AI.rolloutBatch(ps, 1, { trials: 36, plies: 6, seed: 5 });
+  assert.deepStrictEqual(a.sum, b.sum); assert.deepStrictEqual(a.probs, b.probs);
+  assert.strictEqual(a.trials, 36); assert.strictEqual(a.plies, 6); assert.strictEqual(a.offset, 0); assert.ok(a.ms >= 0);
+  const h1 = AI.rolloutBatch(ps, 1, { trials: 18, plies: 6, seed: 5 }), h2 = AI.rolloutBatch(ps, 1, { trials: 18, plies: 6, seed: 5, offset: 18 });
+  for (let i = 0; i < 3; i++) { near(h1.sum[i] + h2.sum[i], a.sum[i], 1e-9); near(h1.sumSq[i] + h2.sumSq[i], a.sumSq[i], 1e-9); near(h1.diffSum[i] + h2.diffSum[i], a.diffSum[i], 1e-9); }
+  assert.notDeepStrictEqual(AI.rolloutBatch(ps, 1, { trials: 36, plies: 6, seed: 6 }).sum, a.sum);
+  // shape: index 0 has zero differences, diffs are consistent with the sums, probabilities are sums over trials
+  assert.strictEqual(a.diffSum[0], 0); assert.strictEqual(a.diffSumSq[0], 0);
+  for (let i = 1; i < 3; i++) near(a.diffSum[i], a.sum[i] - a.sum[0], 1e-9);
+  for (const pr of a.probs) { assert.ok(pr.pWin >= 0 && pr.pWin <= 36); assert.ok(pr.pGammonWin <= pr.pWin + 1e-9 && pr.pBgWin <= pr.pGammonWin + 1e-9 && pr.pGammonLoss <= 36 - pr.pWin + 1e-9); }
+  near(a.sum[0], 2 * a.probs[0].pWin - 36 + a.probs[0].pGammonWin - a.probs[0].pGammonLoss + a.probs[0].pBgWin - a.probs[0].pBgLoss, 1e-6);
+  // the first roll is stratified: over 36 trials every roll occurs exactly once → exact on last-roll positions
+  let q = P({ 5: 1, 2: 1 }, { 1: 1 });            // 19 of 36 rolls bear both off, otherwise the opponent is off next turn
+  let r = AI.rolloutBatch([q], 0, { trials: 36, plies: 0, seed: 1 });
+  near(r.probs[0].pWin, 19, 1e-9); near(r.sum[0], 19 - 17, 1e-9); near(r.sumSq[0], 36, 1e-9);
+  r = AI.rolloutBatch([q], 0, { trials: 36, plies: 4, seed: 99, offset: 72 }); near(r.sum[0], 2, 1e-9);
+  q = P({ 6: 1 }, { 1: 1 }); near(AI.rolloutBatch([q], 0, { trials: 36, plies: 10 }).probs[0].pWin, 27, 1e-9);
+  // already finished games score exactly, with multipliers
+  r = AI.rolloutBatch([P({}, { 3: 15 }), P({}, { 3: 2 }), P({ 3: 15 }, {})], 0, { trials: 4 });
+  assert.deepStrictEqual(r.sum, [8, 4, -8]); assert.deepStrictEqual(r.diffSum, [0, -4, -16]);
+  // symmetry: the mirrored position rolled out for the other player gives the same numbers
+  const m = AI.rolloutBatch(ps.map(BG.flip), 0, { trials: 36, plies: 6, seed: 5 });
+  for (let i = 0; i < 3; i++) { near(m.sum[i], a.sum[i], 1e-9); near(m.probs[i].pWin, a.probs[i].pWin, 1e-9); }
+  // 360 trials of the opening after the book play agree with the 2-ply value within noise
+  let sum = 0, sumSq = 0; const N = 360;
+  for (let off = 0; off < N; off += 36) { const o = AI.rolloutBatch([ps[0]], 1, { trials: 36, plies: 8, seed: 11, offset: off }); sum += o.sum[0]; sumSq += o.sumSq[0]; }
+  const mean = sum / N, se = Math.sqrt((sumSq / N - mean * mean) / N), twoPly = -ranked[0].equity;
+  console.log('    opening after 3-1 8/5 6/5 (opponent on roll): rollout ' + mean.toFixed(3) + ' ± ' + se.toFixed(3) + ', 2-ply ' + twoPly.toFixed(3));
+  assert.ok(Math.abs(mean - twoPly) < 4 * se + 0.05, 'rollout mean within noise of the 2-ply value');
+  // paired differences are far less noisy than the raw equities (common random numbers)
+  const big = AI.rolloutBatch(ps, 1, { trials: 72, plies: 6, seed: 3 });
+  const v = (s1, s2, n) => s2 / n - (s1 / n) ** 2;
+  assert.ok(v(big.diffSum[1], big.diffSumSq[1], 72) < v(big.sum[1], big.sumSq[1], 72) + v(big.sum[0], big.sumSq[0], 72), 'common dice: differences are less noisy than independent rollouts');
+});
+
+section('cube v2: last-roll references, rollout block, model switch', () => {
+  assert.strictEqual(AI.config.cubeModel, 'v2');
+  // roller either wins on this roll (probability p) or loses: double iff p > 1/2, take iff p <= 3/4
+  let n = 0;
+  for (let i = 1; i <= 6; i++) for (let j = i; j <= 6; j++) for (const three of [0, 1]) {
+    const mine = {}; mine[i] = 1; mine[j] = (mine[j] || 0) + 1; if (three) mine[1] = (mine[1] || 0) + 1;
+    const q = P(mine, { 1: 1 }), g = moneyGame(q, 0);
+    const p = AI._internals.boDist[AI._internals.boGet(AI._internals.boKey((() => { const a = new Int8Array(26); for (const k in mine) a[k] = mine[k]; return a; })()))][1];
+    if (Math.abs(p - 0.5) < 1e-9 || Math.abs(p - 0.75) < 1e-9) continue;
+    const a = AI.analyzeCube(g, 0);
+    near(a.pWin, p, 1e-6); near(a.noDouble, 2 * p - 1, 1e-6, 'no double = 2p-1'); near(a.doubleTake, 2 * (2 * p - 1), 1e-6);
+    assert.strictEqual(a.shouldDouble, p > 0.5, 'double iff p > 1/2 (p = ' + p.toFixed(3) + ')');
+    assert.strictEqual(a.shouldTake, p <= 0.75, 'take iff p <= 3/4 (p = ' + p.toFixed(3) + ')');
+    assert.strictEqual(AI.shouldDouble(g, 0, 'expert'), p > 0.5); assert.strictEqual(AI.shouldTake(g, 1, 'expert'), p <= 0.75);
+    n++;
+  }
+  assert.ok(n >= 30);
+  let a = AI.analyzeCube(moneyGame(P({ 5: 1, 2: 1 }, { 1: 1 }), 0), 0);      // 19/36
+  near(a.pWin, 19 / 36, 1e-9); assert.strictEqual(a.best, 'double-take');
+  a = AI.analyzeCube(moneyGame(P({ 6: 1 }, { 1: 1 }), 0), 0);                // 27/36 = 75%: double, and still (just) a take
+  assert.ok(a.shouldDouble && a.shouldTake);
+  a = AI.analyzeCube(moneyGame(P({ 6: 1, 5: 1 }, { 1: 1 }), 0), 0);          // 6/36: no double
+  assert.strictEqual(a.best, 'no-double');
+  // with the cube on the roller's side the same holds for redoubles; holding it without access never doubles
+  let g = moneyGame(P({ 5: 1, 2: 1 }, { 1: 1 }), 0); g.cube = 2; g.cubeOwner = 0;
+  assert.ok(AI.analyzeCube(g, 0).shouldDouble);
+  g.cubeOwner = 1; assert.ok(!AI.analyzeCube(g, 0).shouldDouble);
+  // two rolls from the end: the 2-ply lookahead is exact here as well (he owns nothing, cube centred)
+  const two = moneyGame(P({ 2: 2, 1: 2 }, { 1: 3 }), 0);       // I need doubles now or win next turn unless he rolls a double first
+  a = AI.analyzeCube(two, 0, { plies: 2 });
+  const pNow = 5 / 36 /* 1-1 is not enough */, pWinTot = pNow + (1 - pNow) * (30 / 36);
+  near(a.pWin, pWinTot, 1e-6); assert.strictEqual(a.plies, 2); assert.strictEqual(a.model, 'v2');
+  assert.ok(a.shouldDouble && !a.shouldTake, '86% with one exchange left is a pass');
+  // opening: no double, take; the report says which model and depth produced it
+  a = AI.analyzeCube(moneyGame(BG.newPosition(), 0), 0);
+  assert.strictEqual(a.best, 'no-double'); assert.ok(a.shouldTake); assert.strictEqual(a.model, 'v2'); assert.ok(a.plies >= 1);
+  assert.ok(a.formula && Number.isFinite(a.formula.noDouble));
+  // rollout probabilities → extra block with the root formula and an agreement flag
+  const mid = P({ 13: 3, 8: 3, 6: 5, 5: 2, 4: 2 }, { 13: 3, 8: 3, 6: 5, 5: 2, 3: 2 });
+  a = AI.analyzeCube(moneyGame(mid, 0), 0, { probs: { pWin: 0.9, pGammonWin: 0.1, pBgWin: 0, pGammonLoss: 0, pBgLoss: 0 } });
+  assert.ok(a.rollout && a.rollout.best === 'double-pass' && a.rollout.shouldTake === false);
+  near(a.rollout.pWin, 0.9, 1e-12); assert.strictEqual(a.rollout.agrees, a.rollout.best === a.best && a.rollout.shouldTake === a.shouldTake);
+  a = AI.analyzeCube(moneyGame(mid, 0), 0, { probs: { pWin: 0.5, pGammonWin: 0.1, pBgWin: 0.01, pGammonLoss: 0.1, pBgLoss: 0.01 } });
+  assert.strictEqual(a.rollout.best, 'no-double'); assert.ok(a.rollout.shouldTake); assert.strictEqual(a.rollout.doublePass, 1);
+  // the old model stays selectable
+  AI.config.cubeModel = 'v1';
+  a = AI.analyzeCube(moneyGame(mid, 0), 0); assert.strictEqual(a.model, 'v1');
+  assert.strictEqual(AI.shouldDouble(moneyGame(BG.newPosition(), 0), 0, 'expert'), false);
+  AI.config.cubeModel = 'v2';
+  // match play still uses the match-equity model
+  a = AI.analyzeCube(moneyGame(mid, 0, { matchLen: 5, score: [3, 3] }), 0); assert.strictEqual(a.model, 'v1');
+});
+
 section('match-aware checker play', () => {
   const I = AI._internals;
   // DMP: gammons are worthless both ways
@@ -391,9 +544,12 @@ section('pluggable net', () => {
   assert.ok(use(() => AI.chooseTurn(s, 0, [4, 2], 'advanced')) > 5);
   assert.ok(use(() => AI.chooseTurn(s, 0, [4, 2], 'expert')) > 50);
   assert.ok(use(() => AI.shouldDouble(moneyGame(s, 0), 0, 'expert')) > 20);
-  assert.ok(use(() => AI.shouldTake(moneyGame(s, 0), 1, 'advanced')) === 1);
+  assert.ok(use(() => AI.shouldTake(moneyGame(s, 0), 1, 'advanced')) > 20);
   for (const id of ['beginner', 'casual', 'intermediate']) {
-    assert.strictEqual(use(() => AI.chooseTurn(s, 0, [4, 2], id)), 0, id + ' stays on the heuristic');
+    assert.ok(use(() => AI.chooseTurn(s, 0, [4, 2], id)) > 5, id + ' judges plays with the best evaluator (plus noise)');
+    AI.config.weakBase = 'heuristic';
+    assert.strictEqual(use(() => AI.chooseTurn(s, 0, [4, 2], id)), 0, id + ' can be pinned to the heuristic');
+    AI.config.weakBase = 'best';
     assert.strictEqual(use(() => AI.shouldDouble(moneyGame(s, 0), 0, id)), 0);
   }
   // identical results to the heuristic because the fake wraps it
@@ -439,6 +595,9 @@ section('timing: worst-case expert move', () => {
     c.analyzeCube(moneyGame(s, 0), 0), c.shouldDouble(moneyGame(s, 0), 0, 'expert'), c.shouldTake(moneyGame(s, 0), 1, 'expert'),
     c.rollLuck(s, 0, [3, 1]), c.info(),
   ]);
+  const ro = await c.rolloutBatch([s], 0, { trials: 6, plies: 4, seed: 2 });
+  assert.deepStrictEqual(ro.sum, AI.rolloutBatch([s], 0, { trials: 6, plies: 4, seed: 2 }).sum);
+  assert.deepStrictEqual((await c.analyzeCube(moneyGame(s, 0), 0, { probs: ev })).rollout.best, 'no-double');
   assert.deepStrictEqual(ev, AI.evaluate(s, 0)); near(wp, AI.winProb(s, 1), 1e-12);
   assert.deepStrictEqual(ranked.map(t => t.key), AI.rankTurns(s, 0, [4, 2]).map(t => t.key));
   assert.strictEqual(turn.key, AI.chooseTurn(s, 1, [3, 1], 'expert').key);

@@ -56,26 +56,44 @@
       for (j = 0; j < n; j++) h[j] /= s;
     }
   }
-  function forward(layers) {
-    var L = layers[0], h = L.out, no = L.o, W = L.W, j, k;
-    h.set(L.B);
-    var off, v;
-    for (k = 0; k < nIn; k++) {
-      off = idx[k] * no; v = val[k];
-      if (v === 1) for (j = 0; j < no; j++) h[j] += W[off + j];
-      else for (j = 0; j < no; j++) h[j] += v * W[off + j];
+  // Forward pass. Inputs and hidden activations are sparse (hard-sigmoid / ReLU clamp many units to 0),
+  // so each layer adds the weight columns of its non-zero inputs — eight (then four) columns per sweep
+  // over the output vector, which cuts the loads/stores of the accumulator.
+  var nzI = new Int32Array(512), nzV = new Float32Array(512);
+  function accumulate(h, W, no, n) {
+    var k = 0, j, o1, o2, o3, o4, o5, o6, o7, o8, v1, v2, v3, v4, v5, v6, v7, v8;
+    for (; k + 7 < n; k += 8) {
+      o1 = nzI[k] * no; o2 = nzI[k + 1] * no; o3 = nzI[k + 2] * no; o4 = nzI[k + 3] * no;
+      o5 = nzI[k + 4] * no; o6 = nzI[k + 5] * no; o7 = nzI[k + 6] * no; o8 = nzI[k + 7] * no;
+      v1 = nzV[k]; v2 = nzV[k + 1]; v3 = nzV[k + 2]; v4 = nzV[k + 3]; v5 = nzV[k + 4]; v6 = nzV[k + 5]; v7 = nzV[k + 6]; v8 = nzV[k + 7];
+      for (j = 0; j < no; j++) {
+        h[j] += v1 * W[o1 + j] + v2 * W[o2 + j] + v3 * W[o3 + j] + v4 * W[o4 + j] +
+          v5 * W[o5 + j] + v6 * W[o6 + j] + v7 * W[o7 + j] + v8 * W[o8 + j];
+      }
     }
+    for (; k + 3 < n; k += 4) {
+      o1 = nzI[k] * no; o2 = nzI[k + 1] * no; o3 = nzI[k + 2] * no; o4 = nzI[k + 3] * no;
+      v1 = nzV[k]; v2 = nzV[k + 1]; v3 = nzV[k + 2]; v4 = nzV[k + 3];
+      for (j = 0; j < no; j++) h[j] += v1 * W[o1 + j] + v2 * W[o2 + j] + v3 * W[o3 + j] + v4 * W[o4 + j];
+    }
+    for (; k < n; k++) {
+      o1 = nzI[k] * no; v1 = nzV[k];
+      for (j = 0; j < no; j++) h[j] += v1 * W[o1 + j];
+    }
+  }
+  function forward(layers) {
+    var L = layers[0], h = L.out, no = L.o, k, n;
+    h.set(L.B);
+    for (k = 0; k < nIn; k++) { nzI[k] = idx[k]; nzV[k] = val[k]; }
+    accumulate(h, L.W, no, nIn);
     act(L.a, h, no);
     for (var l = 1; l < layers.length; l++) {
-      var P = layers[l], x = h, ni = P.i; no = P.o; W = P.W; h = P.out;
+      var P = layers[l], x = h, ni = P.i, v;
+      no = P.o; h = P.out;
       h.set(P.B);
-      for (k = 0; k < ni; k++) {
-        v = x[k];
-        if (v === 0) continue;
-        off = k * no;
-        if (v === 1) for (j = 0; j < no; j++) h[j] += W[off + j];
-        else for (j = 0; j < no; j++) h[j] += v * W[off + j];
-      }
+      n = 0;
+      for (k = 0; k < ni; k++) { v = x[k]; if (v !== 0) { nzI[n] = k; nzV[n++] = v; } }
+      accumulate(h, P.W, no, n);
       act(P.a, h, no);
     }
     return h;

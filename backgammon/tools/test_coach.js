@@ -9,7 +9,7 @@ if (process.env.COACH_AI !== 'stub' && fs.existsSync(path.join(__dirname, '..', 
   try {
     if (fs.existsSync(path.join(__dirname, '..', 'net.js'))) { try { global.BGNet = require('../net.js'); } catch (e) { console.log('net.js failed to load:', e.message); } }
     const real = require('../ai.js');
-    if (real && real.rankTurns && real.analyzeCube) { AI = real; aiName = 'real ai.js' + (global.BGNet ? ' + net.js' : ''); }
+    if (real && real.rankTurns && real.analyzeCube) { AI = real; let inf = ''; try { const i = real.info(); inf = ' [' + (i.evaluator || i.name || (i.meta && i.meta.note) || (i.net ? 'net' : 'heuristic')) + ']'; } catch (e) { /* optional */ } aiName = 'real ai.js' + String(inf).slice(0, 70); }
   } catch (e) { console.log('ai.js present but failed to load, using stub:', e.message); }
 }
 const E = () => ({ pts: new Array(24).fill(0), bar: [0, 0], off: [0, 0] });
@@ -270,6 +270,128 @@ let f0; let n = 0; const ok = (name) => { n++; if (process.env.V) console.log(' 
   assert.equal(SB.getRecord().games, 0); SB.saveGame(rec, rep); SB.getDrills(); SB.reset(); SB.exportAll();
   ok('drills / backup');
   assert.equal(C.ratingFor(2), 'World Champion'); assert.equal(C.ratingFor(10), 'Advanced'); assert.equal(C.ratingFor(31), 'Distracted'); assert.equal(C.severityOf(0.12), 'blunder'); assert.equal(C.severityOf(0.019), 'ok');
+
+  // ---------- rollout verification ----------
+  const mse = C._internals.meanSE(4, 4, 6); assert.equal(mse.mean, 1); assert.ok(Math.abs(mse.se - Math.sqrt(2 / 3 / 4)) < 1e-12);
+  assert.equal(C._internals.meanSE(1, 3, 9).se, Infinity);
+  assert.equal(C.rolloutVerdict(0.14, 0.015, 0.15), 'confirmed'); assert.equal(C.rolloutVerdict(0.10, 0.05, 0.15), 'confirmed');
+  assert.equal(C.rolloutVerdict(0.05, 0.01, 0.15), 'smaller'); assert.equal(C.rolloutVerdict(0.30, 0.02, 0.08), 'larger');
+  assert.equal(C.rolloutVerdict(0.005, 0.01, 0.15), 'not-confirmed'); assert.equal(C.rolloutVerdict(-0.01, 0.01, 0.15), 'not-confirmed');
+  assert.equal(C.rolloutVerdict(-0.05, 0.02, 0.15), 'overturned'); assert.equal(C.rolloutVerdict(0.01, 0.06, 0.08), 'info'); assert.equal(C.rolloutVerdict(0.01, 0.03, 0.08), 'not-confirmed'); assert.equal(C.rolloutVerdict(0.015, 0.004, 0.15), 'smaller');
+  // scripted rolloutBatch: every trial's paired difference is d ± a → mean d, sd ≈ a
+  const fakeRO = (dd, aa, delay) => { const f = { calls: [], rolloutBatch(positions, onRoll, o) {
+    f.calls.push({ n: positions.length, onRoll, trials: o.trials, offset: o.offset, seed: o.seed, plies: o.plies });
+    const k = o.trials, z = positions.map(() => 0), r = { trials: k, plies: o.plies, offset: o.offset, ms: 1, sum: z.slice(), sumSq: z.slice(),
+      diffSum: positions.map((_, i) => (i === 1 ? k * dd : 0)), diffSumSq: positions.map((_, i) => (i === 1 ? k * (dd * dd + aa * aa) : 0)), probs: positions.map(() => ({ pWin: k * 0.5, pGammonWin: 0, pBgWin: 0, pGammonLoss: 0, pBgLoss: 0 })) };
+    return delay ? new Promise(res => setTimeout(() => res(r), delay)) : r; } }; return f; };
+  q = E(); q.pts[5] = 2; q.pts[4] = 2; q.pts[3] = 2; q.pts[7] = 2; q.pts[12] = 2; q.off[0] = 5; q.pts[0] = -2; q.pts[18] = -5; q.pts[19] = -3; q.pts[20] = -3; q.off[1] = 2;
+  safe = turnBy(q, [4, 2], '8/6 8/4'); loose = turnBy(q, [4, 2], '13/11 13/9');
+  const mkDec = async () => Object.assign({ kind: 'move', i: 5, n: 6, posBefore: q, counted: true, cube: 1, cubeOwner: -1 }, await C.gradeMove(q, [4, 2], loose.moves, scripted(safe.key, 0.15)));
+  let dec = await mkDec(), fr = fakeRO(0.15, 0.2);
+  let v = await C.verifyMove(dec, fr);
+  assert.equal(v.trials, 108); assert.equal(v.verdict, 'confirmed'); assert.ok(Math.abs(v.loss - 0.15) < 1e-9); assert.ok(Math.abs(v.se - 0.2 / Math.sqrt(107)) < 1e-9);
+  assert.ok(Math.abs(v.ci95[0] - (0.15 - 1.96 * v.se)) < 1e-12); assert.equal(v.severity, 'blunder'); assert.ok(Math.abs(v.engineLoss - 0.15) < 1e-9); assert.ok(/Rollout \(108 trials, 10 plies\): your play loses 0\.15 ± 0\.04 — confirmed blunder/.test(v.text), v.text);
+  assert.deepEqual(fr.calls.map(c => c.offset), [0, 12, 24, 36, 48, 60, 72, 84, 96]); assert.ok(fr.calls.every(c => c.n === 2 && c.onRoll === 1 && c.trials === 12 && c.seed === fr.calls[0].seed && c.plies === 10));
+  fr = fakeRO(0.01, 0.3); v = await C.verifyMove(dec, fr); assert.equal(v.trials, 360); assert.equal(v.verdict, 'not-confirmed'); assert.equal(v.severity, 'ok'); assert.ok(/does not confirm/.test(v.text) && /close call/.test(v.text));
+  v = await C.verifyMove(dec, fakeRO(-0.1, 0.2)); assert.equal(v.verdict, 'overturned'); assert.equal(v.adjLoss, 0); assert.ok(/disagrees with the engine/.test(v.text));
+  v = await C.verifyMove(dec, fakeRO(0.04, 0.1)); assert.equal(v.verdict, 'smaller'); assert.equal(v.severity, 'inaccuracy'); assert.ok(Math.abs(v.adjLoss - 0.04) < 1e-9);
+  dec.loss = 0.07; dec.severity = 'mistake'; v = await C.verifyMove(dec, fakeRO(0.3, 0.2)); assert.equal(v.verdict, 'larger'); assert.equal(v.severity, 'blunder'); dec = await mkDec();
+  fr = fakeRO(0.15, 0.2, 30); let tv = Date.now(), seen = [];
+  v = await C.verifyMove(dec, fr, { budgetMs: 100, onProgress: p2 => seen.push(p2.trials) });
+  assert.ok(v.trials >= 12 && v.trials < 108, 'budget stop ' + v.trials); assert.ok(Date.now() - tv < 1000); assert.deepEqual(seen, fr.calls.map((c, k) => 12 * (k + 1))); assert.equal(v.verdict, v.trials >= 36 ? 'confirmed' : 'info');
+  // extend continues the same stream
+  fr = fakeRO(0.15, 0.2); dec.rollout = await C.verifyMove(dec, fr); const v2 = await C.verifyMove(dec, fr, { extend: true, maxTrials: 240 });
+  assert.equal(v2.trials, 240); assert.equal(fr.calls[fr.calls.length - 1].offset, 228); assert.equal(fr.calls[9].offset, 108); delete dec.rollout;
+  // nothing to roll out
+  assert.equal(await C.verifyMove(dec, { rankTurns() {}, analyzeCube() {}, evaluate() {}, winProb() {} }), null);
+  assert.equal(await C.verifyMove(Object.assign({}, dec, { book: true }), fakeRO(0.1, 0.1)), null);
+  assert.equal(await C.verifyMove(Object.assign({}, dec, { forced: true }), fakeRO(0.1, 0.1)), null);
+  assert.equal(await C.verifyMove(Object.assign({}, dec, { played: dec.best }), fakeRO(0.1, 0.1)), null);
+  // a second-best candidate within 0.03 rides along as position 2
+  const d3 = await mkDec(); const other = d3.candidates.find(c => !c.best && !c.played); other.equity = d3.best.equity - 0.01;
+  fr = fakeRO(0.15, 0.2); v = await C.verifyMove(d3, fr); assert.equal(fr.calls[0].n, 3); assert.equal(v.alt.notation, other.notation);
+  ok('verifyMove');
+  // cube: rollout probabilities → analyzeCube(…, {probs}) → verdict
+  const cubeRO = (pw, sd, withBlock) => ({ rolloutBatch(positions, onRoll, o) { const k = o.trials, e = 2 * pw - 1;
+      return { trials: k, plies: o.plies, offset: o.offset, ms: 1, sum: [k * e], sumSq: [k * (e * e + sd * sd)], diffSum: [0], diffSumSq: [0], probs: [{ pWin: k * pw, pGammonWin: k * 0.1, pBgWin: 0, pGammonLoss: k * 0.1, pBgLoss: 0 }] }; },
+    analyzeCube(game, player, o) { const out = { pWin: 0.75, pGammonWin: 0.2, pGammonLoss: 0.05, noDouble: 0.5, doubleTake: 0.8, doublePass: 1, best: 'double-take' };
+      if (withBlock !== false && o && o.probs) { const e = 2 * o.probs.pWin - 1; out.rollout = { noDouble: e, doubleTake: 2 * e - 0.2, doublePass: 1 }; } return out; }, rankTurns() {}, evaluate() {}, winProb() {} });
+  const cdec = Object.assign({ i: 9, n: 10, posBefore: BG.newPosition(), cube: 1, cubeOwner: -1, counted: true }, await C.gradeCube({ pos: BG.newPosition(), turn: 0, cube: 1, cubeOwner: -1 }, 'no-double', cubeRO(0.5, 0.5)));
+  assert.ok(Math.abs(cdec.loss - 0.3) < 1e-9); assert.equal(cdec.severity, 'blunder');
+  v = await C.verifyCube(cdec, cubeRO(0.5, 0.5)); assert.equal(v.trials, 360); assert.equal(v.verdict, 'overturned'); assert.ok(Math.abs(v.probs.pWin - 0.5) < 1e-9); assert.equal(v.adjLoss, 0); assert.ok(/was right/.test(v.text));
+  v = await C.verifyCube(cdec, cubeRO(0.8, 0.5)); assert.equal(v.verdict, 'confirmed'); assert.ok(Math.abs(v.loss - 0.4) < 1e-9); assert.ok(Math.abs(v.equities.noDouble - 0.6) < 1e-9);
+  v = await C.verifyCube(cdec, cubeRO(0.62, 0.5)); assert.equal(v.verdict, 'not-confirmed'); assert.ok(v.lossRange[0] < 0.02 && v.lossRange[1] > 0.02); assert.ok(v.adjLoss < 0.02);
+  v = await C.verifyCube(cdec, cubeRO(0.65, 0.9), { maxTrials: 36 }); assert.equal(v.verdict, 'info'); assert.ok(v.lossRange[1] >= 0.3 && v.lossRange[0] < 0.02, JSON.stringify(v.lossRange)); assert.ok(Math.abs(v.adjLoss - 0.3) < 1e-9);
+  v = await C.verifyCube(cdec, cubeRO(0.62, 0.02)); assert.equal(v.verdict, 'smaller'); assert.ok(Math.abs(v.loss - 0.04) < 1e-9); assert.equal(v.severity, 'inaccuracy');
+  v = await C.verifyCube(cdec, cubeRO(0.62, 0.02, false)); assert.equal(v.verdict, 'info'); assert.equal(v.equities, null); assert.ok(/62%/.test(v.text) && /75%/.test(v.text));
+  // a take/pass decision by the human rolls out with the computer (the doubler) on roll
+  const tdec = Object.assign({ i: 3, n: 4, posBefore: BG.newPosition(), cube: 1, cubeOwner: -1, counted: true }, await C.gradeCube({ type: 'double', player: 1, posBefore: BG.newPosition(), cube: 1, cubeOwner: -1 }, 'pass', cubeRO(0.5, 0.5)));
+  let rolledBy = null; const tro = cubeRO(0.6, 0.02); const orig = tro.rolloutBatch; tro.rolloutBatch = (ps, onRoll, o) => { rolledBy = onRoll; return orig(ps, onRoll, o); };
+  v = await C.verifyCube(tdec, tro); assert.equal(rolledBy, 1); assert.equal(tdec.player, 0); assert.ok(v.verdict);
+  ok('verifyCube');
+  // whole report: verdicts scripted per decision (1st target overturned, 2nd not confirmed, rest confirmed)
+  const repV = await C.analyzeGame(rec, Stub, null, { luck: false });
+  const tg = C.verifyTargets(repV, 8); assert.ok(tg.length >= 2, 'need at least two flagged plays, got ' + tg.length);
+  for (let k = 1; k < tg.length; k++) assert.ok(tg[k - 1].loss >= tg[k].loss);
+  const SV = C.makeStore(C.memoryStorage(), () => clock); SV.saveGame(rec, repV);
+  const drillIds = () => SV.getDrills({ source: 'game' }).map(x => x.id);
+  const before = { pr: repV.pr, bl: repV.counts.blunders, mi: repV.counts.mistakes, total: repV.totalLoss, drills: drillIds(), nm: repV.mistakes.length };
+  const plan = {}; tg.forEach((d, k) => { plan[d.i] = k === 0 ? -0.2 : k === 1 ? 0 : d.loss; });
+  let curI = null; const events = [];
+  const scriptedV = { rolloutBatch(positions, onRoll, o) { const dd = plan[curI], k = o.trials;
+      return { trials: k, plies: o.plies, offset: o.offset, ms: 1, sum: positions.map(() => k * (dd > 0 ? 0.6 : 0)), sumSq: positions.map(() => k * 0.4), diffSum: positions.map((_, i) => (i === 1 ? k * dd : 0)), diffSumSq: positions.map((_, i) => (i === 1 ? k * (dd * dd + 0.01) : 0)),
+        probs: positions.map(() => ({ pWin: k * (dd > 0 ? 0.8 : 0.5), pGammonWin: 0, pBgWin: 0, pGammonLoss: 0, pBgLoss: 0 })) }; },
+    analyzeCube(game, player, o) { const a = Stub.analyzeCube(game, player); if (o && o.probs) { const dd = plan[curI]; const act = repV.decisions.find(x => x.i === curI && x.kind === 'cube').action; const bad = dd > 0;
+        // make the rolled-out cube equities agree (bad) or disagree (not bad) with the flagged error
+        const good = { 'no-double': { noDouble: 0.3, doubleTake: 0.1, doublePass: 1 }, double: { noDouble: 0.3, doubleTake: 0.6, doublePass: 1 }, take: { noDouble: 0.5, doubleTake: 0.7, doublePass: 1 }, pass: { noDouble: 0.9, doubleTake: 1.5, doublePass: 1 } };
+        const wrong = { 'no-double': { noDouble: 0.3, doubleTake: 0.3 + dd, doublePass: 1 }, double: { noDouble: 0.3 + dd, doubleTake: 0.3, doublePass: 1 }, take: { noDouble: 0.9, doubleTake: 1 + dd, doublePass: 1 }, pass: { noDouble: 0.5, doubleTake: 1 - dd, doublePass: 1 } };
+        a.rollout = bad ? wrong[act] : good[act]; } return a; }, rankTurns() {}, evaluate() {}, winProb() {} };
+  await C.verifyReport(rec, repV, scriptedV, { onProgress: e2 => { if (e2.phase === 'start') curI = e2.i; events.push(e2.phase + ':' + (e2.i != null ? e2.i : '') + ':' + e2.done); } });
+  assert.equal(tg[0].rollout.verdict, 'overturned'); assert.equal(tg[1].rollout.verdict, 'not-confirmed');
+  tg.slice(2).forEach(d => assert.equal(d.rollout.verdict, 'confirmed', d.kind + ' ' + d.rollout.text));
+  tg.forEach(d => { assert.ok(d.engineLoss >= 0.06); assert.ok(d.engineSeverity); assert.ok(d.rollout.text.length > 20); });
+  assert.equal(tg[0].loss, 0); assert.equal(tg[0].severity, 'ok'); assert.ok(tg[1].loss < 0.02); assert.ok(tg[0].engineLoss > 0.06);
+  if (tg[2]) { assert.equal(tg[2].loss, tg[2].engineLoss); assert.equal(tg[2].headline, tg[2].engineHeadline); }
+  assert.deepEqual(repV.verified, Object.assign({}, repV.verified, { done: tg.length, total: tg.length, judged: tg.length, confirmed: tg.length - 2, unconfirmed: 2, changed: 2, finished: true }));
+  assert.equal(repV.mistakes.length, before.nm - 2); assert.ok(!repV.mistakes.includes(tg[0]) && !repV.mistakes.includes(tg[1]));
+  assert.deepEqual(C.unconfirmedOf(repV).map(d => d.i).sort(), [tg[0].i, tg[1].i].sort());
+  assert.ok(repV.pr < before.pr); assert.equal(repV.counts.blunders + repV.counts.mistakes, before.bl + before.mi - 2); assert.ok(Math.abs(repV.engine.pr - before.pr) < 1e-9);
+  assert.ok(Math.abs(repV.totalLoss - (before.total - tg[0].engineLoss - tg[1].engineLoss + tg[1].loss)) < 1e-9);
+  assert.ok(/Rollout check: \d+ of \d+ flagged plays? confirmed; 2 did not hold up/.test(repV.summaryText), repV.summaryText);
+  assert.ok(repV.claudeExport.includes('NOT UPHELD BY ROLLOUT') && repV.claudeExport.includes('Rollout ('));
+  assert.equal(events[0], 'start:' + tg[0].i + ':0'); assert.equal(events[events.length - 1], 'done::' + tg.length); assert.ok(events.some(x => x.indexOf('progress:') === 0));
+  assert.equal(C.verifyTargets(repV).length, 0);
+  // drills: unconfirmed ones are removed on save, confirmed ones stay; nothing is re-created
+  SV.saveGame(rec, repV); const after = drillIds();
+  [tg[0], tg[1]].forEach(d => { if (d.kind === 'move') { assert.ok(before.drills.includes(rec.id + ':' + d.i)); assert.ok(!after.includes(rec.id + ':' + d.i), 'drill removed'); } });
+  tg.slice(2).forEach(d => { if (d.kind === 'move' && !d.hintUsed) assert.ok(after.includes(rec.id + ':' + d.i)); });
+  assert.equal(after.length, before.drills.length - [tg[0], tg[1]].filter(d => d.kind === 'move').length);
+  const back = SV.getGame(rec.id).report; assert.equal(back.verified.unconfirmed, 2); assert.equal(back.decisions.find(d => d.i === tg[0].i && d.kind === tg[0].kind).rollout.verdict, 'overturned'); assert.equal(back.mistakes.length, repV.mistakes.length);
+  assert.ok(Math.abs(SV.getHistory()[0].pr - repV.pr) < 1e-9);
+  // budget: a tiny total budget stops early and says so
+  const repB = await C.analyzeGame(rec, Stub, null, { luck: false }); curI = null;
+  await C.verifyReport(rec, repB, fakeRO(0.2, 0.1, 25), { budgetMs: 60, max: 8 });
+  assert.ok(repB.verified.done >= 1 && repB.verified.done < C.verifyTargets(repB, 99).length + repB.verified.done || tg.length === 1); if (tg.length > 2) assert.equal(repB.verified.finished, false);
+  // no rollout support → nothing changes
+  const repN = await C.analyzeGame(rec, Stub, null, { luck: false }); await C.verifyReport(rec, repN, { rankTurns() {}, analyzeCube() {}, evaluate() {}, winProb() {} });
+  assert.equal(repN.verified.done, 0); assert.equal(repN.pr, before.pr);
+  assert.deepEqual(SV.getSettings(), { autoVerify: true }); SV.setSettings({ autoVerify: false }); assert.equal(SV.getSettings().autoVerify, false);
+  ok('verifyReport');
+  // end-to-end with the stub's own rollout, and with the real engine when it has the primitive
+  const repS = await C.analyzeGame(rec, Stub, null, { luck: false }); let tS = Date.now();
+  await C.verifyReport(rec, repS, Stub, { perDecisionMs: 400 });
+  console.log('  stub rollout: ' + repS.verified.done + ' decisions in ' + (Date.now() - tS) + ' ms → ' + repS.decisions.filter(d => d.rollout).map(d => d.rollout.verdict + '@' + d.rollout.trials).join(', '));
+  repS.decisions.filter(d => d.rollout).forEach(d => { assert.ok(C.VERDICT_LABEL[d.rollout.verdict]); assert.ok(d.rollout.trials >= 12); });
+  if (AI !== Stub && AI.rolloutBatch) {
+    const repR = await C.analyzeGame(rec, AI, null, { luck: false }); const prE = repR.pr; tS = Date.now();
+    await C.verifyReport(rec, repR, AI, { max: 4, perDecisionMs: process.env.COACH_RO_MS ? +process.env.COACH_RO_MS : 3000 });
+    const rolled = repR.decisions.filter(d => d.rollout);
+    console.log('  real rollout: ' + rolled.length + ' decisions in ' + (Date.now() - tS) + ' ms, PR ' + prE.toFixed(1) + ' → ' + repR.pr.toFixed(1));
+    rolled.forEach(d => console.log('    turn ' + d.n + ' ' + d.kind + ' engine ' + d.engineLoss.toFixed(3) + ' → ' + d.rollout.verdict + ': ' + d.rollout.text));
+    assert.ok(rolled.length >= 1); rolled.forEach(d => { assert.ok(C.VERDICT_LABEL[d.rollout.verdict]); assert.ok(d.rollout.trials >= 12); if (d.kind === 'move') assert.ok(isFinite(d.rollout.loss)); });
+    JSON.parse(JSON.stringify(repR));
+    ok('real rollout');
+  }
   assert.equal(C.ui, null);
   console.log('OK coach: ' + n + ' groups passed (AI: ' + aiName + ')');
 })().catch(e => { console.error(e); process.exit(1); });

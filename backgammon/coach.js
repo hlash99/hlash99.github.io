@@ -16,6 +16,7 @@
   const SEVERITY = { ok: 0.02, inaccuracy: 0.06, mistake: 0.12, blunder: Infinity,
     order: ['ok', 'inaccuracy', 'mistake', 'blunder'],
     label: { ok: 'Good', inaccuracy: 'Inaccuracy', mistake: 'Mistake', blunder: 'Blunder' } };
+  const CUBE_TOLERANCE = 0.05;
   function severityOf(loss) {
     return loss < SEVERITY.ok ? 'ok' : loss < SEVERITY.inaccuracy ? 'inaccuracy' : loss < SEVERITY.mistake ? 'mistake' : 'blunder';
   }
@@ -302,6 +303,7 @@
     ['rankTurns', 'analyzeCube', 'evaluate', 'winProb'].forEach(k => {
       w[k] = (...a) => { try { return Promise.resolve(ai[k](...a)); } catch (e) { return Promise.reject(e); } };
     });
+    if (typeof ai.rolloutBatch === 'function') w.rolloutBatch = (...a) => { try { return Promise.resolve(ai.rolloutBatch(...a)); } catch (e) { return Promise.reject(e); } };
     return w;
   }
 
@@ -530,7 +532,19 @@
         explanation: nLegal ? 'Only one legal play with this roll.' : 'No checker could move with this roll.', tip: '' });
     }
     const A = wrapAI(ai);
-    const ranked = (await A.rankTurns(posBefore, player, dice, o.rank)) || [];
+    let ranked = (await A.rankTurns(posBefore, player, dice, o.rank)) || [];
+    // Close calls and moderate errors get a second, deeper look (selective 3-ply) so the verdict the
+    // player learns from is the engine's best one; clear-cut plays and big blunders don't need it.
+    if (!(o.rank && (o.rank.deep === false || o.rank.plies3 !== undefined)) && ranked.length > 1) {
+      const pl0 = ranked.find(c => (c.key || BG.key(c.pos)) === pkey);
+      const l0 = pl0 ? ranked[0].equity - pl0.equity : 0;
+      if (l0 >= 0.02 && l0 <= 0.2) {
+        try {
+          const r2 = await A.rankTurns(posBefore, player, dice, Object.assign({}, o.rank, { plies3: true, mustInclude: [pkey] }));
+          if (r2 && r2.length) ranked = r2;
+        } catch (e) { /* keep the 2-ply ranking */ }
+      }
+    }
     const cands = ranked.map(c => ({ moves: c.moves, pos: c.pos, key: c.key || BG.key(c.pos), equity: c.equity, plies: c.plies }));
     let pi = cands.findIndex(c => c.key === pkey);
     if (pi < 0) {  // not among the engine's turns (should not happen for legal plays): evaluate directly
@@ -595,7 +609,7 @@
   /** Hint: best play + what it does. → { best:{moves,equity,notation}, candidates, text, book } */
   async function hint(pos, dice, ai, opts) {
     const o = opts || {}, player = o.player || 0;
-    const ranked = (await wrapAI(ai).rankTurns(pos, player, dice, o.rank)) || [];
+    const ranked = (await wrapAI(ai).rankTurns(pos, player, dice, Object.assign({ plies3: true }, o.rank))) || [];
     if (!ranked.length) return { best: null, candidates: [], text: 'No legal play with this roll.', book: false };
     const book = bookFor(pos, player, dice);
     let best = ranked[0];
@@ -658,6 +672,9 @@
     let loss, best;
     if (byRoller) { best = dbl > nd ? 'double' : 'no-double'; loss = action === 'double' ? Math.max(0, nd - dbl) : Math.max(0, dbl - nd); }
     else { best = takeRight ? 'take' : 'pass'; loss = action === 'take' ? Math.max(0, dt - dp) : Math.max(0, dp - dt); }
+    // The engine's cube equities shift by roughly 0.05 from one ply to the next, so a smaller gap is a
+    // close call, not an error: it is not counted against the player.
+    if (loss < CUBE_TOLERANCE) loss = 0;
     const severity = severityOf(loss);
     const race = BG.isRace(game.pos), rn = race ? raceNotes(game.pos, roller, redouble) : null;
     const W = a.pWin, G = a.pGammonWin || 0, GL = a.pGammonLoss || 0;
@@ -822,11 +839,23 @@
   }
 
   function buildReport(record, decisions, timeline, diceStats, luck, rawAI) {
+    const report = { version: VERSION, id: record.id, level: record.level, result: record.result || null,
+      decisions, mistakes: [], timeline, luck, diceStats: { 0: diceStats[0], 1: diceStats[1] },
+      evaluator: rawAI && rawAI.isStub ? 'stub heuristic' : 'engine', summaryText: '', claudeExport: '' };
+    recomputeReport(record, report);
+    report.engine = { pr: report.pr, errorRate: report.errorRate, rating: report.rating, totalLoss: report.totalLoss,
+      blunders: report.counts.blunders, mistakes: report.counts.mistakes, inaccuracies: report.counts.inaccuracies };
+    return report;
+  }
+  /** (Re)derive every aggregate of a report from its decisions — used after analysis and again
+   *  whenever rollout verification adjusts a decision's loss. Mutates and returns the report. */
+  function recomputeReport(record, report) {
+    const decisions = report.decisions || [];
     const counted = decisions.filter(d => d.counted);
     const totalLoss = counted.reduce((s, d) => s + d.loss, 0);
     const avg = counted.length ? totalLoss / counted.length : null;
     const errorRate = avg == null ? null : avg * 1000, pr = avg == null ? null : avg * 500;
-    const mistakes = decisions.filter(d => d.counted && d.loss >= SEVERITY.ok).sort((a, b) => b.loss - a.loss);
+    const mistakes = decisions.filter(d => d.counted && d.loss >= SEVERITY.ok && !isUnconfirmed(d)).sort((a, b) => b.loss - a.loss);
     const counts = { decisions: decisions.length, unforced: counted.length, forced: decisions.filter(d => d.forced).length,
       hinted: decisions.filter(d => d.hintUsed).length, tutorWarned: decisions.filter(d => d.tutorWarned).length,
       inaccuracies: 0, mistakes: 0, blunders: 0, book: decisions.filter(d => d.headline === 'Book move').length };
@@ -842,13 +871,17 @@
     }
     const themes = Object.values(themeMap).sort((a, b) => b.loss - a.loss);
     const phases = Object.values(phaseMap).filter(p => p.decisions > 0).sort((a, b) => b.loss - a.loss);
-    const rating = ratingFor(pr);
-    const res = record.result;
     const focusTheme = themes.find(t => t.id !== 'positional') || themes[0] || null;
     const focus = focusTheme ? { theme: focusTheme.id, name: focusTheme.name, advice: focusTheme.advice, lesson: focusTheme.lesson, count: focusTheme.count, loss: focusTheme.loss } : null;
-    const report = { version: VERSION, id: record.id, level: record.level, result: res || null,
-      decisions, mistakes, timeline, errorRate, pr, rating, totalLoss, counts, themes, phases, focus, luck, diceStats: { 0: diceStats[0], 1: diceStats[1] },
-      evaluator: rawAI && rawAI.isStub ? 'stub heuristic' : 'engine', summaryText: '', claudeExport: '' };
+    Object.assign(report, { mistakes, errorRate, pr, rating: ratingFor(pr), totalLoss, counts, themes, phases, focus });
+    const rolled = decisions.filter(d => d.rollout && d.rollout.verdict !== 'info');
+    if (decisions.some(d => d.rollout)) {
+      const prev = report.verified || {};
+      report.verified = Object.assign({}, prev, { done: decisions.filter(d => d.rollout).length, judged: rolled.length,
+        confirmed: rolled.filter(d => !isUnconfirmed(d)).length, unconfirmed: rolled.filter(isUnconfirmed).length,
+        changed: rolled.filter(d => d.severity !== d.engineSeverity).length });
+      report.verified.total = Math.max(prev.total || 0, report.verified.done);
+    }
     report.summaryText = summaryText(record, report);
     report.claudeExport = claudeExport(record, report);
     return report;
@@ -882,6 +915,9 @@
     if (ph && rep.totalLoss > 0.05 && ph.loss / rep.totalLoss >= 0.5 && rep.phases.length > 1) parts.push('Most of your loss (' + pct(ph.loss / rep.totalLoss) + ') came in the ' + ph.name.toLowerCase() + ' phase.');
     if (rep.focus && rep.totalLoss >= 0.04) parts.push('Work on this next: ' + rep.focus.name + ' (' + plural(rep.focus.count, 'error') + ', ' + rep.focus.loss.toFixed(2) + ' lost). ' + rep.focus.advice);
     if (c.hinted) parts.push(plural(c.hinted, 'hinted move') + ' not counted.');
+    const v = rep.verified;
+    if (v && v.judged) parts.push('Rollout check: ' + v.confirmed + ' of ' + v.judged + ' flagged ' + (v.judged === 1 ? 'play' : 'plays') + ' confirmed' +
+      (v.unconfirmed ? '; ' + v.unconfirmed + ' did not hold up and ' + (v.unconfirmed === 1 ? 'is' : 'are') + ' not counted' + (rep.engine && rep.engine.pr != null && Math.abs(rep.engine.pr - rep.pr) >= 0.05 ? ' (the engine\'s first estimate was PR ' + rep.engine.pr.toFixed(1) + ')' : '') : '') + '.');
     return parts.join(' ');
   }
 
@@ -912,8 +948,17 @@
         L.push('Cube decision: I chose ' + m.action + '; engine says ' + m.best + '. Win ' + pct(m.analysis.pWin) + ' / gammon ' + pct(m.analysis.pGammonWin) + ' for the player on roll.');
       }
       L.push('Coach: ' + m.explanation);
+      if (m.rollout) L.push(m.rollout.text + (m.engineLoss != null && m.engineLoss !== m.loss ? ' (engine\'s first estimate: ' + m.engineLoss.toFixed(3) + ')' : ''));
     });
     if (!rep.mistakes.length) L.push('(none above the 0.02 threshold)');
+    const unc = unconfirmedOf(rep);
+    if (unc.length) {
+      L.push(''); L.push('FLAGGED BY THE ENGINE BUT NOT UPHELD BY ROLLOUT (not counted as errors)');
+      unc.forEach(m => {
+        L.push('- Turn ' + m.n + (m.kind === 'move' ? ', roll ' + m.dice[0] + '-' + m.dice[1] + ': I played ' + m.played.notation + ', engine preferred ' + m.best.notation : ', cube: I chose ' + m.action) + ' (engine loss ' + m.engineLoss.toFixed(3) + '). ' + m.rollout.text + ' GNU ID ' + m.gnuId);
+      });
+    }
+    if (rep.verified && rep.verified.judged) L.push('', 'Rollouts are short truncated rollouts (same dice for both plays, 1-ply play, about 10 plies deep), so treat ± as a guide.');
     L.push(''); L.push('FULL TRANSCRIPT');
     const byI = {}; rep.decisions.forEach(d => { if (d.kind === 'move') byI[d.i] = d; });
     (record.turns || []).forEach((t, i) => {
@@ -922,6 +967,227 @@
     });
     L.push(''); L.push('Questions: What patterns do you see in my errors? What one concept should I study next, and how would you explain the top 3 positions?');
     return L.join('\n');
+  }
+
+  // =====================================================================================
+  // Rollout verification of flagged decisions
+  // =====================================================================================
+  // A rollout plays the candidate positions out many times with the same dice (ai.rolloutBatch) and
+  // averages the results; the paired difference played − best has a standard error, so we can say
+  // whether the engine's verdict holds up. Verdicts: confirmed | smaller | larger | not-confirmed | overturned.
+  const UNCONFIRMED = { 'not-confirmed': 1, overturned: 1 };
+  const sevRank = s => SEVERITY.order.indexOf(s);
+  const VERDICT_LABEL = { confirmed: 'Confirmed', smaller: 'Smaller than first thought', larger: 'Bigger than first thought',
+    'not-confirmed': 'Not confirmed', overturned: 'Overturned', info: 'Inconclusive' };
+  function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h | 0; }
+  /** mean and standard error of the mean from n, Σx, Σx² */
+  function meanSE(n, sum, sumSq) {
+    if (!n) return { mean: 0, se: Infinity };
+    const mean = sum / n;
+    if (n < 2) return { mean, se: Infinity };
+    const v = Math.max(0, (sumSq - n * mean * mean) / (n - 1));
+    return { mean, se: Math.sqrt(v / n) };
+  }
+  /** Verdict for a rollout loss estimate (mean ± se) against the engine's loss. */
+  function rolloutVerdict(mean, se, engineLoss) {
+    if (mean < -2 * se) return 'overturned';
+    // "cannot separate the plays" only counts against the engine when the rollout was precise enough
+    // to have seen an error of the size the engine claimed; otherwise it is simply inconclusive
+    if (Math.abs(mean) < 2 * se && mean < SEVERITY.ok) return engineLoss > mean + 2 * se ? 'not-confirmed' : 'info';
+    const rs = sevRank(severityOf(Math.max(0, mean))), es = sevRank(severityOf(engineLoss));
+    if (rs === es || Math.abs(mean - engineLoss) <= 2 * se) return 'confirmed';
+    return rs < es ? 'smaller' : 'larger';
+  }
+  const pm = (x, se) => Math.abs(x).toFixed(2) + ' ± ' + (1.96 * se).toFixed(2);
+  const sevNoun = s => (s === 'ok' ? 'no real error' : SEVERITY.label[s].toLowerCase());
+
+  /** Roll out the played position against the engine's best for one graded move.
+   *  opts: { budgetMs: 6000, maxTrials: 360, minTrials: 108, batch: 12, plies: 10, seed, extend (continue
+   *  d.rollout and ignore the early stop), onProgress({trials, fraction, loss, se}), isCancelled() }
+   *  → null when there is nothing to roll out (forced, book, best = played, no rollout support). */
+  async function verifyMove(d, ai, opts) {
+    const o = opts || {}, A = wrapAI(ai);
+    if (!A.rolloutBatch || !d || d.kind === 'cube' || d.forced || d.book || !d.played || !d.best) return null;
+    const player = d.player || 0, opp = 1 - player;
+    const pBest = BG.applyMoves(d.posBefore, player, d.best.moves), pPlayed = BG.applyMoves(d.posBefore, player, d.played.moves);
+    if (BG.key(pBest) === BG.key(pPlayed)) return null;
+    const positions = [pBest, pPlayed];
+    // a second-best candidate within 0.03 of the best rides along, so a near-tie at the top is visible
+    let alt = null;
+    const second = (d.candidates || []).filter(c => !c.played && !c.best && c.equity != null && d.best.equity != null && d.best.equity - c.equity <= 0.03 && d.best.equity - c.equity >= -0.03)
+      .sort((a, b) => b.equity - a.equity)[0];
+    if (second) { alt = second; positions.push(BG.applyMoves(d.posBefore, player, second.moves)); }
+    const engineLoss = d.engineLoss != null ? d.engineLoss : d.loss;
+    const plies = o.plies != null ? o.plies : 10;
+    const prev = o.extend && d.rollout && d.rollout.raw && d.rollout.kind === 'move' && d.rollout.plies === plies && !!d.rollout.raw.alt === !!alt ? d.rollout.raw : null;
+    const raw = prev ? Object.assign({}, prev) : { n: 0, ds: 0, dss: 0, as: 0, ass: 0, ms: 0, alt: !!alt, seed: o.seed != null ? o.seed : hashStr(BG.key(d.posBefore) + d.dice.join('')) };
+    const budget = o.budgetMs || 6000, minTrials = o.minTrials || 108, batch = o.batch || 12;
+    const maxTrials = o.maxTrials || (o.extend ? Infinity : 360), start = raw.n, t0 = Date.now();
+    let st = meanSE(raw.n, raw.ds, raw.dss);
+    for (;;) {
+      if (o.isCancelled && o.isCancelled()) break;
+      const r = await A.rolloutBatch(positions, opp, { trials: Math.min(batch, maxTrials - raw.n), plies, seed: raw.seed, offset: raw.n });
+      // equities are for the opponent (on roll); the mover's loss played − best is +(eq_played − eq_best)
+      raw.n += r.trials; raw.ds += r.diffSum[1]; raw.dss += r.diffSumSq[1];
+      if (alt) { raw.as += r.diffSum[2]; raw.ass += r.diffSumSq[2]; }
+      st = meanSE(raw.n, raw.ds, raw.dss);
+      const el = Date.now() - t0;
+      if (o.onProgress) { try { o.onProgress({ trials: raw.n, fraction: Math.min(1, Math.max(el / budget, maxTrials === Infinity ? 0 : (raw.n - start) / (maxTrials - start))), loss: st.mean, se: st.se }); } catch (e) { /* ignore */ } }
+      if (raw.n >= maxTrials || el >= budget) break;
+      if (!o.extend && raw.n >= minTrials && Math.abs(st.mean) > 3 * st.se) break;
+    }
+    raw.ms += Date.now() - t0;
+    if (!raw.n) return null;
+    return moveRolloutResult(d, raw, plies, engineLoss, alt);
+  }
+  function moveRolloutResult(d, raw, plies, engineLoss, alt) {
+    const st = meanSE(raw.n, raw.ds, raw.dss), n = raw.n, loss = st.mean, se = st.se;
+    const enough = n >= 36 && isFinite(se);
+    const verdict = enough ? rolloutVerdict(loss, se, engineLoss) : 'info';
+    const severity = severityOf(Math.max(0, loss));
+    const head = 'Rollout (' + n + ' trials, ' + plies + ' plies)';
+    let text;
+    if (verdict === 'info') text = head + ' is inconclusive: your play came out ' + (loss >= 0 ? 'worse' : 'better') + ' by ' + (isFinite(se) ? pm(loss, se) : Math.abs(loss).toFixed(2)) + ', too wide a margin to check an error of ' + engineLoss.toFixed(2) + '. The engine\'s verdict stands for now — roll it out longer to settle it.';
+    else if (verdict === 'confirmed') text = head + ': your play loses ' + pm(loss, se) + ' — confirmed ' + sevNoun(severityOf(engineLoss)) + '.';
+    else if (verdict === 'smaller') text = head + ': your play loses ' + pm(loss, se) + ' — ' + (severity === 'ok' ? 'much less than the engine\'s first estimate of ' + engineLoss.toFixed(2) + '; hardly an error.' : 'an error, but smaller than the engine\'s first estimate of ' + engineLoss.toFixed(2) + ' (now ' + (severity === 'inaccuracy' ? 'an inaccuracy' : 'a ' + sevNoun(severity)) + ').');
+    else if (verdict === 'larger') text = head + ': your play loses ' + pm(loss, se) + ' — even costlier than the engine\'s first estimate of ' + engineLoss.toFixed(2) + ' (' + sevNoun(severity) + ').';
+    else if (verdict === 'not-confirmed') text = head + ' does not confirm this: the two plays came out within ' + pm(loss, se) + ' of each other. Treat it as a close call.';
+    else text = head + ' disagrees with the engine: your ' + d.played.notation + ' came out ' + pm(loss, se) + ' better than ' + d.best.notation + '. This is not counted as an error.';
+    const out = { kind: 'move', trials: n, plies, loss, se, ci95: [loss - 1.96 * se, loss + 1.96 * se], verdict, severity, engineLoss,
+      adjLoss: verdict === 'overturned' ? 0 : verdict === 'confirmed' || verdict === 'info' ? engineLoss : Math.max(0, loss), text, ms: raw.ms, raw };
+    if (alt) {
+      const a = meanSE(n, raw.as, raw.ass);   // mover's equity of alt − best = −(Σ diff)/n
+      out.alt = { notation: alt.notation, moves: alt.moves, gain: -a.mean, se: a.se };
+      if (enough && -a.mean > 2 * a.se) out.text += ' The rollout slightly prefers ' + alt.notation + ' to the engine\'s ' + d.best.notation + ' (by ' + pm(a.mean, a.se) + '), so either is a fine "best".';
+    }
+    return out;
+  }
+
+  function cubeLoss(action, nd, dt, dp) {
+    const dbl = Math.min(dt, dp);
+    if (action === 'double') return { loss: Math.max(0, nd - dbl), best: dbl > nd ? 'double' : 'no-double' };
+    if (action === 'no-double') return { loss: Math.max(0, dbl - nd), best: dbl > nd ? 'double' : 'no-double' };
+    if (action === 'take') return { loss: Math.max(0, dt - dp), best: dt <= dp ? 'take' : 'pass' };
+    return { loss: Math.max(0, dp - dt), best: dt <= dp ? 'take' : 'pass' };
+  }
+  /** Roll out the pre-roll position of a graded cube decision and re-run the cube analysis on the
+   *  rolled-out probabilities. opts as verifyMove, plus { record } for match context. */
+  async function verifyCube(d, ai, opts) {
+    const o = opts || {}, A = wrapAI(ai);
+    if (!A.rolloutBatch || !d || d.kind !== 'cube') return null;
+    const byRoller = d.action === 'double' || d.action === 'no-double', roller = byRoller ? d.player : 1 - d.player;
+    const game = cubeGame({ posBefore: d.posBefore, player: roller, cube: d.cube, cubeOwner: d.cubeOwner }, o.record);
+    const engineLoss = d.engineLoss != null ? d.engineLoss : d.loss;
+    const plies = o.plies != null ? o.plies : 10;
+    const prev = o.extend && d.rollout && d.rollout.raw && d.rollout.kind === 'cube' && d.rollout.plies === plies ? d.rollout.raw : null;
+    const raw = prev ? JSON.parse(JSON.stringify(prev)) : { n: 0, s: 0, ss: 0, ms: 0, p: { pWin: 0, pGammonWin: 0, pBgWin: 0, pGammonLoss: 0, pBgLoss: 0 }, seed: o.seed != null ? o.seed : hashStr(BG.key(d.posBefore) + 'cube') };
+    const budget = o.budgetMs || 6000, batch = o.batch || 12, maxTrials = o.maxTrials || (o.extend ? Infinity : 360), start = raw.n, t0 = Date.now();
+    for (;;) {
+      if (o.isCancelled && o.isCancelled()) break;
+      const r = await A.rolloutBatch([d.posBefore], roller, { trials: Math.min(batch, maxTrials - raw.n), plies, seed: raw.seed, offset: raw.n });
+      raw.n += r.trials; raw.s += r.sum[0]; raw.ss += r.sumSq[0];
+      Object.keys(raw.p).forEach(k => { raw.p[k] += (r.probs[0] && r.probs[0][k]) || 0; });
+      const el = Date.now() - t0;
+      if (o.onProgress) { try { o.onProgress({ trials: raw.n, fraction: Math.min(1, Math.max(el / budget, maxTrials === Infinity ? 0 : (raw.n - start) / (maxTrials - start))) }); } catch (e) { /* ignore */ } }
+      if (raw.n >= maxTrials || el >= budget) break;
+    }
+    raw.ms += Date.now() - t0;
+    const n = raw.n;
+    if (!n) return null;
+    const probs = {}; Object.keys(raw.p).forEach(k => { probs[k] = raw.p[k] / n; });
+    const e = meanSE(n, raw.s, raw.ss);
+    const sePWin = Math.min(Math.sqrt(Math.max(1e-9, probs.pWin * (1 - probs.pWin)) / n), isFinite(e.se) ? e.se / 2 : 1);
+    const shift = dp => {     // move pWin by dp, scaling the gammon shares with it
+      const p = clamp(probs.pWin + dp, 0.001, 0.999), fw = probs.pWin > 1e-6 ? p / probs.pWin : 1, fl = probs.pWin < 1 - 1e-6 ? (1 - p) / (1 - probs.pWin) : 1;
+      return { pWin: p, pGammonWin: probs.pGammonWin * fw, pBgWin: probs.pBgWin * fw, pGammonLoss: probs.pGammonLoss * fl, pBgLoss: probs.pBgLoss * fl };
+    };
+    const ask = async pr => { const a = await A.analyzeCube(game, roller, { probs: pr }); const r = a && a.rollout; return r && r.noDouble != null && r.doubleTake != null ? { nd: r.noDouble, dt: r.doubleTake, dp: r.doublePass != null ? r.doublePass : 1 } : null; };
+    let eqs = null, lo = null, hi = null;
+    try { eqs = await ask(probs); if (eqs) { lo = await ask(shift(-2 * sePWin)); hi = await ask(shift(2 * sePWin)); } } catch (err) { eqs = null; }
+    const A0 = d.analysis || {};
+    const head = 'Rollout (' + n + ' trials, ' + plies + ' plies)';
+    const who = byRoller ? 'you win ' : 'the doubler wins ';
+    const nums = who + pct(probs.pWin) + ' ± ' + Math.round(196 * sePWin) + ' (gammons ' + pct(probs.pGammonWin) + ', gammons lost ' + pct(probs.pGammonLoss) + '); the engine\'s first estimate was ' + pct(A0.pWin || 0) + ' (' + pct(A0.pGammonWin || 0) + ' / ' + pct(A0.pGammonLoss || 0) + ')';
+    const out = { kind: 'cube', trials: n, plies, probs, se: sePWin, equitySe: e.se, engineLoss, ms: raw.ms, raw };
+    if (!eqs || n < 36) {
+      return Object.assign(out, { verdict: 'info', loss: null, severity: d.engineSeverity || d.severity, adjLoss: engineLoss, equities: null,
+        text: head + ': ' + nums + '.' + (n < 36 ? ' Too few trials to judge.' : '') });
+    }
+    const c = cubeLoss(d.action, eqs.nd, eqs.dt, eqs.dp), all = [c.loss];
+    if (lo) all.push(cubeLoss(d.action, lo.nd, lo.dt, lo.dp).loss);
+    if (hi) all.push(cubeLoss(d.action, hi.nd, hi.dt, hi.dp).loss);
+    const minL = Math.min.apply(null, all), maxL = Math.max.apply(null, all), se = (maxL - minL) / 4;
+    let verdict;
+    if (maxL < SEVERITY.ok) verdict = 'overturned';                       // right (or within noise) across the whole interval
+    else if (minL < SEVERITY.ok) verdict = maxL >= engineLoss ? 'info' : 'not-confirmed';   // includes "no error"; inconclusive if it also still includes the engine's figure
+    else { const rs = sevRank(severityOf(c.loss)), es = sevRank(severityOf(engineLoss)); verdict = rs === es || (engineLoss >= minL && engineLoss <= maxL) ? 'confirmed' : rs < es ? 'smaller' : 'larger'; }
+    const severity = severityOf(c.loss), act = d.action.replace('-', ' ');
+    let text = head + ': ' + nums + '. ';
+    if (verdict === 'confirmed') text += 'On those numbers your ' + act + ' still costs about ' + c.loss.toFixed(2) + ' — confirmed ' + sevNoun(severityOf(engineLoss)) + '.';
+    else if (verdict === 'smaller') text += 'On those numbers your ' + act + ' costs about ' + c.loss.toFixed(2) + ', less than the first estimate of ' + engineLoss.toFixed(2) + '.';
+    else if (verdict === 'larger') text += 'On those numbers your ' + act + ' costs about ' + c.loss.toFixed(2) + ', more than the first estimate of ' + engineLoss.toFixed(2) + '.';
+    else if (verdict === 'not-confirmed') text += 'That is too close to the line to call your ' + act + ' an error (cost between ' + minL.toFixed(2) + ' and ' + maxL.toFixed(2) + '). Treat it as a borderline cube.';
+    else if (verdict === 'info') text += 'That margin is too wide to settle it (cost anywhere between ' + minL.toFixed(2) + ' and ' + maxL.toFixed(2) + '); the engine\'s verdict stands for now.';
+    else text += 'On those numbers your ' + act + ' was right. This is not counted as an error.';
+    return Object.assign(out, { verdict, loss: c.loss, lossRange: [minL, maxL], rolloutBest: c.best, severity, equities: { noDouble: eqs.nd, doubleTake: eqs.dt, doublePass: eqs.dp },
+      adjLoss: verdict === 'overturned' ? 0 : verdict === 'confirmed' || verdict === 'info' ? engineLoss : verdict === 'not-confirmed' ? Math.min(c.loss, SEVERITY.ok / 2) : c.loss, text, lossSe: se });
+  }
+
+  /** Store a rollout result on a decision and adjust its loss / severity (engine numbers are kept
+   *  as engineLoss / engineSeverity / engineHeadline). Call recomputeReport afterwards. */
+  function applyRollout(d, res) {
+    if (!res) return false;
+    if (d.engineLoss == null) { d.engineLoss = d.loss; d.engineSeverity = d.severity; d.engineHeadline = d.headline; }
+    d.rollout = res;
+    const before = d.severity;
+    if (res.verdict === 'info') { d.loss = d.engineLoss; d.severity = d.engineSeverity; }
+    else if (res.verdict === 'confirmed') { d.loss = d.engineLoss; d.severity = d.engineSeverity; }
+    else { d.loss = res.adjLoss; d.severity = severityOf(d.loss); }
+    const rest = String(d.engineHeadline).replace(/^(Blunder|Mistake|Inaccuracy) — /, '');
+    d.headline = isUnconfirmed(d) ? 'Not confirmed by rollout — ' + rest : d.severity === d.engineSeverity ? d.engineHeadline : (d.severity === 'ok' ? 'Minor' : SEVERITY.label[d.severity]) + ' — ' + rest;
+    return d.severity !== before;
+  }
+  const isUnconfirmed = d => !!(d && d.rollout && UNCONFIRMED[d.rollout.verdict]);
+  /** decisions the engine flagged but the rollout did not uphold (shown de-emphasised, never drilled) */
+  const unconfirmedOf = report => (report.decisions || []).filter(isUnconfirmed).sort((a, b) => b.engineLoss - a.engineLoss);
+  /** decisions verifyReport would roll out next */
+  function verifyTargets(report, max) {
+    return (report.decisions || []).filter(d => d.counted && !d.rollout && !d.book && !d.forced && sevRank(d.engineSeverity || d.severity) >= 2)
+      .sort((a, b) => b.loss - a.loss).slice(0, max || 8);
+  }
+
+  /** Verify every mistake / blunder of a report by rollout (worst first, at most opts.max = 8), store
+   *  the result on each decision (d.rollout) and recompute the report from the adjusted losses.
+   *  opts: { onProgress({phase:'start'|'progress'|'result'|'done', i, decision, done, total, trials, fraction, result}),
+   *          budgetMs (total, default 6 s per decision), perDecisionMs, max, isCancelled(), plus verifyMove options } */
+  async function verifyReport(record, report, ai, opts) {
+    const o = opts || {}, A = wrapAI(ai);
+    const already = (report.decisions || []).filter(d => d.rollout).length;
+    const targets = A.rolloutBatch ? verifyTargets(report, o.max) : [];
+    const total = already + targets.length, t0 = Date.now();
+    const per = o.perDecisionMs || 6000, budget = o.budgetMs || per * targets.length;
+    const emit = info => { if (o.onProgress) { try { o.onProgress(info); } catch (e) { /* ignore */ } } };
+    let done = already;
+    report.verified = Object.assign({ done, total, changed: 0, confirmed: 0 }, report.verified || {}, { total, finished: false });
+    for (let k = 0; k < targets.length; k++) {
+      if (o.isCancelled && o.isCancelled()) break;
+      const left = budget - (Date.now() - t0);
+      if (left <= 0) break;
+      const d = targets[k], ms = Math.max(500, Math.min(per, left / (targets.length - k) * 1.5));
+      emit({ phase: 'start', i: d.i, decision: d, done, total, trials: 0, fraction: 0 });
+      const vo = Object.assign({}, o, { record, budgetMs: ms, onProgress: p => emit({ phase: 'progress', i: d.i, decision: d, done, total, trials: p.trials, fraction: p.fraction }) });
+      let res = null;
+      try { res = d.kind === 'cube' ? await verifyCube(d, A, vo) : await verifyMove(d, A, vo); } catch (e) { res = null; }
+      if (o.isCancelled && o.isCancelled() && (!res || res.trials < 36)) break;
+      if (res) { applyRollout(d, res); done++; recomputeReport(record, report); report.verified.total = total; }
+      emit({ phase: 'result', i: d.i, decision: d, done, total, result: res });
+    }
+    recomputeReport(record, report);
+    report.verified.total = Math.max(total, report.verified.done);
+    report.verified.finished = verifyTargets(report, o.max).length === 0;
+    report.verified.ms = (report.verified.ms || 0) + (Date.now() - t0);
+    emit({ phase: 'done', done: report.verified.done, total: report.verified.total });
+    return report;
   }
 
   // =====================================================================================
@@ -1076,16 +1342,25 @@
         const minLoss = (opts && opts.minLoss) || SEVERITY.inaccuracy;
         const deck = api._deck(); let added = 0;
         (report.mistakes || []).forEach(m => {
-          if (m.kind !== 'move' || m.hintUsed || m.loss < minLoss) return;
+          if (m.kind !== 'move' || m.hintUsed || m.loss < minLoss || isUnconfirmed(m)) return;
           const d = drillFrom(report, m, now());
           if (deck.some(x => x.id === d.id)) return;
           deck.push(d); added++;
+        });
+        // rollout verification: drop drills the rollout did not uphold, refresh the rest
+        let touched = false;
+        (report.decisions || report.mistakes || []).forEach(m => {
+          if (!m.rollout || m.kind !== 'move') return;
+          const id = (report.id || 'g') + ':' + m.i, k = deck.findIndex(x => x.id === id);
+          if (k < 0) return;
+          if (isUnconfirmed(m) || m.loss < SEVERITY.ok) { deck.splice(k, 1); touched = true; }
+          else if (deck[k].loss !== m.loss) { deck[k].loss = m.loss; deck[k].severity = m.severity; deck[k].verified = m.rollout.verdict; touched = true; }
         });
         if (deck.length > 160) {   // drop mastered, then smallest-loss own drills
           deck.sort((a, b) => (a.source === 'opening' ? -1 : 0) - (b.source === 'opening' ? -1 : 0) || (a.streak >= 5 ? 1 : 0) - (b.streak >= 5 ? 1 : 0) || b.loss - a.loss);
           deck.length = 160;
         }
-        if (added) set(K.drills, deck);
+        if (added || touched) set(K.drills, deck);
         return added;
       },
       /** Whole deck, most urgent first (due date, then bigger loss). Each drill gets isDue.
@@ -1114,6 +1389,10 @@
         return Object.assign({}, d, { isDue: d.due <= t });
       },
       removeDrill(id) { set(K.drills, api._deck().filter(d => d.id !== id)); },
+
+      // ---- settings (coach-owned) ----
+      getSettings() { return Object.assign({ autoVerify: true }, get(P + 'coachSettings', {})); },
+      setSettings(patch) { const v = Object.assign(api.getSettings(), patch || {}); set(P + 'coachSettings', v); return v; },
 
       // ---- backup ----
       exportAll() {
@@ -1150,7 +1429,8 @@
     VERSION, SEVERITY, THEMES, PHASES, PR_BANDS, severityOf, ratingFor,
     features, shotCount, keithCount, positionId, positionText, fmtMoves, chains, describePlay, phaseOf,
     openingBook, bookFor, gradeMove, gradeCube, hint, analyzeGame, compareFacts,
-    makeStore, memoryStorage, store: makeStore(), ui: null, _internals: { wrapAI, drillFrom, INTERVALS, RETRY_MS, DAY },
+    verifyMove, verifyCube, verifyReport, verifyTargets, applyRollout, recomputeReport, rolloutVerdict, unconfirmedOf, VERDICT_LABEL,
+    makeStore, memoryStorage, store: makeStore(), ui: null, _internals: { wrapAI, drillFrom, meanSE, INTERVALS, RETRY_MS, DAY },
   };
 
   // =====================================================================================
@@ -1377,17 +1657,45 @@
         el('div', { class: 'bgc-tablewrap' }, el('table', { class: 'bgc-table' }, [el('thead', null, el('tr', null, ['No double', 'Double / take', 'Double / pass', 'Roller wins', 'Gammons'].map(t => el('th', { class: 'n', text: t })))),
           el('tbody', null, el('tr', null, [eq(a.noDouble), eq(a.doubleTake), eq(a.doublePass), pct(a.pWin), pct(a.pGammonWin)].map(t => el('td', { class: 'n', text: t }))))]))]);
       }
+      const drillBtn = d.kind === 'move' ? el('button', { class: 'bgc-btn primary', text: 'Drill this', onclick: () => ctx.drill(d) }) : null;
       const actions = el('div', { class: 'bgc-actions' }, [
-        d.kind === 'move' ? el('button', { class: 'bgc-btn primary', text: 'Drill this', onclick: () => ctx.drill(d) }) : null,
+        drillBtn,
         ctx.replay ? el('button', { class: 'bgc-btn', text: 'See in replay', onclick: () => ctx.replay(d.i) }) : null,
         el('button', { class: 'bgc-idbtn', title: 'GNU Backgammon position ID — tap to copy', onclick: e => copyText(d.gnuId, e.currentTarget) }, 'GNU ID ' + d.gnuId)]);
+      const pill = el('span', { class: 'bgc-pill' }), lossEl = el('span', { class: 'bgc-loss' }), strip = el('div', { class: 'bgc-ro' });
+      const drawStrip = () => {
+        const V = ctx.V || {}, cur = V.cur && V.cur.decision === d ? V.cur : null, r = d.rollout, unc = isUnconfirmed(d);
+        card.className = 'bgc-card bgc-mistake ' + sevClass(unc ? 'ok' : d.severity) + (unc ? ' bgc-unconfirmed' : '');
+        pill.className = 'bgc-pill ' + sevClass(unc ? 'ok' : d.severity);
+        pill.textContent = unc ? 'Not an error' : d.severity === 'ok' ? 'Minor' : SEVERITY.label[d.severity];
+        lossEl.textContent = '';
+        if (drillBtn) drillBtn.hidden = unc;
+        add(lossEl, unc ? [el('s', { text: '−' + d.engineLoss.toFixed(3), title: 'The engine\'s first estimate' }), ' not counted'] :
+          d.engineLoss != null && Math.abs(d.engineLoss - d.loss) > 0.0005 ? [el('s', { text: '−' + d.engineLoss.toFixed(3), title: 'The engine\'s first estimate' }), ' −' + d.loss.toFixed(3)] : '−' + d.loss.toFixed(3));
+        strip.textContent = ''; strip.className = 'bgc-ro' + (cur ? ' running' : r ? ' v-' + r.verdict : '');
+        if (cur) {
+          add(strip, [el('div', { class: 'bgc-ro-line' }, [el('span', { class: 'bgc-ro-badge run', text: 'Verifying by rollout…' }), el('span', { class: 'bgc-ro-n', text: plural(cur.trials || 0, 'trial') })]),
+            el('div', { class: 'bgc-progress', role: 'progressbar' }, el('div', { class: 'bgc-progress-fill', style: 'width:' + ((cur.fraction || 0) * 100).toFixed(0) + '%' }))]);
+        } else if (r) {
+          add(strip, [el('div', { class: 'bgc-ro-line' }, [el('span', { class: 'bgc-ro-badge v-' + r.verdict, text: VERDICT_LABEL[r.verdict] || 'Rolled out' }),
+            r.kind === 'move' && isFinite(r.se) ? el('span', { class: 'bgc-ro-n', text: (r.loss >= 0 ? '−' : '+') + pm(r.loss, r.se) + ' · ' + r.trials + ' trials' }) : el('span', { class: 'bgc-ro-n', text: r.trials + ' trials' }),
+            ctx.rollLonger && !V.running ? el('button', { class: 'bgc-btn small bgc-ro-more', text: 'Roll out longer', title: 'Runs about ten more seconds of rollout for this position', onclick: () => ctx.rollLonger(d) }) : null]),
+            el('p', { class: 'bgc-ro-text', text: r.text })]);
+        } else if (V.queue && V.queue.indexOf(d) >= 0) {
+          add(strip, el('div', { class: 'bgc-ro-line' }, [el('span', { class: 'bgc-ro-badge', text: 'Queued for a rollout check' })]));
+        } else if (ctx.rollLonger && !V.running && !d.book && !d.forced) {
+          add(strip, el('div', { class: 'bgc-ro-line' }, [el('span', { class: 'bgc-ro-n', text: 'Engine verdict, not yet checked by rollout.' }), el('button', { class: 'bgc-btn small bgc-ro-more', text: 'Verify by rollout', onclick: () => ctx.rollLonger(d) })]));
+        }
+      };
       const card = el('article', { class: 'bgc-card bgc-mistake ' + sevClass(d.severity) }, [
-        el('header', { class: 'bgc-mhead' }, [el('span', { class: 'bgc-pill ' + sevClass(d.severity), text: SEVERITY.label[d.severity] }), el('span', { class: 'bgc-meta', text: meta }), el('span', { class: 'bgc-loss', text: '−' + d.loss.toFixed(3) })]),
-        el('h4', { class: 'bgc-headline', text: d.headline.replace(/^[A-Za-z]+ — /, '').replace(/^./, c => c.toUpperCase()) }),
+        el('header', { class: 'bgc-mhead' }, [pill, el('span', { class: 'bgc-meta', text: meta }), lossEl]),
+        el('h4', { class: 'bgc-headline', text: (d.engineHeadline || d.headline).replace(/^[A-Za-z]+ — /, '').replace(/^./, c => c.toUpperCase()) }),
         el('div', { class: 'bgc-mgrid' }, [el('div', { class: 'bgc-boardcol' }, [boardBox, legend]), info]),
+        strip,
         (d.themes || []).length ? el('div', { class: 'bgc-chips' }, d.themes.map(t => el('span', { class: 'bgc-chip', text: (THEMES[t] || {}).name || t }))) : null,
         actions]);
-      draw();
+      draw(); drawStrip();
+      if (ctx.watch) ctx.watch(drawStrip);
       return card;
     }
 
@@ -1439,33 +1747,89 @@
         .catch(e => { if (my === token) { label.textContent = 'Analysis failed: ' + (e && e.message ? e.message : e); } });
     }
     function renderReview(sh, record, report, o) {
+      const my = token, ai = getAI(o), canRoll = !!(ai && ai.rolloutBatch);
       const drill = d => {
         let dr = null;
         try { api.store.addDrills({ id: report.id, mistakes: [d] }, { minLoss: 0 }); dr = api.store.getDrill((report.id || 'g') + ':' + d.i); } catch (e) { /* ignore */ }
         startDrill(dr || drillFrom(report, d, Date.now()), o);
       };
+      // ---- rollout verification state (runs in the background, never blocks the tabs) ----
+      const V = { running: false, cur: null, queue: [], watchers: [], auto: true, canRoll };
+      try { V.auto = o.verify !== false && api.store.getSettings().autoVerify !== false; } catch (e) { V.auto = o.verify !== false; }
+      const notify = () => { V.watchers.forEach(f => { try { f(); } catch (e) { /* ignore */ } }); };
+      const persist = () => { try { if (api.store.hasGame(record.id)) api.store.saveGame(record, report); } catch (e) { /* ignore */ } if (o.onReport) { try { o.onReport(report); } catch (e) { /* ignore */ } } };
+      const settle = () => {
+        V.running = false; V.cur = null; V.queue = [];
+        const badge = sh.tabs.querySelector('[data-id="mistakes"] .bgc-badge'); if (badge) badge.textContent = report.mistakes.length;
+        if (sh.active === 'summary') { const top = sh.body.scrollTop; sh.show('summary'); sh.body.scrollTop = top; } else notify();
+      };
+      const startVerify = () => {
+        if (!canRoll || V.running || my !== token) return;
+        V.queue = verifyTargets(report, o.verifyMax);
+        if (!V.queue.length) return;
+        V.running = true; notify();
+        verifyReport(record, report, ai, { max: o.verifyMax, perDecisionMs: o.verifyMs, isCancelled: () => my !== token || !V.auto,
+          onProgress: e => {
+            if (my !== token) return;
+            if (e.phase === 'start' || e.phase === 'progress') V.cur = { decision: e.decision, trials: e.trials, fraction: e.fraction };
+            if (e.phase === 'result') { V.cur = null; V.queue = V.queue.filter(d => d !== e.decision); }
+            notify();
+          } })
+          .then(() => { if (report.verified && report.verified.done) persist(); if (my === token) settle(); })
+          .catch(() => { if (my === token) settle(); });
+      };
+      const rollLonger = d => {
+        if (!canRoll || V.running || my !== token) return;
+        V.running = true; V.cur = { decision: d, trials: d.rollout ? d.rollout.trials : 0, fraction: 0 }; notify();
+        const vo = { record, extend: !!d.rollout, budgetMs: o.longerMs || 10000, isCancelled: () => my !== token,
+          onProgress: p => { if (my !== token) return; V.cur = { decision: d, trials: p.trials, fraction: p.fraction }; notify(); } };
+        (d.kind === 'cube' ? verifyCube(d, ai, vo) : verifyMove(d, ai, vo))
+          .then(res => { if (res) { applyRollout(d, res); recomputeReport(record, report); persist(); } if (my === token) settle(); })
+          .catch(() => { if (my === token) settle(); });
+      };
       let replayAt = 0;
       const goReplay = i => { replayAt = i; sh.show('replay'); };
-      const ctx = { drill, replay: goReplay };
-      const nErr = report.mistakes.length;
+      const ctx = { drill, replay: goReplay, V, rollLonger: canRoll ? rollLonger : null, watch: f => V.watchers.push(f) };
+      const rolloutNote = 'A rollout plays both positions out a few hundred times with the same dice and averages the results; ± is the 95% margin. It double-checks the engine before you learn from a position.';
       setTabs(sh, [
-        { id: 'summary', label: 'Summary', render: b => renderSummary(b, record, report, o, sh, goReplay) },
-        { id: 'mistakes', label: 'Mistakes', badge: nErr, render: b => {
-          if (!nErr) return add(b, el('div', { class: 'bgc-empty' }, [el('b', { text: 'Nothing to fix here.' }), el('span', { text: ' Every unforced decision was within 0.02 of the engine\'s choice.' })]));
+        { id: 'summary', label: 'Summary', render: b => { V.watchers = []; renderSummary(b, record, report, o, sh, goReplay, ctx); } },
+        { id: 'mistakes', label: 'Mistakes', badge: report.mistakes.length, render: b => {
+          V.watchers = [];
+          const unc = unconfirmedOf(report);
+          if (!report.mistakes.length && !unc.length) return add(b, el('div', { class: 'bgc-empty' }, [el('b', { text: 'Nothing to fix here.' }), el('span', { text: ' Every unforced decision was within 0.02 of the engine\'s choice.' })]));
           add(b, el('p', { class: 'bgc-lead', text: 'Worst first. Red arrows are your play, green the engine\'s best. Equity is in points per game at the current cube.' }));
+          if (canRoll) add(b, el('div', { class: 'bgc-ro-note' }, [el('span', { text: rolloutNote }),
+            el('label', { class: 'bgc-check' }, [el('input', { type: 'checkbox', checked: V.auto ? true : null, onchange: e => { V.auto = e.target.checked; try { api.store.setSettings({ autoVerify: V.auto }); } catch (err) { /* ignore */ } if (V.auto) startVerify(); } }), 'Check mistakes and blunders by rollout automatically'])]));
+          if (!report.mistakes.length) add(b, el('div', { class: 'bgc-empty small', text: 'No confirmed errors — everything the engine flagged is listed below as not confirmed.' }));
           report.mistakes.forEach(m => b.appendChild(mistakeCard(m, ctx)));
+          if (unc.length) {
+            add(b, el('h3', { class: 'bgc-h3 bgc-unc-head', text: 'Flagged by the engine, not upheld by rollout (' + unc.length + ')' }));
+            add(b, el('p', { class: 'bgc-lead', text: 'These are not counted as errors and will not be drilled. Close decisions like these are where engines disagree.' }));
+            unc.forEach(m => b.appendChild(mistakeCard(m, ctx)));
+          }
         } },
-        { id: 'replay', label: 'Replay', render: b => renderReplay(b, record, report, sh, replayAt, ctx) },
+        { id: 'replay', label: 'Replay', render: b => { V.watchers = []; renderReplay(b, record, report, sh, replayAt, ctx); } },
       ], 'summary');
+      if (V.auto) setTimeout(startVerify, 350);
     }
-    function renderSummary(b, record, report, o, sh, goReplay) {
-      const c = report.counts;
+    function renderSummary(b, record, report, o, sh, goReplay, ctx) {
+      const c = report.counts, V = (ctx && ctx.V) || {}, vline = el('div', { class: 'bgc-vline' });
+      const drawV = () => {
+        const v = report.verified, pending = V.running ? (V.queue || []).length : 0;
+        vline.textContent = ''; vline.className = 'bgc-vline' + (V.running ? ' running' : '');
+        if (V.running) add(vline, [el('span', { class: 'bgc-spin' }), 'Checking flagged plays by rollout… ' + (v ? v.done : 0) + ' of ' + ((v ? v.done : 0) + pending) + ' done' + (V.cur && V.cur.trials ? ' (' + V.cur.trials + ' trials on the current one)' : '')]);
+        else if (v && v.judged) add(vline, [el('b', { text: v.confirmed + ' of ' + v.judged }), ' flagged ' + (v.judged === 1 ? 'play' : 'plays') + ' confirmed by rollout' + (v.unconfirmed ? ' · ' + v.unconfirmed + ' not upheld and not counted' : '') +
+          (report.engine && report.engine.pr != null && report.pr != null && Math.abs(report.engine.pr - report.pr) >= 0.05 ? ' · engine\'s first estimate: PR ' + report.engine.pr.toFixed(1) : '')]);
+        else if (V.canRoll && verifyTargets(report).length) add(vline, 'Flagged plays have not been checked by rollout yet.');
+      };
+      drawV(); if (ctx && ctx.watch) ctx.watch(drawV);
       add(b, card('bgc-hero', [
-        el('div', { class: 'bgc-score' }, [el('div', { class: 'bgc-pr', text: report.pr == null ? '—' : report.pr.toFixed(1) }), el('div', { class: 'bgc-pr-cap', text: 'estimated PR' })]),
+        el('div', { class: 'bgc-score' }, [el('div', { class: 'bgc-pr', text: report.pr == null ? '—' : report.pr.toFixed(1) }), el('div', { class: 'bgc-pr-cap', text: report.verified && report.verified.changed ? 'estimated PR, rollout-adjusted' : 'estimated PR' })]),
         el('div', { class: 'bgc-hero-main' }, [
           el('div', { class: 'bgc-rating', text: report.rating }),
           el('div', { class: 'bgc-counts' }, [['blunder', c.blunders, 'blunder'], ['mistake', c.mistakes, 'mistake'], ['inaccuracy', c.inaccuracies, 'inaccuracy']].map(x => el('span', { class: 'bgc-pill ' + sevClass(x[0]), text: x[1] + ' ' + (x[1] === 1 ? x[2] : x[2] === 'inaccuracy' ? 'inaccuracies' : x[2] + 's') }))),
           el('div', { class: 'bgc-hero-sub', text: plural(c.unforced, 'unforced decision') + (report.errorRate != null ? ' · error rate ' + report.errorRate.toFixed(1) + ' mp' : '') + (report.evaluator === 'stub heuristic' ? ' · stub evaluator' : '') })])]));
+      add(b, vline);
       add(b, el('p', { class: 'bgc-summary', text: report.summaryText }));
       if (report.focus && report.mistakes.length) {
         let queue = []; try { queue = api.store.getDrills({ theme: report.focus.theme }); } catch (e) { /* ignore */ }
@@ -1515,8 +1879,8 @@
           cap.textContent = (k + 1) + ' / ' + N + ' · ' + turnLine(t);
           [cu, mv].forEach(d => {
             if (!d || d.forced) return;
-            if (d.loss >= SEVERITY.ok && d.counted) add(note, el('div', { class: 'bgc-rerr ' + sevClass(d.severity) }, [el('span', { class: 'bgc-pill ' + sevClass(d.severity), text: SEVERITY.label[d.severity] + ' −' + d.loss.toFixed(3) }), el('p', { text: d.explanation }), d.kind === 'move' ? el('button', { class: 'bgc-btn small', text: 'Drill this', onclick: () => ctx.drill(d) }) : null]));
-            else if (d.kind === 'move') add(note, el('div', { class: 'bgc-rok', text: d.headline + (d.hintUsed ? ' (hint used)' : '') }));
+            if (d.loss >= SEVERITY.ok && d.counted) add(note, el('div', { class: 'bgc-rerr ' + sevClass(d.severity) }, [el('span', { class: 'bgc-pill ' + sevClass(d.severity), text: SEVERITY.label[d.severity] + ' −' + d.loss.toFixed(3) }), el('p', { text: d.explanation }), d.rollout ? el('p', { class: 'bgc-ro-text', text: d.rollout.text }) : null, d.kind === 'move' ? el('button', { class: 'bgc-btn small', text: 'Drill this', onclick: () => ctx.drill(d) }) : null]));
+            else add(note, el('div', { class: 'bgc-rok', text: d.headline + (d.hintUsed ? ' (hint used)' : '') + (isUnconfirmed(d) ? '. ' + d.rollout.text : '') }));
           });
         }
         const tl = tlAt[Math.min(k, N - 1)], prev = k > 0 ? tlAt[Math.min(k, N - 1) - 1] : null;

@@ -7,10 +7,14 @@
  *   node tools/bench.js --a net:2 --b heuristic:2 --games 400 --net /path/to/other-net.js
  *
  * Player specs:  beginner | casual | intermediate | advanced | expert   (BGAI levels, as shipped)
- *                heuristic[:plies] | net[:plies] | best[:plies]          (fixed evaluator, plies 1 or 2, no noise)
+ *                heuristic[:plies] | net[:plies] | best[:plies]          (fixed evaluator, plies 1, 2 or 3 = 2-ply + selective 3-ply, no noise, no book)
  * Options: --games N (rounded up to pairs)  --seed S  --threads T (default: cores-2)  --no-net (ignore net.js)
  *          --net file (plug this module in as BGNet)  --no-bearoff (disable the bear-off database)
  *          --unpaired (independent dice instead of duplicate pairs)  --json
+ * Cube tournaments (money play, live cube, no Jacoby/beavers, identical checker play on both sides):
+ *   node tools/bench.js --cube v2:v1 --games 4000        # A uses cube model v2, B uses v1
+ *   options: --checker best:1 (checker player for both sides)  --level expert (level id used for shouldDouble/shouldTake)
+ *   prints ppg for A, the distribution of the final cube value, the share of games ending in a pass, ms per cube call.
  * Games are played in duplicate pairs: both games of a pair use the same dice with sides swapped,
  * which removes most of the dice luck. ppg = points per game for A; ± is one standard error.
  * s/g/bg = games won as single / gammon / backgammon by each side.
@@ -34,6 +38,9 @@ function parseArgs(argv) {
     else if (a === '--no-bearoff') o.noBearoff = true;
     else if (a === '--unpaired') o.paired = false;
     else if (a === '--ladder') o.ladder = true;
+    else if (a === '--cube') o.cube = argv[++i];
+    else if (a === '--checker') o.checker = argv[++i];
+    else if (a === '--level') o.level = argv[++i];
     else if (a === '--json') o.json = true;
     else if (a === '--child') o.child = JSON.parse(argv[++i]);
     else if (a === '-h' || a === '--help') o.help = true;
@@ -63,7 +70,7 @@ function loadAI(o) {
 function makeSide(AI, spec) {
   const ids = AI.LEVELS.map(l => l.id);
   if (ids.includes(spec)) return { name: spec, choose: (pos, p, dice) => AI.chooseTurn(pos, p, dice, spec) };
-  const m = /^(heuristic|net|best)(?::([12]))?$/.exec(spec);
+  const m = /^(heuristic|net|best)(?::([123]))?$/.exec(spec);
   if (!m) throw new Error('unknown player spec "' + spec + '"');
   const pl = AI.makePlayer({ evaluator: m[1], plies: +(m[2] || 1) });
   return { name: spec, choose: (pos, p, dice) => pl.chooseTurn(pos, p, dice) };
@@ -87,6 +94,97 @@ function playGame(BG, sides, rng, stats) {
     if (++n > 4000) throw new Error('game did not finish');
     turn = 1 - turn; dice = [die(), die()];
   }
+}
+
+/** Money game with a live cube. sides[i] = { choose, model, slot }. Returns { winner, points, cube, dropped }. */
+function playCubeGame(BG, AI, sides, rng, level, cst, apply) {
+  const die = () => 1 + Math.floor(rng() * 6);
+  const game = BG.newGame({});
+  let a, b;
+  do { a = die(); b = die(); } while (a === b);
+  game.turn = a > b ? 0 : 1; game.dice = [a, b];
+  for (let n = 0; n < 4000; n++) {
+    const p = game.turn;
+    if (!game.dice) {
+      if (BG.canDouble(game, p)) {
+        apply(sides[p].model);
+        let t0 = process.hrtime.bigint();
+        const dbl = AI.shouldDouble(game, p, level);
+        let ms = Number(process.hrtime.bigint() - t0) / 1e6; cst.dN++; cst.dMs += ms; if (ms > cst.dMax) cst.dMax = ms;
+        if (dbl) {
+          apply(sides[1 - p].model);
+          t0 = process.hrtime.bigint();
+          const take = AI.shouldTake(game, 1 - p, level);
+          ms = Number(process.hrtime.bigint() - t0) / 1e6; cst.tN++; cst.tMs += ms; if (ms > cst.tMax) cst.tMax = ms;
+          if (!take) return { winner: p, points: game.cube, cube: game.cube, dropped: true };
+          BG.acceptDouble(game, p);
+        }
+      }
+      game.dice = [die(), die()];
+    }
+    const t = sides[p].choose(game.pos, p, game.dice);
+    if (t) game.pos = t.pos;
+    const r = BG.result(game.pos);
+    if (r) return { winner: r.winner, points: game.cube * r.mult, cube: game.cube, dropped: false };
+    game.turn = 1 - p; game.dice = null;
+  }
+  throw new Error('game did not finish');
+}
+function runCubeChunk(o) {
+  const { BG, AI } = loadAI(o);
+  AI.warmup();
+  const models = o.cube.split(':');
+  const ck = makeSide(AI, o.checker || 'best:1');
+  const defaults = JSON.parse(JSON.stringify(AI.config));
+  // model spec: v1 | v2 | v2,key=value,...  (extra keys override BGAI.config for that side, e.g. v2,cubeBlend=0.5)
+  const mk = spec => { const parts = spec.split(','); const cfg = { cubeModel: parts[0] }; for (const kv of parts.slice(1)) { const [k, v] = kv.split('='); cfg[k] = JSON.parse(v); } return { choose: ck.choose, model: cfg }; };
+  const A = mk(models[0]), B = mk(models[1]);
+  const apply = cfg => { Object.assign(AI.config, JSON.parse(JSON.stringify(defaults)), cfg); };
+  const res = { games: 0, pts: 0, wins: 0, sum2: 0, units: 0, cubes: {}, dropped: 0, cst: { dN: 0, dMs: 0, dMax: 0, tN: 0, tMs: 0, tMax: 0 } };
+  AI.setRandom(mulberry32(o.seed * 7919 + 13));
+  for (let k = 0; k < o.pairs; k++) {
+    const seed = (o.seed * 1000003 + k * 2 + 1) | 0;
+    let unit = 0;
+    for (let g = 0; g < 2; g++) {
+      const aIs0 = g === 0;
+      const r = playCubeGame(BG, AI, aIs0 ? [A, B] : [B, A], mulberry32(seed), o.level || 'expert', res.cst, apply);
+      const aWon = (r.winner === 0) === aIs0, pts = aWon ? r.points : -r.points;
+      res.games++; res.pts += pts; unit += pts; if (aWon) res.wins++;
+      res.cubes[r.cube] = (res.cubes[r.cube] || 0) + 1; if (r.dropped) res.dropped++;
+    }
+    unit /= 2; res.sum2 += unit * unit; res.units++;
+  }
+  return res;
+}
+function runCubeMatch(o) {
+  const pairsTotal = Math.ceil(o.games / 2), T = Math.max(1, Math.min(o.threads, pairsTotal));
+  const jobs = [], t0 = Date.now();
+  for (let t = 0; t < T; t++) {
+    const pairs = Math.floor(pairsTotal / T) + (t < pairsTotal % T ? 1 : 0);
+    if (!pairs) continue;
+    const child = { cubeChild: true, cube: o.cube, checker: o.checker, level: o.level, pairs, seed: o.seed * 100 + t, net: o.net, noNet: o.noNet };
+    jobs.push(new Promise((resolve, reject) => {
+      const cp = fork(__filename, ['--child', JSON.stringify(child)]);
+      let got = null;
+      cp.on('message', m => { got = m; });
+      cp.on('exit', code => (got ? resolve(got) : reject(new Error('bench worker exited with code ' + code))));
+    }));
+  }
+  return Promise.all(jobs).then(parts => {
+    const tot = { games: 0, pts: 0, wins: 0, sum2: 0, units: 0, dropped: 0 }, cubes = {}, c = { dN: 0, dMs: 0, dMax: 0, tN: 0, tMs: 0, tMax: 0 };
+    for (const p of parts) {
+      for (const k in tot) tot[k] += p[k];
+      for (const k in p.cubes) cubes[k] = (cubes[k] || 0) + p.cubes[k];
+      c.dN += p.cst.dN; c.dMs += p.cst.dMs; c.tN += p.cst.tN; c.tMs += p.cst.tMs; c.dMax = Math.max(c.dMax, p.cst.dMax); c.tMax = Math.max(c.tMax, p.cst.tMax);
+    }
+    const mean = tot.pts / tot.games, varU = Math.max(0, tot.sum2 / tot.units - mean * mean);
+    const pct = v => (100 * v / tot.games).toFixed(1) + '%';
+    let c16 = 0; for (const k in cubes) if (+k >= 16) c16 += cubes[k];
+    console.log('cube ' + o.cube + ' (checker ' + (o.checker || 'best:1') + ', level ' + (o.level || 'expert') + '): ' + tot.games + ' games  ppg ' + (mean >= 0 ? '+' : '') + mean.toFixed(3) + ' ±' + Math.sqrt(varU / tot.units).toFixed(3) +
+      '  win ' + pct(tot.wins) + '  [' + ((Date.now() - t0) / 1000).toFixed(0) + 's]');
+    console.log('  final cube: 1 ' + pct(cubes[1] || 0) + '  2 ' + pct(cubes[2] || 0) + '  4 ' + pct(cubes[4] || 0) + '  8 ' + pct(cubes[8] || 0) + '  16+ ' + pct(c16) + '   ended by pass: ' + pct(tot.dropped));
+    console.log('  shouldDouble: ' + c.dN + ' calls, avg ' + (c.dMs / Math.max(1, c.dN)).toFixed(1) + ' ms, max ' + c.dMax.toFixed(0) + ' ms   shouldTake: ' + c.tN + ' calls, avg ' + (c.tMs / Math.max(1, c.tN)).toFixed(1) + ' ms, max ' + c.tMax.toFixed(0) + ' ms');
+  });
 }
 
 function runChunk(o) {
@@ -161,7 +259,8 @@ function fmt(r) {
 
 async function main() {
   const o = parseArgs(process.argv.slice(2));
-  if (o.child) { process.send(runChunk(o.child), () => process.exit(0)); return; }
+  if (o.child) { process.send(o.child.cubeChild ? runCubeChunk(o.child) : runChunk(o.child), () => process.exit(0)); return; }
+  if (o.cube) { loadAI(o); await runCubeMatch(o); return; }
   if (o.help || (!o.ladder && !(o.a && o.b))) {
     console.log(require('fs').readFileSync(__filename, 'utf8').split('*/')[0].replace(/^#!.*\n/, '') + '*/');
     return;

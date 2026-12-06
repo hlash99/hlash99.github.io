@@ -89,6 +89,130 @@
   })();
 
   // =====================================================================================
+  // BOARD DESIGNS — materials and colours only. A design restyles the board (field, points, frame,
+  // bar, tray, checkers, dice, cube, highlights) and the few bits of chrome that show a checker
+  // colour (name chips, log dots, win meter). The :root tokens are never touched.
+  // The human is always the LIGHT set (index 0), the computer the DARK set (index 1).
+  // =====================================================================================
+  const disc = (a, b, c, d, e) => 'radial-gradient(circle at 34% 28%,' + a + ' 0%,' + b + ' 30%,' + c + ' 60%,' + d + ' 85%,' + e + ' 100%)';
+  const slab = (a, b, c) => 'linear-gradient(180deg,' + a + ',' + b + ' 55%,' + c + ')';
+  const lin = (a, b, c) => 'linear-gradient(145deg,' + a + ',' + b + ' 58%,' + c + ')';
+  const pipDark = 'radial-gradient(circle at 40% 35%,#4a3a22,#1b140a)', pipLight = 'radial-gradient(circle at 40% 35%,#fffaf0,#e2d3b3)';
+  const LIGHT = { rim: 'rgba(173,152,112,.55)', rw: '.055', lo: 'rgba(90,70,35,.35)', hi: 'rgba(255,255,255,.7)', out: 'transparent', gd: 'rgba(0,0,0,.28)', gl: 'rgba(255,255,255,.35)',
+    spec: 'rgba(255,255,255,.75)', badge: '#3b2a14', badgesh: '0 1px 0 rgba(255,255,255,.5)' };
+  const DARK = { rim: 'rgba(58,12,12,.6)', rw: '.055', lo: 'rgba(20,0,0,.5)', hi: 'rgba(255,170,150,.35)', out: 'transparent', gd: 'rgba(0,0,0,.5)', gl: 'rgba(255,160,140,.22)',
+    spec: 'rgba(255,215,200,.42)', badge: '#f6dcd3', badgesh: '0 1px 1px rgba(0,0,0,.6)' };
+  const L = o => Object.assign({}, LIGHT, o), D = o => Object.assign({}, DARK, o);
+  const BRASS = ['#f6dc9c', '#b98b3c', '#f0cf85'], STEEL = ['#f4f6f8', '#8b929a', '#dde1e5'];
+  const THEMES = [
+    { id: 'midnight', name: 'Midnight Lounge',
+      frame: { kind: 'wood', c: ['#6a4326', '#422a18', '#553621', '#2f1d10'], edge: 'rgba(255,225,170,.28)' },
+      field: { c: ['#1a6263', '#0f4344', '#092a2e'], tex: 'felt' },
+      pts: { a: ['#e2c079', '#a8843f'], b: ['#963a36', '#5d1f1f'], inset: 0.05 },
+      trim: BRASS, bar: ['#2b1a0e', '#55361f'], hinge: 'plate', tray: '#081f23', num: 'rgba(246,220,156,.62)', trayN: '#e3b866',
+      ck: [L({ bg: 'radial-gradient(circle at 34% 28%,#fffdf6 0%,#f6eedc 30%,#e4d7bc 62%,#c6b594 86%,#a99a7c 100%)', slab: slab('#fffaf0', '#e4d7bc', '#b3a283'), dot: '#f3ead7', meter: 'linear-gradient(90deg,#cdbd9d,#f3ead7)' }),
+        D({ bg: 'radial-gradient(circle at 34% 28%,#d86a62 0%,#a63a36 28%,#8d2b2b 55%,#641a1a 84%,#451010 100%)', slab: slab('#c9554f', '#8d2b2b', '#4f1212'), dot: '#8d2b2b', meter: 'linear-gradient(90deg,#6d2020,#8d2b2b)' })],
+      die: [{ bg: 'linear-gradient(145deg,#fffdf7,#efe4cb 60%,#d5c5a2)', edge: 'rgba(150,130,95,.5)', pip: pipDark }, { bg: 'linear-gradient(145deg,#b9443f,#8d2b2b 55%,#5e1818)', edge: 'rgba(50,8,8,.6)', pip: pipLight }],
+      cube: { bg: 'linear-gradient(145deg,#fff6dc,#ecd9a8 55%,#cfb376)', ink: '#3b2a14', edge: 'rgba(160,120,50,.7)', inksh: '0 1px 0 rgba(255,255,255,.6)' },
+      glow: '62,201,196', sel: '227,184,102', hit: '255,120,100', arrow: '#e3b866', arrowBad: '#ff6b6b' },
+
+    { id: 'saddle', name: 'Saddle',
+      frame: { kind: 'leather', c: ['#b9793d', '#8f5a28'], edge: 'rgba(255,225,180,.25)', stitch: 'rgba(255,240,212,.9)', round: 0.62 },
+      field: { c: ['#cf9659', '#b87c43', '#9a622f'], tex: 'leather', texOp: 0.5 },
+      pts: { a: ['#f6ead0', '#dcc9a2'], b: ['#5c3822', '#39200f'], inset: 0.06 },
+      trim: ['#fff0d2', '#e3cfa6', '#fff0d2'], trimOp: 0.0, bar: ['#7d4f28', '#98663a'], hinge: 'stitch', tray: '#6f4320', num: 'rgba(58,32,10,.9)', trayN: '#fff0d2',
+      ck: [L({ bg: disc('#fffdf5', '#fbf1dc', '#efdfbf', '#d6c198', '#b39a6b'), rim: 'rgba(120,84,40,.6)', out: 'rgba(70,42,14,.75)', slab: slab('#fffaf0', '#eedfc0', '#b9a274'), dot: '#f6ead0', meter: 'linear-gradient(90deg,#d8c59c,#fbf1dc)' }),
+        D({ bg: disc('#8a5c3e', '#5e3a24', '#432616', '#2c170b', '#1a0c05'), rim: 'rgba(16,7,2,.7)', out: 'rgba(240,205,160,.7)', hi: 'rgba(255,205,160,.3)', gl: 'rgba(255,200,150,.2)', spec: 'rgba(255,225,195,.4)', badge: '#fbe9d2',
+          slab: slab('#7a5035', '#4a2b19', '#24120a'), dot: '#5c3822', meter: 'linear-gradient(90deg,#3a2112,#6a4129)' })],
+      die: [{ bg: lin('#fffdf6', '#f3e6c9', '#d8c49a'), edge: 'rgba(110,78,36,.6)', pip: 'radial-gradient(circle at 40% 35%,#5a3822,#22100a)' }, { bg: lin('#70472d', '#4a2b19', '#2a160b'), edge: 'rgba(240,205,160,.45)', pip: pipLight }],
+      cube: { bg: lin('#fffaf0', '#f0e0bf', '#d2ba8a'), ink: '#42250f', edge: 'rgba(90,56,22,.75)', inksh: '0 1px 0 rgba(255,255,255,.6)' },
+      glow: '0,214,205', sel: '255,208,0', hit: '255,60,40', arrow: '#ffe45c', arrowBad: '#ff4d4d' },
+
+    { id: 'noir', name: 'Noir',
+      frame: { kind: 'leather', c: ['#232528', '#0c0d0e'], edge: 'rgba(235,240,245,.35)', piping: 'trim', tex: 'saffiano' },
+      field: { c: ['#2b2e32', '#1b1d20', '#0e0f11'], tex: 'saffiano' },
+      pts: { a: ['#f3eee3', '#cfc8b8'], b: ['#666c75', '#3d4149'], inset: 0.17 },
+      trim: STEEL, bar: ['#0d0e10', '#1f2124'], hinge: 'plate', tray: '#08090a', num: 'rgba(225,230,236,.7)', trayN: '#e8ecf0',
+      ck: [L({ bg: 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 45%),conic-gradient(from 30deg,#f6f8fa,#aab1b9,#eef1f4,#929aa3,#f6f8fa,#b3bac2,#eef1f4,#9aa2aa,#f6f8fa)',
+          rim: 'rgba(60,68,78,.7)', out: 'rgba(0,0,0,.7)', lo: 'rgba(40,48,58,.4)', badge: '#14161a', slab: slab('#f6f8fa', '#c2c8cf', '#7f8790'), dot: '#d5dae0', meter: 'linear-gradient(90deg,#9aa2aa,#eef1f4)' }),
+        D({ bg: disc('#5a6069', '#33373d', '#1d1f23', '#0f1012', '#050506'), rim: 'rgba(205,212,220,.9)', rw: '.075', out: 'rgba(0,0,0,.85)', lo: 'rgba(0,0,0,.6)', hi: 'rgba(255,255,255,.25)', gl: 'rgba(255,255,255,.16)', spec: 'rgba(255,255,255,.4)',
+          badge: '#eef1f4', slab: 'linear-gradient(180deg,#cfd5db,#2a2d32 28%,#0c0d0f)', dot: '#4a4f57', meter: 'linear-gradient(90deg,#2d3035,#565c65)' })],
+      die: [{ bg: lin('#ffffff', '#e6e9ec', '#b9bfc6'), edge: 'rgba(70,78,88,.7)', pip: 'radial-gradient(circle at 40% 35%,#3a3f46,#0b0c0e)' }, { bg: lin('#3a3e44', '#1b1d20', '#08090a'), edge: 'rgba(205,212,220,.7)', pip: 'radial-gradient(circle at 40% 35%,#ffffff,#c9cfd6)' }],
+      cube: { bg: lin('#fafbfc', '#d9dde2', '#a5acb4'), ink: '#111316', edge: 'rgba(60,68,78,.85)', inksh: '0 1px 0 rgba(255,255,255,.7)' },
+      glow: '62,220,214', sel: '255,214,110', hit: '255,110,90', arrow: '#f2c24e', arrowBad: '#ff6b6b' },
+
+    { id: 'club', name: 'Club Blue',
+      frame: { kind: 'leather', c: ['#bd8448', '#8d5a28'], edge: 'rgba(255,230,190,.3)', corners: true, stitch: 'rgba(255,236,205,.55)', texOp: 0.2 },
+      field: { c: ['#24437a', '#172f5a', '#0c1b3a'], tex: 'leather', texOp: 0.42 },
+      pts: { a: ['#f5ead0', '#d9c89f'], b: ['#d93a2f', '#9a1d16'], inset: 0.06 },
+      trim: BRASS, bar: ['#8a5727', '#b07a41'], hinge: 'plate', tray: '#0a1730', num: 'rgba(255,238,205,.8)', trayN: '#f6dc9c',
+      ck: [L({ bg: disc('#fffef8', '#f8f0de', '#e6dabf', '#c8b896', '#a8987a'), out: 'rgba(40,30,15,.6)', slab: slab('#fffaf0', '#e4d7bc', '#b3a283'), dot: '#f5ead0', meter: 'linear-gradient(90deg,#cdbd9d,#f8f0de)' }),
+        D({ bg: disc('#ff8375', '#e04236', '#bd281e', '#8e1710', '#5f0c08'), rim: 'rgba(70,8,4,.65)', out: 'rgba(255,225,205,.7)', badge: '#fff1ea', slab: slab('#f0685c', '#bd281e', '#6a0e09'), dot: '#d93a2f', meter: 'linear-gradient(90deg,#8e1710,#d93a2f)' })],
+      die: [{ bg: lin('#fffdf7', '#efe4cb', '#d5c5a2'), edge: 'rgba(150,130,95,.55)', pip: 'radial-gradient(circle at 40% 35%,#2a3f6e,#0c1836)' }, { bg: lin('#e8483c', '#bd281e', '#7a120c'), edge: 'rgba(70,8,4,.6)', pip: pipLight }],
+      cube: { bg: lin('#fff6dc', '#ecd9a8', '#cfb376'), ink: '#14254a', edge: 'rgba(160,120,50,.75)', inksh: '0 1px 0 rgba(255,255,255,.6)' },
+      glow: '70,225,215', sel: '255,214,110', hit: '255,170,60', arrow: '#f6cf5a', arrowBad: '#ff7a6b' },
+
+    { id: 'tiger', name: 'Tiger’s Eye',
+      frame: { kind: 'leather', c: ['#33241a', '#150d07'], edge: 'rgba(240,190,100,.3)', piping: 'trim' },
+      field: { c: ['#4a3626', '#33241a', '#1e140d'], tex: 'leather', texOp: 0.4 },
+      pts: { a: ['#c98522', '#8f560d'], b: ['#191715', '#070605'], inset: 0.06, strokeB: 'rgba(214,160,70,.35)' },
+      trim: ['#f3c868', '#a8741c', '#e8b450'], bar: ['#1a110a', '#33241a'], hinge: 'plate', tray: '#150d07', num: 'rgba(243,200,104,.75)', trayN: '#f3c868',
+      ck: [L({ bg: 'linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,244,196,.85) 45%,rgba(255,250,225,.4) 53%,rgba(255,255,255,0) 68%),repeating-linear-gradient(118deg,rgba(96,52,8,.28) 0 1.5px,rgba(255,255,255,0) 1.5px 6px),' + disc('#ffe29a', '#f0b84a', '#d4922a', '#a86a14', '#7a470a'),
+          rim: 'rgba(84,44,6,.75)', out: 'rgba(255,240,205,.75)', lo: 'rgba(80,40,5,.45)', hi: 'rgba(255,250,220,.55)', gd: 'rgba(70,35,5,.4)', gl: 'rgba(255,240,190,.4)', spec: 'rgba(255,255,255,.55)', badge: '#2a1503', badgesh: '0 1px 0 rgba(255,240,200,.7)',
+          slab: slab('#ffe29a', '#d4922a', '#7a470a'), dot: '#f0b84a', meter: 'linear-gradient(90deg,#b87a1c,#ffd77a)' }),
+        D({ bg: disc('#6a6a70', '#2c2c30', '#141416', '#070708', '#000000'), rim: 'rgba(0,0,0,.8)', out: 'rgba(215,200,175,.6)', lo: 'rgba(0,0,0,.6)', hi: 'rgba(255,255,255,.3)', gl: 'rgba(255,255,255,.18)', spec: 'rgba(255,255,255,.7)',
+          badge: '#f4efe6', slab: 'linear-gradient(180deg,#8a8a90,#1c1c1f 30%,#000)', dot: '#17171a', meter: 'linear-gradient(90deg,#0c0c0e,#3a3a40)' })],
+      die: [{ bg: lin('#fff3cf', '#f3d48a', '#d9a445'), edge: 'rgba(110,64,10,.65)', pip: 'radial-gradient(circle at 40% 35%,#3a2408,#120a02)' }, { bg: lin('#3a3a3f', '#161618', '#000'), edge: 'rgba(243,200,104,.6)', pip: 'radial-gradient(circle at 40% 35%,#ffe9a8,#e0a93c)' }],
+      cube: { bg: lin('#2c2c30', '#141416', '#000'), ink: '#f3c868', edge: 'rgba(243,200,104,.85)', inksh: '0 1px 1px rgba(0,0,0,.8)' },
+      glow: '80,230,220', sel: '255,255,255', hit: '255,96,80', arrow: '#7df0e4', arrowBad: '#ff6b6b' },
+
+    { id: 'riviera', name: 'Riviera',
+      frame: { kind: 'leather', c: ['#f6f2e9', '#d6cdbc'], edge: 'rgba(255,255,255,.7)', piping: 'trim' },
+      field: { c: ['#fcfaf4', '#f0ebdf', '#ded5c3'], tex: 'leather', texOp: 0.32 },
+      pts: { a: ['#324b7c', '#1a2a4c'], b: ['#e3cfa3', '#c9b07c'], inset: 0.06, strokeB: 'rgba(120,96,50,.45)' },
+      trim: ['#f3d98a', '#bd9638', '#ecd07a'], bar: ['#d8cfbd', '#f1ece2'], hinge: 'plate', tray: '#cdc3b0', trayTex: 0.25, num: 'rgba(40,54,88,.8)', trayN: '#1a2a4c', shade: 0.28,
+      ck: [L({ bg: 'radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 42%),conic-gradient(from 200deg at 46% 42%,#ffffff,#f4e6ee,#e2eff5,#fffaf0,#ece3f4,#dff0ea,#ffffff)',
+          rim: 'rgba(96,106,140,.6)', rw: '.06', out: 'rgba(30,42,76,.8)', lo: 'rgba(70,80,120,.35)', gd: 'rgba(60,70,110,.4)', gl: 'rgba(255,255,255,.8)', badge: '#16244a', badgesh: '0 1px 0 rgba(255,255,255,.8)',
+          slab: slab('#ffffff', '#e9e4ee', '#a9adc4'), dot: '#f4f1ee', meter: 'linear-gradient(90deg,#cfd3e2,#ffffff)' }),
+        D({ bg: disc('#6f8cc4', '#34518a', '#1f3462', '#132244', '#0a142c'), rim: 'rgba(6,12,30,.7)', out: 'rgba(255,255,255,.75)', lo: 'rgba(0,5,20,.5)', hi: 'rgba(190,210,255,.35)', gl: 'rgba(180,200,255,.22)', spec: 'rgba(225,235,255,.5)',
+          badge: '#f1f5ff', slab: slab('#5873a8', '#1f3462', '#0a142c'), dot: '#2c426e', meter: 'linear-gradient(90deg,#16264a,#34518a)' })],
+      die: [{ bg: lin('#ffffff', '#f3efe8', '#d2cbbd'), edge: 'rgba(40,54,88,.7)', pip: 'radial-gradient(circle at 40% 35%,#34518a,#0a142c)' }, { bg: lin('#3d5a94', '#1f3462', '#0a142c'), edge: 'rgba(255,255,255,.5)', pip: 'radial-gradient(circle at 40% 35%,#ffffff,#e6dcc0)' }],
+      cube: { bg: lin('#34518a', '#1f3462', '#0c1836'), ink: '#f3d98a', edge: 'rgba(243,217,138,.9)', inksh: '0 1px 1px rgba(0,0,0,.6)' },
+      glow: '0,122,158', sel: '226,150,0', hit: '224,36,36', arrow: '#e89b00', arrowBad: '#e02424', glowA: 1 },
+
+    { id: 'marquetry', name: 'Marquetry',
+      frame: { kind: 'wood', c: ['#6b452a', '#3a2412', '#5a3a22', '#2c1a0c'], edge: 'rgba(255,225,170,.28)', band: '#7c2f1e' },
+      field: { c: ['#2a6a47', '#184a30', '#0c2c1b'], tex: 'leather', texOp: 0.4 },
+      pts: { a: ['#8f2640', '#5a1223'], b: ['#efd096', '#c69a52'], inset: 0.05 },
+      trim: BRASS, bar: ['#4a1a10', '#7c2f1e'], hinge: 'plate', tray: '#0b2417', num: 'rgba(246,220,156,.7)', trayN: '#f0cf85',
+      ck: [L({ bg: 'repeating-linear-gradient(96deg,rgba(150,104,40,.16) 0 1px,rgba(255,255,255,0) 1px 5px),' + disc('#fff3d2', '#f6dfaa', '#e6c682', '#c9a45c', '#a17c3c'), rim: 'rgba(120,84,30,.6)', out: 'rgba(50,30,8,.7)',
+          slab: slab('#fff0cc', '#e6c682', '#a17c3c'), dot: '#efd096', meter: 'linear-gradient(90deg,#c9a45c,#f6dfaa)' }),
+        D({ bg: disc('#c2506c', '#8f2640', '#6c1830', '#4c0e20', '#310713'), rim: 'rgba(40,4,14,.65)', out: 'rgba(255,220,200,.65)', badge: '#ffe7e0', slab: slab('#b04460', '#6c1830', '#310713'), dot: '#8f2640', meter: 'linear-gradient(90deg,#4c0e20,#8f2640)' })],
+      die: [{ bg: lin('#fff6de', '#f0d9a6', '#cfa862'), edge: 'rgba(120,84,30,.6)', pip: 'radial-gradient(circle at 40% 35%,#5a1223,#1c0409)' }, { bg: lin('#a3324e', '#6c1830', '#3a0915'), edge: 'rgba(40,4,14,.6)', pip: pipLight }],
+      cube: { bg: lin('#fff6dc', '#ecd9a8', '#cfb376'), ink: '#3b2a14', edge: 'rgba(160,120,50,.7)', inksh: '0 1px 0 rgba(255,255,255,.6)' },
+      glow: '90,235,225', sel: '255,255,255', hit: '255,84,70', arrow: '#ffe07a', arrowBad: '#ff8a7a' },
+  ];
+  const themeById = id => THEMES.find(t => t.id === id) || null;
+  function themeVars(t) {
+    const v = {};
+    [0, 1].forEach(p => {
+      const c = t.ck[p], d = t.die[p];
+      ['bg', 'rim', 'rw', 'lo', 'hi', 'out', 'gd', 'gl', 'spec', 'badge', 'badgesh', 'slab', 'dot', 'meter'].forEach(k => { v['--ck' + p + '-' + k] = c[k]; });
+      v['--die' + p + '-bg'] = d.bg; v['--die' + p + '-edge'] = d.edge; v['--die' + p + '-pip'] = d.pip;
+    });
+    v['--cube-bg'] = t.cube.bg; v['--cube-ink'] = t.cube.ink; v['--cube-edge'] = t.cube.edge; v['--cube-inksh'] = t.cube.inksh;
+    v['--glow'] = t.glow; v['--sel'] = t.sel; v['--hit'] = t.hit; v['--tray-n'] = t.trayN; v['--glow-a'] = t.glowA ? '1' : '.75';
+    return v;
+  }
+  /** tiny static preview of a design for the settings picker */
+  function swatchSVG(t) {
+    const tri = (x, up, c) => '<polygon points="' + x + ',' + (up ? 33 : 5) + ' ' + (x + 8) + ',' + (up ? 33 : 5) + ' ' + (x + 4) + ',' + (up ? 21 : 17) + '" fill="' + c + '"/>';
+    return '<svg viewBox="0 0 56 38" aria-hidden="true"><rect width="56" height="38" rx="6" fill="' + t.frame.c[0] + '"/><rect x="4" y="4" width="48" height="30" rx="2.5" fill="' + t.field.c[1] + '" stroke="' + t.trim[1] + '" stroke-width=".8"/>' +
+      tri(7, false, t.pts.b[0]) + tri(16, false, t.pts.a[0]) + tri(7, true, t.pts.a[0]) + tri(16, true, t.pts.b[0]) +
+      '<circle cx="36" cy="13" r="6" fill="' + t.ck[1].dot + '" stroke="rgba(' + (t.id === 'riviera' ? '255,255,255' : '0,0,0') + ',.45)" stroke-width="1"/><circle cx="42" cy="25" r="6" fill="' + t.ck[0].dot + '" stroke="rgba(0,0,0,.45)" stroke-width="1"/></svg>';
+  }
+
+  // =====================================================================================
   // BOARD VIEW — art (SVG), checkers (DOM + WAAPI), highlights, arrows, dice, cube
   // =====================================================================================
   const Board = (function () {
@@ -106,6 +230,7 @@
 
     let g = null;                 // geometry
     let showNumbers = true;
+    let theme = THEMES[0];
     const cks = [];               // {el, badge, p, q, x, y, tx, ty, z}
     let stacks = {};
     let lastTargets = null, lastArrows = null, lastSel = null, lastSources = null;
@@ -153,74 +278,119 @@
 
     // ---------- art ----------
     function drawArt() {
-      const { W, H, fx, u, top, bot, barL, barW, trayL, trayW, x0, pointH, cy, div } = g;
-      const fieldR = barL + barW + 6 * u, r = u * 0.42;
+      const t = theme, fr = t.frame, { W, H, fx, fy, u, top, bot, barL, barW, trayL, trayW, x0, pointH } = g;
+      const r = u * (fr.round || 0.42);
       const P = n => n.toFixed(1);
+      const stops = (arr) => arr.map((c, i) => '<stop offset="' + (arr.length === 1 ? 0 : (i / (arr.length - 1)).toFixed(2)) + '" stop-color="' + c + '"/>').join('');
+      const fc = fr.kind === 'wood' ? [[0, fr.c[0]], [0.35, fr.c[1]], [0.7, fr.c[2]], [1, fr.c[3]]] : [[0, fr.c[0]], [0.5, fr.c[1]], [1, fr.c[0]]];
       let s = '<defs>' +
-        '<linearGradient id="bgu-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4326"/><stop offset=".35" stop-color="#422a18"/><stop offset=".7" stop-color="#553621"/><stop offset="1" stop-color="#2f1d10"/></linearGradient>' +
+        '<linearGradient id="bgu-wood" x1="0" y1="0" x2="1" y2="1">' + fc.map(a => '<stop offset="' + a[0] + '" stop-color="' + a[1] + '"/>').join('') + '</linearGradient>' +
         '<filter id="bgu-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.28" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0 0  1.5 0 0 0 -0.52"/></filter>' +
         '<filter id="bgu-feltn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.42 0 0 0 -0.15"/></filter>' +
-        '<radialGradient id="bgu-felt" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="#1a6263"/><stop offset=".55" stop-color="#0f4344"/><stop offset="1" stop-color="#092a2e"/></radialGradient>' +
-        '<linearGradient id="bgu-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9c"/><stop offset=".5" stop-color="#b98b3c"/><stop offset="1" stop-color="#f0cf85"/></linearGradient>' +
-        '<linearGradient id="bgu-aD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c079"/><stop offset="1" stop-color="#a8843f"/></linearGradient>' +
-        '<linearGradient id="bgu-aU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2c079"/><stop offset="1" stop-color="#a8843f"/></linearGradient>' +
-        '<linearGradient id="bgu-bD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#963a36"/><stop offset="1" stop-color="#5d1f1f"/></linearGradient>' +
-        '<linearGradient id="bgu-bU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#963a36"/><stop offset="1" stop-color="#5d1f1f"/></linearGradient>' +
-        '<linearGradient id="bgu-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>' +
-        '<linearGradient id="bgu-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b1a0e"/><stop offset=".5" stop-color="#55361f"/><stop offset="1" stop-color="#2b1a0e"/></linearGradient>' +
+        // pebbled leather: lit turbulence, blended over the colour underneath
+        '<filter id="bgu-leather" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="3" seed="9" result="n"/><feDiffuseLighting in="n" lighting-color="#ffffff" surfaceScale="1.25" diffuseConstant="1.05"><feDistantLight azimuth="235" elevation="62"/></feDiffuseLighting></filter>' +
+        // cross-hatched leather
+        '<pattern id="bgu-saf" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 .4H4.6M0 2.7H4.6" stroke="rgba(255,255,255,.085)" stroke-width=".55"/><path d="M.4 0V4.6M2.7 0V4.6" stroke="rgba(0,0,0,.42)" stroke-width=".6"/></pattern>' +
+        '<radialGradient id="bgu-felt" cx=".5" cy=".5" r=".72"><stop offset="0" stop-color="' + t.field.c[0] + '"/><stop offset=".55" stop-color="' + t.field.c[1] + '"/><stop offset="1" stop-color="' + t.field.c[2] + '"/></radialGradient>' +
+        '<linearGradient id="bgu-brass" x1="0" y1="0" x2="1" y2="1">' + stops(t.trim) + '</linearGradient>' +
+        '<linearGradient id="bgu-aD" x1="0" y1="0" x2="0" y2="1">' + stops(t.pts.a) + '</linearGradient><linearGradient id="bgu-aU" x1="0" y1="1" x2="0" y2="0">' + stops(t.pts.a) + '</linearGradient>' +
+        '<linearGradient id="bgu-bD" x1="0" y1="0" x2="0" y2="1">' + stops(t.pts.b) + '</linearGradient><linearGradient id="bgu-bU" x1="0" y1="1" x2="0" y2="0">' + stops(t.pts.b) + '</linearGradient>' +
+        '<linearGradient id="bgu-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="' + (t.shade || 0.5) + '"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="' + ((t.shade || 0.5) * 0.6).toFixed(2) + '"/></linearGradient>' +
+        '<linearGradient id="bgu-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + t.bar[0] + '"/><stop offset=".5" stop-color="' + t.bar[1] + '"/><stop offset="1" stop-color="' + t.bar[0] + '"/></linearGradient>' +
         '<clipPath id="bgu-clip"><rect width="' + P(W) + '" height="' + P(H) + '" rx="' + P(r) + '"/></clipPath>' +
         '</defs>';
+      const rect = (x, y, w, h, extra) => '<rect x="' + P(x) + '" y="' + P(y) + '" width="' + P(w) + '" height="' + P(h) + '" ' + extra + '/>';
+      const leather = (x, y, w, h, op, rx) => rect(x, y, w, h, (rx ? 'rx="' + rx + '" ' : '') + 'filter="url(#bgu-leather)" opacity="' + op + '" style="mix-blend-mode:overlay"');
+      const texture = (kind, x, y, w, h, op, rx) => kind === 'felt' ? rect(x, y, w, h, (rx ? 'rx="' + rx + '" ' : '') + 'filter="url(#bgu-feltn)" opacity="' + (op || 0.8) + '"')
+        : kind === 'saffiano' ? rect(x, y, w, h, (rx ? 'rx="' + rx + '" ' : '') + 'fill="url(#bgu-saf)"') + leather(x, y, w, h, 0.22, rx)
+        : leather(x, y, w, h, op || 0.45, rx);
       s += '<g clip-path="url(#bgu-clip)">';
-      s += '<rect width="' + P(W) + '" height="' + P(H) + '" fill="url(#bgu-wood)"/>';
-      s += '<rect width="' + P(W) + '" height="' + P(H) + '" filter="url(#bgu-grain)"/>';
-      s += '<rect x="1" y="1" width="' + P(W - 2) + '" height="' + P(H - 2) + '" rx="' + P(r) + '" fill="none" stroke="rgba(255,225,170,.28)" stroke-width="1.2"/>';
-      // felt fields (left half, right half) + tray wells
+      // ---- frame ----
+      s += rect(0, 0, W, H, 'fill="url(#bgu-wood)"');
+      if (fr.kind === 'wood') s += rect(0, 0, W, H, 'filter="url(#bgu-grain)"');
+      else s += texture(fr.tex || 'leather', 0, 0, W, H, fr.texOp || 0.34);
+      s += '<rect x="1" y="1" width="' + P(W - 2) + '" height="' + P(H - 2) + '" rx="' + P(r) + '" fill="none" stroke="' + fr.edge + '" stroke-width="1.2"/>';
+      const inset = (d, extra) => '<rect x="' + P(d) + '" y="' + P(d) + '" width="' + P(W - 2 * d) + '" height="' + P(H - 2 * d) + '" rx="' + P(Math.max(2, r - d)) + '" fill="none" ' + extra + '/>';
+      if (fr.band) s += inset(fx * 0.62, 'stroke="' + fr.band + '" stroke-width="' + P(Math.max(1.6, fx * 0.34)) + '" opacity=".95"') + inset(fx * 0.62, 'stroke="rgba(0,0,0,.35)" stroke-width=".7"');
+      if (fr.piping) s += inset(fx * 0.5, 'stroke="rgba(0,0,0,.35)" stroke-width="' + P(Math.max(1.6, fx * 0.2) + 1) + '"') + inset(fx * 0.5, 'stroke="url(#bgu-brass)" stroke-width="' + P(Math.max(1.3, fx * 0.2)) + '"');
+      if (fr.stitch) {
+        const dash = P(Math.max(3, u * 0.13)) + ' ' + P(Math.max(2, u * 0.085)), sw = P(clamp(u * 0.035, 1, 1.9));
+        s += inset(Math.max(2.4, fx * 0.24) + 0.7, 'stroke="rgba(0,0,0,.4)" stroke-width="' + sw + '" stroke-dasharray="' + dash + '" stroke-linecap="round"');
+        s += inset(Math.max(2.4, fx * 0.24), 'stroke="' + fr.stitch + '" stroke-width="' + sw + '" stroke-dasharray="' + dash + '" stroke-linecap="round"');
+      }
+      // ---- fields ----
       const wells = [[x0, 6 * u], [barL + barW, 6 * u]];
       for (const [wx, ww] of wells) {
-        s += '<rect x="' + P(wx) + '" y="' + P(top) + '" width="' + P(ww) + '" height="' + P(bot - top) + '" fill="url(#bgu-felt)"/>';
-        s += '<rect x="' + P(wx) + '" y="' + P(top) + '" width="' + P(ww) + '" height="' + P(bot - top) + '" filter="url(#bgu-feltn)" opacity=".8"/>';
+        s += rect(wx, top, ww, bot - top, 'fill="url(#bgu-felt)"');
+        s += texture(t.field.tex, wx, top, ww, bot - top, t.field.texOp);
       }
-      // points
+      // ---- points ----
+      const pin = t.pts.inset, strokeA = t.pts.strokeA || 'rgba(0,0,0,.28)', strokeB = t.pts.strokeB || 'rgba(0,0,0,.28)';
       for (let col = 0; col < 12; col++) {
-        const xl = colLeft(col) + u * 0.05, xr = colLeft(col) + u * 0.95, xm = colLeft(col) + u / 2;
+        const xl = colLeft(col) + u * pin, xr = colLeft(col) + u * (1 - pin), xm = colLeft(col) + u / 2;
         const a = col % 2 === 0;
-        s += '<polygon points="' + P(xl) + ',' + P(top) + ' ' + P(xr) + ',' + P(top) + ' ' + P(xm) + ',' + P(top + pointH) + '" fill="url(#bgu-' + (a ? 'b' : 'a') + 'D)" stroke="rgba(0,0,0,.28)" stroke-width=".8"/>';
-        s += '<polygon points="' + P(xl) + ',' + P(bot) + ' ' + P(xr) + ',' + P(bot) + ' ' + P(xm) + ',' + P(bot - pointH) + '" fill="url(#bgu-' + (a ? 'a' : 'b') + 'U)" stroke="rgba(0,0,0,.28)" stroke-width=".8"/>';
+        s += '<polygon points="' + P(xl) + ',' + P(top) + ' ' + P(xr) + ',' + P(top) + ' ' + P(xm) + ',' + P(top + pointH) + '" fill="url(#bgu-' + (a ? 'b' : 'a') + 'D)" stroke="' + (a ? strokeB : strokeA) + '" stroke-width=".8"/>';
+        s += '<polygon points="' + P(xl) + ',' + P(bot) + ' ' + P(xr) + ',' + P(bot) + ' ' + P(xm) + ',' + P(bot - pointH) + '" fill="url(#bgu-' + (a ? 'a' : 'b') + 'U)" stroke="' + (a ? strokeA : strokeB) + '" stroke-width=".8"/>';
       }
+      const trimOp = t.trimOp == null ? 0.75 : t.trimOp;
       for (const [wx, ww] of wells) {
-        s += '<rect x="' + P(wx) + '" y="' + P(top) + '" width="' + P(ww) + '" height="' + P(bot - top) + '" fill="url(#bgu-shade)"/>';
-        s += '<rect x="' + P(wx) + '" y="' + P(top) + '" width="' + P(ww) + '" height="' + P(bot - top) + '" fill="none" stroke="url(#bgu-brass)" stroke-width="1.3" opacity=".75"/>';
+        s += rect(wx, top, ww, bot - top, 'fill="url(#bgu-shade)"');
+        if (trimOp > 0) s += rect(wx, top, ww, bot - top, 'fill="none" stroke="url(#bgu-brass)" stroke-width="1.3" opacity="' + trimOp + '"');
+        else s += rect(wx, top, ww, bot - top, 'fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1"');
       }
-      // bar with brass hinges
-      s += '<rect x="' + P(barL + 1) + '" y="' + P(top) + '" width="' + P(barW - 2) + '" height="' + P(bot - top) + '" fill="url(#bgu-bar)" opacity=".85"/>';
-      s += '<line x1="' + P(barL + barW / 2) + '" y1="' + P(top) + '" x2="' + P(barL + barW / 2) + '" y2="' + P(bot) + '" stroke="rgba(0,0,0,.45)" stroke-width="1"/>';
-      const hw = barW * 0.5, hh = Math.max(6, u * 0.34);
-      for (const hy of [top + (bot - top) * 0.2, top + (bot - top) * 0.8]) {
-        s += '<rect x="' + P(barL + barW / 2 - hw / 2) + '" y="' + P(hy - hh / 2) + '" width="' + P(hw) + '" height="' + P(hh) + '" rx="2" fill="url(#bgu-brass)" stroke="rgba(60,40,10,.6)" stroke-width=".7"/>';
-        s += '<circle cx="' + P(barL + barW / 2 - hw * 0.27) + '" cy="' + P(hy) + '" r="' + P(Math.max(1, hh * 0.12)) + '" fill="rgba(60,40,10,.7)"/><circle cx="' + P(barL + barW / 2 + hw * 0.27) + '" cy="' + P(hy) + '" r="' + P(Math.max(1, hh * 0.12)) + '" fill="rgba(60,40,10,.7)"/>';
+      // ---- bar ----
+      s += rect(barL + 1, top, barW - 2, bot - top, 'fill="url(#bgu-bar)" opacity="' + (fr.kind === 'wood' ? 0.85 : 0.92) + '"');
+      if (fr.kind !== 'wood') s += texture(fr.tex || 'leather', barL + 1, top, barW - 2, bot - top, 0.4);
+      const bm = barL + barW / 2;
+      if (t.hinge === 'stitch') {
+        const dash = P(Math.max(3, u * 0.13)) + ' ' + P(Math.max(2, u * 0.085)), sw = P(clamp(u * 0.035, 1, 1.9));
+        for (const sx of [barL + barW * 0.2, barL + barW * 0.8]) s += '<line x1="' + P(sx) + '" y1="' + P(top + 2) + '" x2="' + P(sx) + '" y2="' + P(bot - 2) + '" stroke="' + fr.stitch + '" stroke-width="' + sw + '" stroke-dasharray="' + dash + '" stroke-linecap="round" opacity=".85"/>';
+      } else {
+        s += '<line x1="' + P(bm) + '" y1="' + P(top) + '" x2="' + P(bm) + '" y2="' + P(bot) + '" stroke="rgba(0,0,0,.45)" stroke-width="1"/>';
+        const hw = barW * 0.5, hh = Math.max(6, u * 0.34);
+        for (const hy of [top + (bot - top) * 0.2, top + (bot - top) * 0.8]) {
+          s += '<rect x="' + P(bm - hw / 2) + '" y="' + P(hy - hh / 2) + '" width="' + P(hw) + '" height="' + P(hh) + '" rx="2" fill="url(#bgu-brass)" stroke="rgba(30,25,15,.6)" stroke-width=".7"/>';
+          s += '<circle cx="' + P(bm - hw * 0.27) + '" cy="' + P(hy) + '" r="' + P(Math.max(1, hh * 0.12)) + '" fill="rgba(30,25,15,.7)"/><circle cx="' + P(bm + hw * 0.27) + '" cy="' + P(hy) + '" r="' + P(Math.max(1, hh * 0.12)) + '" fill="rgba(30,25,15,.7)"/>';
+        }
       }
-      // tray
+      // ---- tray ----
       const th2 = (bot - top) / 2 - u * 0.12;
       for (const ty of [top, bot - th2]) {
-        s += '<rect x="' + P(trayL) + '" y="' + P(ty) + '" width="' + P(trayW) + '" height="' + P(th2) + '" rx="3" fill="#081f23"/>';
-        s += '<rect x="' + P(trayL) + '" y="' + P(ty) + '" width="' + P(trayW) + '" height="' + P(th2) + '" rx="3" filter="url(#bgu-feltn)" opacity=".5"/>';
-        s += '<rect x="' + P(trayL) + '" y="' + P(ty) + '" width="' + P(trayW) + '" height="' + P(th2) + '" rx="3" fill="url(#bgu-shade)"/>';
-        s += '<rect x="' + P(trayL) + '" y="' + P(ty) + '" width="' + P(trayW) + '" height="' + P(th2) + '" rx="3" fill="none" stroke="url(#bgu-brass)" stroke-width="1.1" opacity=".7"/>';
+        s += rect(trayL, ty, trayW, th2, 'rx="3" fill="' + t.tray + '"');
+        s += texture(t.field.tex, trayL, ty, trayW, th2, t.trayTex || (t.field.tex === 'felt' ? 0.5 : 0.3), 3);
+        s += rect(trayL, ty, trayW, th2, 'rx="3" fill="url(#bgu-shade)"');
+        s += rect(trayL, ty, trayW, th2, 'rx="3" fill="none" stroke="' + (trimOp > 0 ? 'url(#bgu-brass)' : fr.stitch || 'rgba(0,0,0,.3)') + '" stroke-width="1.1" opacity="' + (trimOp > 0 ? 0.7 : 0.55) + '"');
       }
-      // point numbers (human's perspective)
+      // ---- metal corners ----
+      if (fr.corners) {
+        const c = fy * 1.08, rv = Math.max(1, c * 0.085);
+        [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]].forEach(k => {
+          s += '<polygon points="' + P(k[0]) + ',' + P(k[1]) + ' ' + P(k[0] + k[2] * c) + ',' + P(k[1]) + ' ' + P(k[0]) + ',' + P(k[1] + k[3] * c) + '" fill="url(#bgu-brass)" stroke="rgba(40,28,8,.65)" stroke-width=".8"/>';
+          s += '<circle cx="' + P(k[0] + k[2] * c * 0.3) + '" cy="' + P(k[1] + k[3] * c * 0.3) + '" r="' + P(rv) + '" fill="rgba(40,28,8,.6)"/>';
+        });
+      }
+      // ---- point numbers (human's perspective) ----
       if (showNumbers) {
         const fs = clamp(g.fy * 0.56, 7, 11.5);
         for (let col = 0; col < 12; col++) {
-          s += '<text x="' + P(colX(col)) + '" y="' + P(g.fy / 2 + fs * 0.36) + '" text-anchor="middle" font-size="' + P(fs) + '" fill="rgba(246,220,156,.62)" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="600">' + (13 + col) + '</text>';
-          s += '<text x="' + P(colX(col)) + '" y="' + P(H - g.fy / 2 + fs * 0.36) + '" text-anchor="middle" font-size="' + P(fs) + '" fill="rgba(246,220,156,.62)" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="600">' + (12 - col) + '</text>';
+          s += '<text x="' + P(colX(col)) + '" y="' + P(g.fy / 2 + fs * 0.36) + '" text-anchor="middle" font-size="' + P(fs) + '" fill="' + t.num + '" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="600">' + (13 + col) + '</text>';
+          s += '<text x="' + P(colX(col)) + '" y="' + P(H - g.fy / 2 + fs * 0.36) + '" text-anchor="middle" font-size="' + P(fs) + '" fill="' + t.num + '" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="600">' + (12 - col) + '</text>';
         }
       }
       s += '</g>';
-      void fieldR; void cy; void div; void fx;
       art.setAttribute('viewBox', '0 0 ' + P(W) + ' ' + P(H));
       art.innerHTML = s;
       hl.setAttribute('viewBox', '0 0 ' + P(W) + ' ' + P(H));
       arrows.setAttribute('viewBox', '0 0 ' + P(W) + ' ' + P(H));
+      root.style.borderRadius = P(r) + 'px';
+    }
+    function setTheme(t) {
+      if (!t) return;
+      theme = t;
+      const app = $('#app'), v = themeVars(t);
+      for (const k in v) app.style.setProperty(k, v[k]);
+      app.dataset.theme = t.id; root.dataset.theme = t.id;
+      if (g) { drawArt(); if (lastArrows) showArrows(lastArrows); }
     }
 
     // ---------- checker motion ----------
@@ -423,6 +593,7 @@
           const bend = Math.min(len * 0.16, g.d * 1.1) * (ai % 2 ? -1 : 1);
           const mx = (from[0] + to[0]) / 2 - (dy / len) * bend, my = (from[1] + to[1]) / 2 + (dx / len) * bend;
           const ex = to[0] - (dx / len) * g.d * 0.18, ey = to[1] - (dy / len) * g.d * 0.18;
+          body += '<path class="arrow draw under" pathLength="1" style="animation-delay:' + (mi * 0.14).toFixed(2) + 's" d="M' + P(from[0]) + ',' + P(from[1]) + ' Q' + P(mx) + ',' + P(my) + ' ' + P(ex) + ',' + P(ey) + '" stroke="rgba(0,0,0,.55)" stroke-width="' + P(Math.max(3, g.d * 0.13) + 2.4) + '" opacity="' + (a.opacity || 0.95) + '"/>';
           body += '<path class="arrow draw" pathLength="1" style="animation-delay:' + (mi * 0.14).toFixed(2) + 's" d="M' + P(from[0]) + ',' + P(from[1]) + ' Q' + P(mx) + ',' + P(my) + ' ' + P(ex) + ',' + P(ey) + '" stroke="' + a.color + '" stroke-width="' + P(Math.max(3, g.d * 0.13)) + '" opacity="' + (a.opacity || 0.95) + '" marker-end="url(#bgu-ah' + ai + ')"/>';
         });
       });
@@ -572,6 +743,11 @@
       const e = h('div', 'callout ' + (cls || ''), esc(text));
       root.appendChild(e); setTimeout(() => e.remove(), 2200);
     }
+    function note(text) {
+      $$('.bnote', root).forEach(e => e.remove());
+      const e = h('div', 'bnote', text);
+      root.appendChild(e); setTimeout(() => e.remove(), 2600);
+    }
     function toast(text, ms) {
       $$('.toast', root).forEach(e => e.remove());
       const e = h('div', 'toast', text); e.style.setProperty('--tms', (ms || 1700) + 'ms');
@@ -610,6 +786,8 @@
       rollDice, rollOpening, gatherDice, markDice, dimDice, clearDice, diceHit,
       setCube, offerCube, callout, toast, resize,
       setNumbers(on) { showNumbers = !!on; if (g) drawArt(); },
+      setTheme, note,
+      get theme() { return theme; },
       get geo() { return g; },
       get stacks() { return stacks; },
     };
@@ -619,7 +797,7 @@
   // STATE, SETTINGS, AI / COACH ACCESS
   // =====================================================================================
   const DEFAULTS = { level: 'intermediate', mode: 'single', jacoby: true, tutor: true, pips: true, meter: true, autoRoll: false,
-    speed: 'normal', autoForced: false, autoBearoff: false, numbers: true, pipTrainer: false, verdicts: true };
+    speed: 'normal', autoForced: false, autoBearoff: false, numbers: true, pipTrainer: false, verdicts: true, boardDesign: 'rotate' };
   const S = {
     settings: Object.assign({}, DEFAULTS, LS.get('settings', {})),
     game: null, rec: null, sess: null, phase: 'home', startPos: null, prefix: [], meta: {},
@@ -809,6 +987,7 @@
     c.innerHTML = '<h3>' + esc(head) + '</h3><div class="big">You ' + g.score[0] + ' – ' + g.score[1] + ' Computer</div>' +
       '<div class="row"><span>Cube</span><b>' + (g.crawford ? 'Crawford (no doubling)' : g.cube + (g.cubeOwner === 0 ? ' · yours' : g.cubeOwner === 1 ? ' · computer’s' : ' · centred')) + '</b></div>' +
       '<div class="row"><span>Opponent</span><b>' + esc(levelName(S.sess ? S.sess.level : S.settings.level)) + '</b></div>' +
+      '<div class="row"><span>Board</span><b>' + esc(Board.theme.name) + '</b></div>' +
       (S.streak > 1 ? '<div class="row"><span>Good plays in a row</span><b>' + S.streak + '</b></div>' : '');
   }
   let meterTok = 0;
@@ -881,13 +1060,32 @@
   // =====================================================================================
   function save(extra) {
     if (S.drill || !S.game || !S.rec || S.phase === 'over' || S.phase === 'home' && !S.game) return;
-    LS.set('current', Object.assign({ v: 1, game: cloneGame(), sess: S.sess, rec: S.rec, meta: S.meta, streak: S.streak, at: Date.now() }, extra || {}));
+    LS.set('current', Object.assign({ v: 1, game: cloneGame(), sess: S.sess, rec: S.rec, meta: S.meta, streak: S.streak, theme: Board.theme.id, at: Date.now() }, extra || {}));
   }
   const savedGame = () => { const s = LS.get('current', null); return s && s.v === 1 && s.game && s.rec && s.game.pos && Array.isArray(s.game.pos.pts) ? s : null; };
 
   // =====================================================================================
   // GAME FLOW
   // =====================================================================================
+  // ---------- board design rotation ----------
+  const storedThemeId = () => { const s = LS.get('theme', null); const id = s && (typeof s === 'string' ? s : s.id); return themeById(id) ? id : null; };
+  /** apply a design (pure restyle: CSS variables + static art; board state is untouched) */
+  function useTheme(id, announce) {
+    const t = themeById(id) || THEMES[0];
+    if (Board.theme !== t || !$('#app').dataset.theme) Board.setTheme(t);
+    if (announce) Board.note('Board · ' + esc(t.name));
+    paintMatchCard();
+    return t.id;
+  }
+  /** every new game: the next design in order, unless a fixed one is chosen in settings */
+  function advanceTheme() {
+    const fixed = S.settings.boardDesign;
+    let id;
+    if (fixed && fixed !== 'rotate' && themeById(fixed)) id = fixed;
+    else { const cur = storedThemeId(); id = cur ? THEMES[(THEMES.findIndex(t => t.id === cur) + 1) % THEMES.length].id : THEMES[0].id; }
+    LS.set('theme', { id });
+    useTheme(id, true);
+  }
   function cubeView(snap) {
     const g = S.game;
     if (S.drill) return Board.setCube(1, -1, { hidden: true, snap: true });
@@ -916,6 +1114,7 @@
       matchOver: false, matchWinner: -1, jacoby: !!g.jacoby, mode: S.sess.mode };
     S.startPos = null; S.prefix = []; S.meta = {};
     enterTable(); rebuildLog();
+    advanceTheme();   // each new game gets the next board design (or the fixed one from settings)
     Board.clearDice(); Board.setPosition(g.pos, false); cubeView(true);
     S.phase = 'opening'; refreshUI(); refreshMeter(); save();
     openingRoll(tok);
@@ -1133,8 +1332,8 @@
   /** arrows for the best play (+ optionally the rejected one) and the coach's explanation in a sheet */
   async function showBest(bestMoves, grade, played) {
     const list = [];
-    if (played && played.length) list.push({ moves: played, color: '#ff6b6b', opacity: 0.55 });
-    if (bestMoves && bestMoves.length) list.push({ moves: bestMoves, color: '#e3b866' });
+    if (played && played.length) list.push({ moves: played, color: Board.theme.arrowBad, opacity: 0.6 });
+    if (bestMoves && bestMoves.length) list.push({ moves: bestMoves, color: Board.theme.arrow });
     Board.showArrows(list);
     const tok = S.epoch;
     const ch = await sheet({ kicker: 'Coach', sev: grade && grade.severity, title: 'Best: ' + fmtMoves(0, bestMoves),
@@ -1468,7 +1667,20 @@
     return '<label class="tog" data-tog="' + k + '"><input type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + '><span class="sw"></span><span>' + TOGGLES[k][0] + '<small>' + TOGGLES[k][1] + '</small></span></label>';
   }
   const speedHTML = () => '<div class="setrow"><span>Animation speed</span><div class="seg" data-seg="speed">' + [['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']].map(s => '<button type="button" data-v="' + s[0] + '" class="' + (S.settings.speed === s[0] ? 'on' : '') + '">' + s[1] + '</button>').join('') + '</div></div>';
+  const designHTML = () => {
+    const cur = S.settings.boardDesign && S.settings.boardDesign !== 'rotate' && themeById(S.settings.boardDesign) ? S.settings.boardDesign : 'rotate';
+    return '<div class="lbl">Board design</div><div class="designs">' +
+      '<button type="button" class="design' + (cur === 'rotate' ? ' on' : '') + '" data-design="rotate"><span class="sw rot"><svg viewBox="0 0 56 38" aria-hidden="true"><rect width="56" height="38" rx="6" fill="#16273c"/><path d="M19 19a9 9 0 0115.4-6.4M37 19a9 9 0 01-15.4 6.4" fill="none" stroke="#e3b866" stroke-width="2.4" stroke-linecap="round"/><path d="M35.5 7.5v6h-6M20.500 30.500v-6h6" fill="none" stroke="#e3b866" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Rotate each game</b></button>' +
+      THEMES.map(t => '<button type="button" class="design' + (cur === t.id ? ' on' : '') + '" data-design="' + t.id + '"><span class="sw">' + swatchSVG(t) + '</span><b>' + esc(t.name) + '</b></button>').join('') + '</div>';
+  };
   function bindSettings(rootEl) {
+    $$('[data-design]', rootEl).forEach(b => { b.onclick = () => {
+      const v = b.dataset.design;
+      S.settings.boardDesign = v;
+      $$('[data-design]').forEach(x => x.classList.toggle('on', x.dataset.design === v));
+      if (v !== 'rotate') { LS.set('theme', { id: v }); useTheme(v, S.phase !== 'home'); if (S.game && !S.drill && S.rec && !S.rec.result && S.phase !== 'home' && S.phase !== 'over') save(S.phase === 'cube-offer' ? { pendingDouble: 1 } : undefined); }
+      applySettings(); snd('tick');
+    }; });
     $$('input[data-k]', rootEl).forEach(cb => { cb.onchange = () => {
       const k = cb.dataset.k;
       if (k === 'sound') { if (window.BGSound) window.BGSound.setMuted(!cb.checked); snd('tick'); }
@@ -1515,7 +1727,7 @@
       '<div class="lbl">Opponent</div><div class="levels">' + lv.map((l, i) => '<button type="button" class="level' + (l.id === st.level ? ' on' : '') + '" data-lv="' + esc(l.id) + '"><b>' + esc(l.name) + '</b><span class="dots">' + lv.map((_, j) => '<i class="' + (j <= i ? 'on' : '') + '"></i>').join('') + '</span></button>').join('') + '</div><div class="blurb" id="lvBlurb"></div>' +
       '<div class="lbl">Game</div><div class="seg" id="modeSeg">' + MODES.map(m => '<button type="button" data-v="' + m[0] + '" class="' + (st.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>').join('') + '</div>' +
       '<div class="lbl">Options</div><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'jacoby'].map(togHTML).join('') + '</div>' +
-      '<details class="more"><summary>More settings</summary><div class="toggles" style="margin-top:6px">' + ['verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + '</details>' +
+      '<details class="more"><summary>More settings</summary><div class="toggles" style="margin-top:6px">' + ['verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + '</details>' + designHTML() +
       '<div class="home-actions">' +
       (saved ? '<button type="button" class="btn primary wide" id="hResume">' + savedLbl + '</button>' : '') +
       '<button type="button" class="btn wide' + (saved ? '' : ' primary') + '" id="hPlay">' + (saved ? 'Start a new game' : 'Play') + '</button>' +
@@ -1548,6 +1760,7 @@
     S.sess = s.sess || { mode: g.matchLen ? 'match' : 'single', level: s.rec.level || S.settings.level, games: 0 };
     S.prefix = []; S.startPos = null; S.next = null; S.humanTurns = 3;
     enterTable(); rebuildLog();
+    if (s.theme && themeById(s.theme)) useTheme(s.theme, true);   // a resumed game keeps the design it started with; old saves keep the current one
     Board.clearDice(); Board.setPosition(g.pos, false); cubeView(true); S.phase = 'h-wait'; refreshUI(); refreshMeter();
     if (BG.result(g.pos)) { LS.del('current'); return showHome(); }
     if (g.turn < 0) return openingRoll(tok);
@@ -1558,7 +1771,7 @@
   function openMenu() {
     const inGame = S.game && !S.drill && S.phase !== 'home' && S.phase !== 'over';
     const c = coach();
-    modal({ title: 'Menu', html: '<div class="menu-list" id="mList"></div><h4>Settings</h4><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML(), wide: true,
+    modal({ title: 'Menu', html: '<div class="menu-list" id="mList"></div><h4>Settings</h4><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + designHTML(), wide: true,
       onMount(m, close) {
         const add = (label, fn, cls, dis) => { const b = h('button', 'btn ' + (cls || ''), label); b.type = 'button'; b.disabled = !!dis; b.onclick = () => { close(null); fn(); }; $('#mList', m).appendChild(b); };
         add('Resign…', resign, 'danger', !inGame);
@@ -1587,12 +1800,12 @@
     modal({ title: 'Dice', wide: true, sub: 'Both sides’ dice come from the same cryptographic random generator (<b>BG.rollDice</b>). The computer never sees a roll before it is thrown and cannot influence it.',
       html: '<h4>This game</h4><table class="dice-tbl">' + head + row('You', gt[0]) + row('Computer', gt[1]) + '</table>' +
         '<h4>All time</h4><table class="dice-tbl">' + head + row('You', all.p0) + row('Computer', all.p1) + '</table>' +
-        '<h4>Faces rolled, all time (ivory = you, red = computer, dashed = 1 in 6)</h4>' + hist +
+        '<h4>Faces rolled, all time (light = you, dark = computer, dashed = 1 in 6)</h4>' + hist +
         '<p class="fine">Expected: doubles on 1 roll in 6, average 8.17 pips per roll. Opening rolls are left out (they can never be doubles). Small samples swing a lot — over a few hundred rolls both sides converge.</p>' });
   }
   function rulesPanel() {
     modal({ title: 'Rules & about', wide: true, html:
-      '<h4>The goal</h4><p>Move all fifteen of your checkers into your home board (bottom right, points 1–6) and bear them off before the computer does. You play ivory and move from the 24-point down to the 1-point; the computer plays red in the opposite direction.</p>' +
+      '<h4>The goal</h4><p>Move all fifteen of your checkers into your home board (bottom right, points 1–6) and bear them off before the computer does. You always play the light checkers and move from the 24-point down to the 1-point; the computer plays the dark set in the opposite direction. The board design changes with each new game (or pick one under Board design) — the rules and the layout never do.</p>' +
       '<h4>Moving</h4><ul><li>Each die is a separate move; doubles are played four times.</li><li>You may land on an empty point, your own point, or a single opposing checker (a <b>blot</b>) — hitting it sends it to the bar.</li><li>Two or more opposing checkers block a point.</li><li>A checker on the bar must re-enter in the opponent’s home board before anything else moves.</li><li>You must play both dice if any legal sequence allows it; if only one can be played it must be the larger one when possible.</li><li>Once all your checkers are home you bear off. A die larger than your highest point takes a checker from the highest occupied point.</li></ul>' +
       '<h4>Scoring and the cube</h4><ul><li>Single game = 1 × cube. <b>Gammon</b> (loser has borne off nothing) = 2 ×. <b>Backgammon</b> (loser also has a checker on the bar or in the winner’s home) = 3 ×.</li><li>Before rolling, the player with access to the cube may double. The opponent either <b>takes</b> (stakes double, they now own the cube) or <b>passes</b> (loses the current stake).</li><li><b>Crawford rule</b>: in match play, the first game after a player gets to one point from winning is played without the cube.</li><li><b>Jacoby rule</b> (money sessions, optional): gammons and backgammons count only once the cube has been turned.</li></ul>' +
       '<h4>Controls</h4><p>Tap a checker, then tap a glowing destination — or drag it. Multi-die hops with one checker are offered directly. <b>Undo</b> works until you confirm. Keys: Space roll/confirm, Z undo, D double, H hint.</p>' +
@@ -1671,9 +1884,9 @@
     undoAll(); S.phase = 'drill-done'; Board.clearMarks(); refreshUI();
     status(correct ? '<span class="gold">Correct</span>' : 'Not quite — compare the arrows');
     const arrows = [];
-    if (!correct) arrows.push({ moves, color: '#ff6b6b', opacity: 0.6 });
-    if (bestMoves) arrows.push({ moves: bestMoves, color: '#e3b866' });
-    else if (correct) arrows.push({ moves, color: '#e3b866' });
+    if (!correct) arrows.push({ moves, color: Board.theme.arrowBad, opacity: 0.65 });
+    if (bestMoves) arrows.push({ moves: bestMoves, color: Board.theme.arrow });
+    else if (correct) arrows.push({ moves, color: Board.theme.arrow });
     Board.showArrows(arrows);
     const last = S.drillI >= S.drillQ.length - 1;
     const ch = await sheet({ kicker: 'Drill ' + (S.drillI + 1) + ' of ' + S.drillQ.length, sev: grade ? grade.severity : (correct ? 'ok' : 'mistake'),
@@ -1732,6 +1945,7 @@
     pass: () => ({ pos: mk({ 5: 5, 4: 5, 3: 4 }, { 18: 2, 19: 2, 20: 2, 21: 2, 22: 2, 23: 2, 11: 3 }, [1, 0], [0, 0]), turn: 0 }),
     cube: () => ({ pos: mk({ 4: 5, 5: 5, 7: 5 }, { 17: 3, 18: 6, 19: 6 }, [0, 0], [0, 0]), turn: 1 }),
     mycube: () => ({ pos: mk({ 3: 5, 4: 5, 5: 5 }, { 15: 5, 16: 5, 17: 5 }, [0, 0], [0, 0]), turn: 0 }),
+    showcase: () => ({ pos: mk({ 5: 7, 7: 3, 12: 2 }, { 18: 6, 16: 2, 20: 1, 11: 2 }, [1, 1], [2, 3]), turn: 0 }),
     stack: () => ({ pos: mk({ 5: 9, 12: 6 }, { 18: 8, 11: 7 }, [0, 0], [0, 0]), turn: 0 }),
     hit: () => ({ pos: mk({ 5: 4, 7: 3, 12: 5, 23: 2, 9: 1 }, { 0: 2, 11: 4, 16: 3, 18: 4, 6: 1, 4: 1 }, [0, 0], [0, 0]), turn: 0 }),
   };
@@ -1775,6 +1989,7 @@
       try { const st = store(); known = !!(st && st.getGame && st.getGame(pend.id)); } catch (e) { known = false; }
       if (!known) persistFinished(pend, null); else LS.del('pending');
     }
+    useTheme((S.settings.boardDesign !== 'rotate' && themeById(S.settings.boardDesign) && S.settings.boardDesign) || storedThemeId() || THEMES[0].id, false);
     Board.setPosition(BG.newPosition(), false); Board.setCube(1, -1, { snap: true });
     setTimeout(() => { ai(); setTimeout(aiBG, 1200); }, 60);   // spin the AI workers up while the home screen is showing
     S.game = null;
@@ -1797,6 +2012,9 @@
         return S.auto;
       },
       speed(s) { S.speedOverride = s || null; applySettings(); },
+      /** theme() → current design id; theme(id | index) → switch design now (no rotation bookkeeping) */
+      theme(name) { if (name != null) { const t = typeof name === 'number' ? THEMES[name] : themeById(name); if (!t) return null; useTheme(t.id, false); } return Board.theme.id; },
+      themes: THEMES.map(t => t.id),
       board: Board, S, ai, aiBG,
     },
   };

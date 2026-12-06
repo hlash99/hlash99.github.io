@@ -11,7 +11,20 @@
  * backgammon models that know how many rolls each side needs to finish / to get to safety.
  *
  * Plies: 1-ply = static evaluation of the position after each legal play; 2-ply = additionally
- * average over the opponent's 21 rolls with his best 1-ply reply.
+ * average over the opponent's 21 rolls with his best 1-ply reply; 3-ply = one more turn of the
+ * mover (his 21 rolls, best play among the heuristic's top few). Expert and rankTurns search the
+ * leading candidates 2-ply and, when they are close, the top three 3-ply.
+ *
+ * Levels: advanced / expert play the best evaluator without deliberate errors; beginner / casual /
+ * intermediate see the true value of each play through level-scaled noise and structured blind
+ * spots (shots barely registered, hits overlooked), but play technical positions almost cleanly.
+ *
+ * Cube: money decisions use a cubeful lookahead (cube model 'v2': each cube action = average over
+ * the 21 rolls of the Janowski cubeful equity after the best play, exact at finished games),
+ * match decisions a match-equity-table model. BGAI.config.cubeModel = 'v1' restores the old
+ * root-formula model for benchmarking.
+ *
+ * rolloutBatch: cubeless truncated rollouts with common random numbers and a stratified first roll.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -40,13 +53,13 @@
     { id: 'expert', name: 'Expert', blurb: 'Looks ahead through all of your replies and handles the cube precisely.' },
   ];
   const LEVEL = {
-    beginner:     { best: false, plies: 1, sigma: 0.14, blind: 0.30, missHit: 0.22, cap: 0.30, cubeSigma: 0.09, cubeStyle: 'naive', cubePlies: 0 },
-    casual:       { best: false, plies: 1, sigma: 0.08, blind: 0.18, missHit: 0.10, cap: 0.20, cubeSigma: 0.05, cubeStyle: 'loose', cubePlies: 0 },
-    intermediate: { best: false, plies: 1, sigma: 0.035, blind: 0.05, missHit: 0.03, cap: 0.09, cubeSigma: 0.025, cubeStyle: 'model', cubePlies: 0 },
+    beginner:     { best: false, plies: 1, sigma: 0.21, blind: 0.35, missHit: 0.25, cap: 0.42, cubeSigma: 0.09, cubeStyle: 'naive', cubePlies: 0 },
+    casual:       { best: false, plies: 1, sigma: 0.125, blind: 0.22, missHit: 0.12, cap: 0.28, cubeSigma: 0.05, cubeStyle: 'loose', cubePlies: 0 },
+    intermediate: { best: false, plies: 1, sigma: 0.065, blind: 0.08, missHit: 0.04, cap: 0.14, cubeSigma: 0.025, cubeStyle: 'model', cubePlies: 0 },
     advanced:     { best: true, plies: 1, sigma: 0, cubeSigma: 0, cubeStyle: 'model', cubePlies: 0 },
     expert:       { best: true, plies: 2, sigma: 0, cubeSigma: 0, cubeStyle: 'model', cubePlies: 1 },
   };
-  const config = { bearoffDB: true, expertBudgetMs: 1000, expertMaxDeep: 6, expertWindow: 0.16 };
+  const config = { weakBase: 'best', expert3: { max: 3, window: 0.08, prune: 4, mode: '3' }, cubeModel: 'v2', cubeBlend: 0.5, cubeRaceNudge: true, cubeGamePlies: 1, cubePrune: 4, cubeXContact: 0.68, cubeXRace: [0.55, 0.00125, 0.6, 0.7], bearoffDB: true, expertBudgetMs: 900, expertMaxDeep: 6, expertWindow: 0.16 };
 
   let rnd = Math.random;
   function gauss() {
@@ -69,6 +82,84 @@
   // The 21 distinct rolls with their weight out of 36.
   const ROLLS = [];
   for (let a = 1; a <= 6; a++) for (let b = a; b <= 6; b++) ROLLS.push({ dice: [b, a], w: a === b ? 1 : 2 });
+
+  // =====================================================================================
+  // Fast after-state generator: every distinct position reachable with a roll, as
+  // [{ pos, key }] (no move lists). Same rules as BG.legalTurns (verified against it in
+  // tools/test_ai.js) but several times faster — the search's inner nodes only need positions.
+  // =====================================================================================
+  const gPts = new Array(24).fill(0), gBar = [0, 0], gOff = [0, 0];
+  let gP = 0, gS = 1, gBest = 0, gOut = null, gSeen = null, gHiOnly = 0;
+  function gLeaf(used, firstDie) {
+    if (used < gBest) return;
+    const k = gPts.join(',') + '|' + gBar[0] + ',' + gBar[1] + '|' + gOff[0] + ',' + gOff[1];
+    if (used > gBest) { gBest = used; gOut.length = 0; gSeen.clear(); }
+    if (gSeen.has(k)) { if (used === 1 && firstDie > gSeen.get(k).d) gSeen.get(k).d = firstDie; return; }
+    const o = { pos: { pts: gPts.slice(), bar: [gBar[0], gBar[1]], off: [gOff[0], gOff[1]] }, key: k, d: firstDie };
+    gSeen.set(k, o); gOut.push(o);
+  }
+  /** play dice[k..] ; lim = highest source (in travel order) allowed, used for doubles to skip permutations */
+  function gRec(dice, k, used, lim, firstDie) {
+    if (k === dice.length) { gLeaf(used, firstDie); return; }
+    const d = dice[k], p = gP, s = gS;
+    let moved = false;
+    if (gBar[p] > 0) {
+      const t = p === 0 ? 24 - d : d - 1, v = gPts[t] * s;
+      if (v >= -1) {
+        moved = true;
+        gBar[p]--;
+        if (v === -1) { gPts[t] = s; gBar[1 - p]++; } else gPts[t] += s;
+        gRec(dice, k + 1, used + 1, lim, firstDie || d);
+        if (v === -1) { gPts[t] = -s; gBar[1 - p]--; } else gPts[t] -= s;
+        gBar[p]++;
+      }
+    } else {
+      // rearmost own checker decides whether bearing off is allowed
+      let rear = -1;
+      if (p === 0) { for (let i = 23; i >= 0; i--) if (gPts[i] > 0) { rear = i; break; } }
+      else { for (let i = 0; i < 24; i++) if (gPts[i] < 0) { rear = i; break; } }
+      const home = rear >= 0 && (p === 0 ? rear <= 5 : rear >= 18);
+      // iterate sources from the rear forward (travel order), starting at lim
+      for (let n = lim; n >= 0; n--) {
+        const i = p === 0 ? n : 23 - n;           // n = distance index: 23 = farthest from home for either side
+        if (gPts[i] * s <= 0) continue;
+        const t = p === 0 ? i - d : i + d;
+        if (t >= 0 && t <= 23) {
+          const v = gPts[t] * s;
+          if (v < -1) continue;
+          moved = true;
+          gPts[i] -= s;
+          if (v === -1) { gPts[t] = s; gBar[1 - p]++; } else gPts[t] += s;
+          gRec(dice, k + 1, used + 1, dice.length === 4 ? n : 23, firstDie || d);
+          if (v === -1) { gPts[t] = -s; gBar[1 - p]--; } else gPts[t] -= s;
+          gPts[i] += s;
+        } else if (home) {
+          const dist = n + 1;                      // pips needed to bear off
+          if (d === dist || (d > dist && i === rear)) {
+            moved = true;
+            gPts[i] -= s; gOff[p]++;
+            gRec(dice, k + 1, used + 1, dice.length === 4 ? n : 23, firstDie || d);
+            gOff[p]--; gPts[i] += s;
+          }
+        }
+      }
+    }
+    if (!moved) gLeaf(used, firstDie);
+  }
+  function afterStates(pos, p, dice) {
+    for (let i = 0; i < 24; i++) gPts[i] = pos.pts[i];
+    gBar[0] = pos.bar[0]; gBar[1] = pos.bar[1]; gOff[0] = pos.off[0]; gOff[1] = pos.off[1];
+    gP = p; gS = p === 0 ? 1 : -1; gBest = 0; gOut = []; gSeen = new Map(); gHiOnly = 0;
+    const a = dice[0], b = dice[1];
+    if (a === b) gRec([a, a, a, a], 0, 0, 23, 0);
+    else { gRec([a, b], 0, 0, 23, 0); gRec([b, a], 0, 0, 23, 0); }
+    if (gBest === 0) return [];
+    if (gBest === 1 && a !== b) {                  // only one die playable: the higher one if possible
+      const hi = Math.max(a, b);
+      if (gOut.some(o => o.d === hi)) return gOut.filter(o => o.d === hi);
+    }
+    return gOut;
+  }
 
   // =====================================================================================
   // Boards: A = side on roll, B = the other side; each in its OWN point numbering
@@ -657,7 +748,7 @@
     if (posAfter.off[0] === 15 || posAfter.off[1] === 15) return afterProbs(ctx, posAfter, mover);
     const opp = 1 - mover, acc = zeroProbs();
     for (let i = 0; i < ROLLS.length; i++) {
-      const replies = BG.legalTurns(posAfter, opp, ROLLS[i].dice);
+      const replies = afterStates(posAfter, opp, ROLLS[i].dice);
       let best = null;
       if (!replies.length) best = cachedEval(ctx, posAfter, mover);
       else {
@@ -670,6 +761,44 @@
       }
       addProbs(acc, best, ROLLS[i].w / 36);
       yield;
+    }
+    return acc;
+  }
+  /** 3-ply probabilities for `mover` in posAfter (opponent to roll): opponent's 21 rolls with his best
+   *  1-ply reply, then mover's 21 rolls with his best play (candidates pre-ordered by the heuristic
+   *  and only the top `prune` evaluated). Returns null when the deadline passes. */
+  function* deep3Probs(ctx, posAfter, mover, wts, prune, deadline) {
+    if (posAfter.off[0] === 15 || posAfter.off[1] === 15) return afterProbs(ctx, posAfter, mover);
+    const opp = 1 - mover, acc = zeroProbs();
+    for (let i = 0; i < ROLLS.length; i++) {
+      const replies = afterStates(posAfter, opp, ROLLS[i].dice);
+      let node = posAfter;
+      if (replies.length) {
+        let bv = Infinity;
+        for (let j = 0; j < replies.length; j++) {
+          const v = valueOf(cachedEval(ctx, replies[j].pos, mover, replies[j].key), wts);
+          if (v < bv) { bv = v; node = replies[j].pos; }
+        }
+      }
+      const wi = ROLLS[i].w / 36;
+      if (node.off[0] === 15 || node.off[1] === 15) addProbs(acc, cachedEval(ctx, node, mover), wi);
+      else {
+        for (let r = 0; r < ROLLS.length; r++) {
+          let mine = afterStates(node, mover, ROLLS[r].dice), best;
+          if (!mine.length) best = afterProbs(ctx, node, mover);
+          else {
+            if (ctx.evalFn !== heurEval) mine = preselect(mine, mover, prune);
+            let bv = -Infinity;
+            for (let j = 0; j < mine.length; j++) {
+              const pr = afterProbs(ctx, mine[j].pos, mover, mine[j].key), v = valueOf(pr, wts);
+              if (v > bv) { bv = v; best = pr; }
+            }
+          }
+          addProbs(acc, best, wi * ROLLS[r].w / 36);
+        }
+      }
+      yield;
+      if (deadline && now() > deadline) return null;
     }
     return acc;
   }
@@ -713,6 +842,39 @@
         // every play that was searched
         for (const c of list) if (c.plies === 1) { c.equity1 = c.equity; c.equity = Math.min(c.equity + off, floor - 1e-4); }
         list.sort((a, b) => b.equity - a.equity);
+      }
+    }
+    // selective 3-ply on the leading candidates when the decision is close
+    // 3-ply is opt-in for analysis (plies3: true): it is several times slower than 2-ply, so callers ask
+    // for it only on the decisions that need it. chooseTurn passes its own setting and a deadline.
+    const p3 = opts.plies3 === true ? (evalFn === bestEval ? config.expert3 : null) : (opts.plies3 || null);
+    if (p3 && deep && list.length > 1 && list[0].plies === 2 && list[1].plies === 2) {
+      const win3 = p3.window !== undefined ? p3.window : 0.08, max3 = p3.max || 3;
+      const top = list.filter((c, i) => i < max3 && c.plies === 2 && list[0].equity - c.equity <= win3);
+      if (top.length >= 2) {
+        const done = [];
+        for (const c of top) {
+          if (opts.deadline && now() > opts.deadline) break;
+          const pr = yield* deep3Probs(ctx, c.pos, player, wts, p3.prune === undefined ? 4 : p3.prune, opts.deadline);
+          if (!pr) break;
+          done.push([c, pr]);
+        }
+        if (done.length >= 2) {
+          let off3 = 0, ceil = -Infinity;
+          for (const [c, pr] of done) {
+            const e2 = c.equity, pr2 = { pWin: c.pWin, pGammonWin: c.pGammonWin, pGammonLoss: c.pGammonLoss };
+            setProbs(c, pr, wts);
+            c.equity2 = e2; c.equity3 = c.equity; c.plies = 3;
+            if (p3.mode !== '3') {      // average the two parities: the evaluator's errors alternate from ply to ply
+              c.equity = (e2 + c.equity3) / 2;
+              c.pWin = (c.pWin + pr2.pWin) / 2; c.pGammonWin = (c.pGammonWin + pr2.pGammonWin) / 2; c.pGammonLoss = (c.pGammonLoss + pr2.pGammonLoss) / 2;
+            }
+            off3 += c.equity - e2; if (c.equity > ceil) ceil = c.equity;
+          }
+          off3 /= done.length;
+          for (const c of list) if (c.plies !== 3) c.equity = Math.min(c.equity + off3, ceil - 1e-4);
+          list.sort((a, b) => b.equity - a.equity);
+        }
       }
     }
     if (!opts.noBook) applyBook(list, pos, player, dice);
@@ -778,12 +940,15 @@
     if (L.best) {
       const ranked = yield* rankGen(bestEval, pos, player, dice, {
         deep: L.plies >= 2, maxDeep: config.expertMaxDeep, window: config.expertWindow,
-        budgetMs: config.expertBudgetMs, wts,
+        budgetMs: config.expertBudgetMs * 0.6, wts,
+        plies3: L.plies >= 2 ? config.expert3 : false, deadline: now() + config.expertBudgetMs,
       }, turns);
       return strip(ranked[0]);
     }
-    // human-like levels: heuristic 1-ply seen through noise and the occasional blind spot
-    const ctx = makeCtx(heurEval);
+    // human-like levels: the true (best-evaluator, 1-ply) value of every play seen through
+    // level-scaled noise plus structured blind spots: now and then the player barely registers
+    // the shots he leaves, or overlooks a hit.
+    const ctx = makeCtx(config.weakBase === 'heuristic' ? heurEval : bestEval);
     const vals = turns.map(t => valueOf(afterProbs(ctx, t.pos, player, t.key), wts));
     let best = -Infinity;
     for (const v of vals) if (v > best) best = v;
@@ -799,12 +964,13 @@
     const sigma = technical ? L.sigma * 0.15 : danger ? L.sigma * 0.3 : L.sigma;
     const cap = technical ? Math.min(L.cap, 0.05) : danger ? L.cap * 0.5 : L.cap;
     const blind = !technical && !danger && rnd() < L.blind, missHit = !technical && rnd() < L.missHit;
-    const bctx = blind ? makeCtx(blindEval) : null;
+    const bctx = blind ? makeCtx(blindEval) : null, hctx = blind ? makeCtx(heurEval) : null;
     const anyQuiet = missHit && turns.some(t => !t.moves.some(m => m.hit));
     let pick = -1, pv = -Infinity;
     for (let i = 0; i < turns.length; i++) {
       if (best - vals[i] > cap) continue;
-      let u = blind ? valueOf(afterProbs(bctx, turns[i].pos, player, turns[i].key), wts) : vals[i];
+      let u = vals[i];
+      if (blind) u += valueOf(afterProbs(bctx, turns[i].pos, player, turns[i].key), wts) - valueOf(afterProbs(hctx, turns[i].pos, player, turns[i].key), wts);
       if (anyQuiet && turns[i].moves.some(m => m.hit)) u -= 0.3;
       u += sigma * gauss();
       if (u > pv) { pv = u; pick = i; }
@@ -834,6 +1000,75 @@
     return mine - avg;
   }
 
+  // =====================================================================================
+  // Rollouts (cubeless, truncated, variance-reduced)
+  // =====================================================================================
+  function seededRng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  let roCache = new Map();
+  function roEval(pos, onRoll, key) {
+    const k = (key || BG.key(pos)) + (onRoll ? 'b' : 'a');
+    let e = roCache.get(k);
+    if (!e) {
+      if (roCache.size > 150000) roCache = new Map();
+      e = bestEval(pos, onRoll); roCache.set(k, e);
+    }
+    return e;
+  }
+  /** Cubeless truncated rollout of several positions (player `onRoll` about to roll in each) over the
+   *  SAME dice: trial t starts with ordered roll number (offset+t) mod 36 and continues with a PRNG
+   *  keyed by (seed, offset+t). Both sides play their best 1-ply move; after `plies` half-moves
+   *  (0 = to the end) the position is scored statically. Returns sums — the caller divides by trials.
+   *  opts: { trials: 36, plies: 10, seed: 1, offset: 0 } */
+  function rolloutBatch(positions, onRoll, opts) {
+    opts = opts || {};
+    const trials = opts.trials > 0 ? opts.trials | 0 : 36, plies = opts.plies >= 0 ? opts.plies | 0 : 10;
+    const seed = opts.seed | 0, offset = opts.offset | 0, n = positions.length, t0 = now();
+    const sum = new Array(n).fill(0), sumSq = new Array(n).fill(0), diffSum = new Array(n).fill(0), diffSumSq = new Array(n).fill(0);
+    const probs = positions.map(() => ({ pWin: 0, pGammonWin: 0, pBgWin: 0, pGammonLoss: 0, pBgLoss: 0 }));
+    const eq = new Array(n);
+    for (let t = 0; t < trials; t++) {
+      const idx = offset + t, first = ((idx % 36) + 36) % 36;
+      const rng = seededRng(Math.imul(seed ^ 0x9E3779B9, 0x85EBCA6B) ^ Math.imul(idx + 1, 0xC2B2AE35));
+      const seq = [[Math.floor(first / 6) + 1, first % 6 + 1]];
+      for (let i = 0; i < n; i++) {
+        let pos = positions[i], turn = onRoll, ply = 0, e;
+        for (;;) {
+          e = exactResult(pos, turn);
+          if (e) break;
+          if (plies && ply >= plies) { e = roEval(pos, turn); break; }
+          while (seq.length <= ply) seq.push([1 + Math.floor(rng() * 6), 1 + Math.floor(rng() * 6)]);
+          const turns = afterStates(pos, turn, seq[ply]);
+          if (turns.length === 1) pos = turns[0].pos;
+          else if (turns.length > 1) {
+            let best = null, bv = Infinity;       // minimise the opponent's on-roll equity
+            for (let j = 0; j < turns.length; j++) {
+              const v = roEval(turns[j].pos, 1 - turn, turns[j].key).equity;
+              if (v < bv) { bv = v; best = turns[j]; }
+            }
+            pos = best.pos;
+          }
+          turn = 1 - turn; ply++;
+          if (ply > 2000) { e = roEval(pos, turn); break; }
+        }
+        const mine = turn === onRoll;
+        const v = mine ? e.equity : -e.equity, pr = probs[i];
+        pr.pWin += mine ? e.pWin : 1 - e.pWin;
+        pr.pGammonWin += mine ? e.pGammonWin : e.pGammonLoss; pr.pGammonLoss += mine ? e.pGammonLoss : e.pGammonWin;
+        pr.pBgWin += (mine ? e.pBgWin : e.pBgLoss) || 0; pr.pBgLoss += (mine ? e.pBgLoss : e.pBgWin) || 0;
+        eq[i] = v; sum[i] += v; sumSq[i] += v * v;
+        const d = v - eq[0]; diffSum[i] += d; diffSumSq[i] += d * d;
+      }
+    }
+    return { trials, plies, offset, ms: now() - t0, sum, sumSq, diffSum, diffSumSq, probs };
+  }
+
   /** A fixed-strength player for benchmarks. spec: { evaluator: 'best'|'heuristic'|'net'|fn|netObject, plies: 1|2 } */
   function makePlayer(spec) {
     spec = spec || {};
@@ -854,6 +1089,7 @@
           deep: plies >= 2, maxDeep: spec.maxDeep || config.expertMaxDeep,
           window: spec.window !== undefined ? spec.window : config.expertWindow,
           wts: outcomeWeights(game, player), noBook: !spec.book,
+          plies3: plies >= 3 ? (spec.plies3 || config.expert3 || { max: 3, window: 0.08, prune: 4, mode: '3' }) : false,
         }, turns));
         return strip(r[0]);
       },
@@ -864,12 +1100,12 @@
   // Doubling cube
   // =====================================================================================
   /** probabilities for `player`, on roll and about to roll. plies 0 = static, 1 = average over his 21 rolls. */
-  function* preRollProbs(evalFn, pos, player, plies) {
-    const ctx = makeCtx(evalFn);
+  function* preRollProbs(evalFn, pos, player, plies, ctxIn) {
+    const ctx = ctxIn || makeCtx(evalFn);
     if (!plies || BG.result(pos)) return cachedEval(ctx, pos, player);
     const acc = zeroProbs();
     for (const r of ROLLS) {
-      const turns = BG.legalTurns(pos, player, r.dice);
+      const turns = afterStates(pos, player, r.dice);
       let best = null;
       if (!turns.length) best = afterProbs(ctx, pos, player);
       else {
@@ -969,7 +1205,20 @@
     };
   }
 
-  function cubeFromProbs(pr, game, player) {
+  /** Long money races: when the model is within a whisker of the line, side with the 8-9-12 rule /
+   *  the classic win-probability windows (cross-check). Adjusts out.noDouble / out.doubleTake. */
+  function raceNudge(out, isMatch) {
+    const race = out.race, p = out.pWin, dp = out.doublePass;
+    let nd = out.noDouble, dt = out.doubleTake;
+    if (!race || isMatch || race.pips[0] < 30 || race.pips[1] < 30 || out.pGammonWin >= 0.01 || out.pGammonLoss >= 0.01) return;
+    const ruleDouble = race.rule.double || p >= race.window.double;
+    const ruleTake = race.rule.take && p <= race.window.take + 0.02;
+    if (Math.abs(dt - dp) < 0.06 && (dt <= dp) !== ruleTake) { dt = ruleTake ? dp - 0.005 : dp + 0.005; race.adjusted = true; }
+    const eff = Math.min(dt, dp);
+    if (Math.abs(eff - nd) < 0.04 && (eff > nd) !== ruleDouble) { nd = ruleDouble ? eff - 0.005 : eff + 0.005; race.adjusted = true; }
+    out.noDouble = nd; out.doubleTake = dt;
+  }
+  function cubeFromProbs(pr, game, player, plain) {
     const pos = game.pos;
     const p = clamp(pr.pWin, 0, 1), gw0 = clamp(pr.pGammonWin, 0, p), gl0 = clamp(pr.pGammonLoss, 0, 1 - p);
     const gw = gw0 + (pr.pBgWin || 0), gl = gl0 + (pr.pBgLoss || 0);      // backgammons count as an extra gammon's worth
@@ -990,44 +1239,166 @@
     if (isMatch && can && game.matchLen - game.score[1 - player] <= (game.cube || 1)) out.freeDouble = true;
     if (race) {
       out.race = race;
-      // Long money races: when the model is within a whisker of the line, side with the
-      // 8-9-12 rule / the classic win-probability windows (cross-check).
-      const longRace = !isMatch && race.pips[0] >= 30 && race.pips[1] >= 30 && gw < 0.01 && gl < 0.01;
-      if (longRace) {
-        const ruleDouble = race.rule.double || p >= race.window.double;
-        const ruleTake = race.rule.take && p <= race.window.take + 0.02;
-        if (Math.abs(dt - dp) < 0.06 && (dt <= dp) !== ruleTake) { dt = ruleTake ? dp - 0.005 : dp + 0.005; race.adjusted = true; }
-        const eff = Math.min(dt, dp);
-        if (Math.abs(eff - nd) < 0.04 && (eff > nd) !== ruleDouble) { nd = ruleDouble ? eff - 0.005 : eff + 0.005; race.adjusted = true; }
-        out.noDouble = nd; out.doubleTake = dt; out.shouldTake = dt <= dp;
-      }
+      if (!plain) { raceNudge(out, isMatch); nd = out.noDouble; dt = out.doubleTake; }
     }
+    return verdict(out, nd, dt, dp, can);
+  }
+  // ---- v2: cubeful lookahead (the gnubg way) -------------------------------------------------
+  // The equity of each cube action is the average over the 21 rolls of the cubeful equity of the
+  // position after the roller's best play, with the cube where that action leaves it. Leaves are
+  // scored with Janowski's formula; finished games exactly. Equities are in units of the cube
+  // the node is played at. state: -1 centred, 0 the side on roll owns the cube, 1 the other side.
+  const flipState = st => (st === -1 ? -1 : 1 - st);
+  function cubeX(pos, onRoll) {
+    const r = config.cubeXRace;
+    return BG.isRace(pos) ? clamp(r[0] + r[1] * BG.pip(pos, onRoll), r[2], r[3]) : config.cubeXContact;
+  }
+  function leafCF(ctx, pos, onRoll, state, jac, key) {
+    const e = cachedEval(ctx, pos, onRoll, key);
+    const jacoby = jac && state === -1;
+    if (pos.off[0] === 15 || pos.off[1] === 15) return jacoby ? (e.pWin > 0.5 ? 1 : -1) : e.equity;
+    const p = e.pWin, gw = e.pGammonWin + (e.pBgWin || 0), gl = e.pGammonLoss + (e.pBgLoss || 0);
+    const Wv = p > 1e-9 ? (p + gw) / p : 1, Lv = 1 - p > 1e-9 ? (1 - p + gl) / (1 - p) : 1;
+    if (e.x === undefined) e.x = cubeX(pos, onRoll);
+    return janowski(p, Wv, Lv, e.x, state, jacoby ? 2 * p - 1 : undefined);
+  }
+  /** cubeful equity for P, who rolls now (no double this turn), looking d plies ahead */
+  /** the k most promising plays according to the cheap heuristic (move ordering for inner nodes) */
+  function preselect(turns, mover, k) {
+    if (!(k > 0) || turns.length <= k || !net) return turns;
+    const sc = turns.map(t => heuristicEval(t.pos, 1 - mover, false).equity);
+    const idx = turns.map((_, i) => i).sort((a, b) => sc[a] - sc[b]);
+    return idx.slice(0, k).map(i => turns[i]);
+  }
+  function* cfND(ctx, pos, P, state, d, jac, inner) {
+    if (d <= 0 || pos.off[0] === 15 || pos.off[1] === 15) return leafCF(ctx, pos, P, state, jac);
+    const opp = 1 - P, st2 = flipState(state);
+    let acc = 0;
+    for (let i = 0; i < ROLLS.length; i++) {
+      let turns = afterStates(pos, P, ROLLS[i].dice);
+      if (inner && ctx.evalFn !== heurEval) turns = preselect(turns, P, config.cubePrune);
+      let best = pos, bv;
+      if (!turns.length) bv = -leafCF(ctx, pos, opp, st2, jac);
+      else {
+        bv = -Infinity;
+        for (let j = 0; j < turns.length; j++) {
+          const v = -leafCF(ctx, turns[j].pos, opp, st2, jac, turns[j].key);
+          if (v > bv) { bv = v; best = turns[j].pos; }
+        }
+      }
+      if (d > 1) bv = -(yield* cfV(ctx, best, opp, st2, d - 1, jac, true));
+      acc += bv * ROLLS[i].w / 36;
+      yield;
+    }
+    return acc;
+  }
+  /** cubeful equity for P on roll with the best cube action available to him */
+  function* cfV(ctx, pos, P, state, d, jac, inner) {
+    if (d <= 0 || pos.off[0] === 15 || pos.off[1] === 15) return leafCF(ctx, pos, P, state, jac);
+    const nd = yield* cfND(ctx, pos, P, state, d, jac, inner);
+    if (state === 1) return nd;
+    const eff = Math.min(2 * (yield* cfND(ctx, pos, P, 1, d, jac, inner)), 1);
+    return eff > nd ? eff : nd;
+  }
+  function verdict(out, nd, dt, dp, can) {
+    out.noDouble = nd; out.doubleTake = dt; out.doublePass = dp;
+    out.best = 'no-double'; out.tooGood = false; out.shouldTake = dt <= dp;
     const eff = Math.min(dt, dp);
-    if (eff > nd + 1e-9 || (out.freeDouble && eff >= nd - 1e-9)) out.best = dt <= dp ? 'double-take' : 'double-pass';
+    // ties: cash a certain win rather than play on, and never sit on a free cube
+    if (eff > nd + 1e-9 || (eff >= nd - 1e-9 && (out.freeDouble || dt > dp))) out.best = dt <= dp ? 'double-take' : 'double-pass';
     else if (dt > dp && nd >= dp) out.tooGood = true;
-    out.shouldDouble = can && out.best !== 'no-double';
+    out.shouldDouble = !!can && out.best !== 'no-double';
     return out;
   }
-  function* analyzeCubeGen(game, player, plies) {
-    const pr = yield* preRollProbs(bestEval, game.pos, player, plies === undefined ? 1 : plies);
-    return cubeFromProbs(pr, game, player);
+  /** opts: { plies: 1|2 (default: 1, and 2 for close decisions in bear-offs), probs: cubeless rollout
+   *  probabilities for `player` → adds a `rollout` block, evalFn (internal) } */
+  function* analyzeCubeGen(game, player, opts) {
+    opts = opts || {};
+    const evalFn = opts.evalFn || bestEval;
+    const ctx = makeCtx(evalFn);
+    const pr = yield* preRollProbs(evalFn, game.pos, player, opts.cubelessPlies === undefined ? 1 : opts.cubelessPlies, ctx);
+    const out = cubeFromProbs(pr, game, player, config.cubeModel !== 'v1');
+    out.model = 'v1'; out.plies = 0;
+    if (config.cubeModel !== 'v1' && !(game.matchLen > 0) && !BG.result(game.pos)) {
+      const state = game.cubeOwner === -1 ? -1 : (game.cubeOwner === player ? 0 : 1);
+      const jac = !!game.jacoby;
+      out.formula = { noDouble: out.noDouble, doubleTake: out.doubleTake };
+      let d = opts.plies || 1;
+      let nd = yield* cfND(ctx, game.pos, player, state, d, jac);
+      let dt = 2 * (yield* cfND(ctx, game.pos, player, 1, d, jac));
+      if (!opts.plies && opts.auto2 !== false) {
+        const close = Math.abs(Math.min(dt, 1) - nd) < 0.07 || Math.abs(dt - 1) < 0.09;
+        // a second ply only in bear-offs, where the leaves are exact; elsewhere the 1-ply lookahead
+        // (averaged with the static estimate in contact positions) measured best against rollouts
+        if (close && out.race && BG.allHome(game.pos, 0) && BG.allHome(game.pos, 1)) {
+          d = 2;
+          nd = yield* cfND(ctx, game.pos, player, state, d, jac);
+          dt = 2 * (yield* cfND(ctx, game.pos, player, 1, d, jac));
+        }
+      }
+      if (config.cubeBlend && d === 1 && !out.race) {       // contact positions only: races are volatile and evaluated accurately
+        // average with the even-ply (static) estimate: the evaluator's errors alternate with parity
+        const b = config.cubeBlend;
+        nd = (1 - b) * nd + b * leafCF(ctx, game.pos, player, state, jac);
+        dt = (1 - b) * dt + b * 2 * leafCF(ctx, game.pos, player, 1, jac);
+      }
+      if (config.cubeRaceNudge && out.race) {
+        out.noDouble = nd; out.doubleTake = dt; if (out.race.adjusted) delete out.race.adjusted;
+        raceNudge(out, false); nd = out.noDouble; dt = out.doubleTake;
+      }
+      verdict(out, nd, dt, 1, out.canDouble);
+      out.model = 'v2'; out.plies = d;
+    }
+    if (opts.probs) {
+      const r = cubeFromProbs(opts.probs, game, player, true);
+      out.rollout = {
+        pWin: r.pWin, pGammonWin: r.pGammonWin, pGammonLoss: r.pGammonLoss,
+        noDouble: r.noDouble, doubleTake: r.doubleTake, doublePass: r.doublePass,
+        best: r.best, shouldDouble: r.shouldDouble, shouldTake: r.shouldTake, tooGood: r.tooGood,
+        agrees: r.best === out.best && r.shouldTake === out.shouldTake,
+      };
+    }
+    return out;
   }
-  function analyzeCube(game, player) { return drain(analyzeCubeGen(game, player, 1)); }
+  function analyzeCube(game, player, opts) { return drain(analyzeCubeGen(game, player, opts)); }
 
   function levelCube(game, doubler, levelId) {
     const L = LEVEL[levelId] || LEVEL.expert;
-    let pr = drain(preRollProbs(L.best ? bestEval : heurEval, game.pos, doubler, L.cubePlies));
-    if (L.cubeSigma) {
-      const p0 = pr.pWin, p = clamp(p0 + L.cubeSigma * clamp(gauss(), -1.6, 1.6), 0.01, 0.99);
-      pr = {
-        pWin: p, pGammonWin: p0 > 0 ? pr.pGammonWin * p / p0 : 0,
-        pGammonLoss: p0 < 1 ? pr.pGammonLoss * (1 - p) / (1 - p0) : 0,
-      };
+    if (config.cubeModel === 'v1') {
+      let pr = drain(preRollProbs(L.best ? bestEval : heurEval, game.pos, doubler, L.cubePlies));
+      if (L.cubeSigma) pr = noisyProbs(pr, L.cubeSigma);
+      return { L, a: cubeFromProbs(pr, game, doubler) };
     }
-    return { L, a: cubeFromProbs(pr, game, doubler) };
+    // v2: strong levels at full strength (1-ply cubeful lookahead, never the slow 2-ply);
+    // weaker levels look ahead with the heuristic and misjudge the result by a level-scaled amount.
+    const a = drain(analyzeCubeGen(game, doubler, { plies: L.best ? config.cubeGamePlies : 1, evalFn: L.best ? bestEval : heurEval, cubelessPlies: L.best ? 1 : 0 }));
+    if (L.cubeSigma) {
+      const p = noisyProbs(a, L.cubeSigma).pWin, shift = (p - a.pWin) * 2.2;
+      a.pWin = p;
+      if (!(game.matchLen > 0)) verdict(a, a.noDouble + shift * 0.9, a.doubleTake + 2 * shift, a.doublePass, a.canDouble);
+      else Object.assign(a, cubeFromProbs(noisyProbs({ pWin: a.pWin - (p - a.pWin), pGammonWin: a.pGammonWin, pGammonLoss: a.pGammonLoss }, 0, p), game, doubler));
+    }
+    return { L, a };
+  }
+  function noisyProbs(pr, sigma, forceP) {
+    const p0 = pr.pWin, p = forceP !== undefined ? forceP : clamp(p0 + sigma * clamp(gauss(), -1.6, 1.6), 0.01, 0.99);
+    return {
+      pWin: p, pGammonWin: p0 > 0 ? pr.pGammonWin * p / p0 : 0,
+      pGammonLoss: p0 < 1 ? pr.pGammonLoss * (1 - p) / (1 - p0) : 0,
+    };
+  }
+  /** cheap static screen: positions that cannot possibly be a double */
+  function clearlyNoDouble(game, player, evalFn) {
+    if (game.matchLen > 0) return false;
+    // short races / bear-offs are too volatile for a static screen (19/36 on the last roll is a double)
+    if (BG.isRace(game.pos) && Math.min(BG.pip(game.pos, 0), BG.pip(game.pos, 1)) < 40) return false;
+    const e = evalFn(game.pos, player);
+    return e.pWin < 0.56 && e.equity < 0.16;
   }
   function shouldDouble(game, player, levelId) {
     if (!BG.canDouble(game, player)) return false;
+    const L0 = LEVEL[levelId] || LEVEL.expert;
+    if (clearlyNoDouble(game, player, L0.best ? bestEval : heurEval)) return false;
     const { L, a } = levelCube(game, player, levelId);
     const gain = Math.min(a.doubleTake, a.doublePass) - a.noDouble;
     if (a.freeDouble && L.cubeStyle !== 'model') return L.cubeStyle === 'loose' || rnd() < 0.6;
@@ -1068,10 +1439,11 @@
     rankTurns: (pos, player, dice, opts) => runGen(rankGen(bestEval, pos, player, dice, opts)),
     shouldDouble: (game, player, levelId) => later(() => shouldDouble(game, player, levelId)),
     shouldTake: (game, taker, levelId) => later(() => shouldTake(game, taker, levelId)),
-    analyzeCube: (game, player) => runGen(analyzeCubeGen(game, player, 1)),
+    analyzeCube: (game, player, opts) => runGen(analyzeCubeGen(game, player, opts)),
     evaluate: (pos, onRoll) => later(() => evaluate(pos, onRoll)),
     winProb: (pos, onRoll) => later(() => winProb(pos, onRoll)),
     rollLuck: (pos, player, dice) => later(() => rollLuck(pos, player, dice)),
+    rolloutBatch: (positions, onRoll, opts) => later(() => rolloutBatch(positions, onRoll, opts)),
     info: () => later(() => info()),
   };
   const METHODS = Object.keys(local);
@@ -1163,17 +1535,17 @@
   return {
     LEVELS, OPENING_BOOK, config,
     evaluate, winProb, chooseTurn, rankTurns, shouldDouble, shouldTake, analyzeCube, client,
-    rollLuck, setNet, hasNet: () => !!net, getNet: () => net, info, warmup, makePlayer,
+    rollLuck, rolloutBatch, setNet, hasNet: () => !!net, getNet: () => net, info, warmup, makePlayer,
     heuristicEvaluate: (pos, onRoll) => publicEval(heurEval(pos, onRoll)),
     setRandom: fn => { rnd = fn || Math.random; },
     _methods: METHODS,
     _dispatch: {
-      chooseTurn, rankTurns, shouldDouble, shouldTake, analyzeCube, evaluate, winProb, rollLuck, info,
+      chooseTurn, rankTurns, shouldDouble, shouldTake, analyzeCube, evaluate, winProb, rollLuck, rolloutBatch, info,
     },
     _internals: {
       W, GW, BW, bgFlags, NS, NW, NG, NWT, NGT, X, GXA, GXB, FA, FB, GA, GB, A, B, fillBoards, rearmost, sideFeatures, gammonFeatures, raceTerm,
       contactEval, raceEval, heurEval, bestEval, boGet, boKey, boDist, boMean, boWin, keith, kleinman, metAfter,
-      outcomeWeights, valueOf, shots, resetBlind: () => { WBlind = null; }, ROLLS, LEVEL, rankGen, drain, exactResult,
+      afterStates, outcomeWeights, valueOf, shots, resetBlind: () => { WBlind = null; }, ROLLS, LEVEL, rankGen, drain, exactResult,
       getShots: () => [shotCnt, shotLoss], cubeFromProbs,
     },
   };
