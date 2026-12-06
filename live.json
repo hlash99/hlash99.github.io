@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:26-08:00",
+ "updated": "2026-12-05T21:23-08:00",
  "date": "2026-12-05",
  "date_line": "Saturday · December 5 2026",
  "weather": {
@@ -68,25 +68,26 @@
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "The Firing Squad Execution of the Fort Hood Killer",
-   "href": "https://www.nytimes.com/2026/12/05/us/nadil-hasan-execution-how-it-happened.html",
-   "source": "NYT"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump renames 2 California landmarks in honor of John Wayne after airport name change",
+   "href": "https://www.npr.org/2026/12/05/nx-s1-6066541/trump-renames-2-california-landmarks-in-honor-of-john-wayne-after-airport-name-change",
+   "source": "NPR",
+   "stat": "2"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Military Execution of Mass Shooter Brings Closure, Opposition in Fort Hood",
-   "href": "https://www.nytimes.com/2026/12/05/us/fort-hood-execution-victims-families.html",
-   "source": "NYT"
+   "title": "Young Nigerians going off campus and getting online as social media industry booms",
+   "href": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms",
+   "source": "NPR"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "The Americans Who Are Giving Up on Polarized Politics",
-   "href": "https://www.nytimes.com/2026/12/05/us/politics/grass-roots-politics.html",
-   "source": "NYT"
+   "title": "What you need to know about new White House press secretary Mike Waltz",
+   "href": "https://www.npr.org/2026/12/05/nx-s1-6066553/white-house-press-secretary-mike-waltz",
+   "source": "NPR"
   }
  ],
  "news": [
@@ -96,19 +97,19 @@
    "source": "NYT"
   },
   {
-   "title": "The Firing Squad Execution of the Fort Hood Killer",
-   "href": "https://www.nytimes.com/2026/12/05/us/nadil-hasan-execution-how-it-happened.html",
-   "source": "NYT"
+   "title": "Trump renames 2 California landmarks in honor of John Wayne after airport name change",
+   "href": "https://www.npr.org/2026/12/05/nx-s1-6066541/trump-renames-2-california-landmarks-in-honor-of-john-wayne-after-airport-name-change",
+   "source": "NPR"
   },
   {
-   "title": "Military Execution of Mass Shooter Brings Closure, Opposition in Fort Hood",
-   "href": "https://www.nytimes.com/2026/12/05/us/fort-hood-execution-victims-families.html",
-   "source": "NYT"
+   "title": "Young Nigerians going off campus and getting online as social media industry booms",
+   "href": "https://www.npr.org/2026/12/05/nx-s1-6035811/young-nigerians-going-off-campus-and-getting-online-as-social-media-industry-booms",
+   "source": "NPR"
   },
   {
-   "title": "The Americans Who Are Giving Up on Polarized Politics",
-   "href": "https://www.nytimes.com/2026/12/05/us/politics/grass-roots-politics.html",
-   "source": "NYT"
+   "title": "What you need to know about new White House press secretary Mike Waltz",
+   "href": "https://www.npr.org/2026/12/05/nx-s1-6066553/white-house-press-secretary-mike-waltz",
+   "source": "NPR"
   }
  ],
  "alerts": {},
