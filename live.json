@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-05T13:55-08:00",
+ "updated": "2026-12-05T19:17-08:00",
  "date": "2026-12-05",
  "date_line": "Saturday · December 5 2026",
  "weather": {
   "high": 58,
   "low": 42,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
@@ -70,22 +70,22 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "U.S.-China A.I. Race Creates Leaves the Rest of the World Nervous",
-   "href": "https://www.nytimes.com/2026/12/05/world/europe/ai-us-china-arms-race-existential.html",
+   "title": "The Firing Squad Execution of the Fort Hood Killer",
+   "href": "https://www.nytimes.com/2026/12/05/us/nadil-hasan-execution-how-it-happened.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Military Execution of Mass Shooter Brings Closure, Opposition in Fort Hood",
+   "href": "https://www.nytimes.com/2026/12/05/us/fort-hood-execution-victims-families.html",
    "source": "NYT"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Nvidia C.E.O. Said He Met With Alice Huang After Trump’s May Visit to China",
-   "href": "https://www.nytimes.com/2026/12/04/technology/jensen-huang-congress-testimony.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Five Takeaways From Jensen Huang’s Closed-Door Congressional Testimony",
-   "href": "https://www.nytimes.com/2026/12/05/us/jensen-huang-house-transcript-takeaways.html",
+   "title": "The Americans Who Are Giving Up on Polarized Politics",
+   "href": "https://www.nytimes.com/2026/12/05/us/politics/grass-roots-politics.html",
    "source": "NYT"
   }
  ],
@@ -96,18 +96,18 @@
    "source": "NYT"
   },
   {
-   "title": "U.S.-China A.I. Race Creates Leaves the Rest of the World Nervous",
-   "href": "https://www.nytimes.com/2026/12/05/world/europe/ai-us-china-arms-race-existential.html",
+   "title": "The Firing Squad Execution of the Fort Hood Killer",
+   "href": "https://www.nytimes.com/2026/12/05/us/nadil-hasan-execution-how-it-happened.html",
    "source": "NYT"
   },
   {
-   "title": "Nvidia C.E.O. Said He Met With Alice Huang After Trump’s May Visit to China",
-   "href": "https://www.nytimes.com/2026/12/04/technology/jensen-huang-congress-testimony.html",
+   "title": "Military Execution of Mass Shooter Brings Closure, Opposition in Fort Hood",
+   "href": "https://www.nytimes.com/2026/12/05/us/fort-hood-execution-victims-families.html",
    "source": "NYT"
   },
   {
-   "title": "Five Takeaways From Jensen Huang’s Closed-Door Congressional Testimony",
-   "href": "https://www.nytimes.com/2026/12/05/us/jensen-huang-house-transcript-takeaways.html",
+   "title": "The Americans Who Are Giving Up on Polarized Politics",
+   "href": "https://www.nytimes.com/2026/12/05/us/politics/grass-roots-politics.html",
    "source": "NYT"
   }
  ],
@@ -144,7 +144,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
