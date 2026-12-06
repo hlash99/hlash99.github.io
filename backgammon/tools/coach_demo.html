@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a141f">
+<title>Coach demo — backgammon trainer</title>
+<style>
+  /* shared tokens (ui.css defines these in the real page) */
+  :root{ --bg:#0a141f; --surface:#121f30; --surface2:#16273c; --line:rgba(255,255,255,.08);
+    --ink:#eaf2fc; --muted:#8fa6bd; --accent:#3ec9c4; --gold:#e3b866; --good:#4fd08a; --warn:#f0b54a; --bad:#ff6b6b;
+    --felt:#0f3d3e; --felt2:#0b2f33; --pointA:#c9a45c; --pointB:#7a2e2e; --ivory:#f3ead7; --oxblood:#8d2b2b;
+    --radius:16px; --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --display: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;padding:24px 16px}
+  main{max-width:720px;margin:0 auto}
+  h1{font-family:var(--display);font-weight:600;margin:0 0 4px}
+  p{color:var(--muted);margin:0 0 14px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  button{font:inherit;color:inherit;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:42px}
+  button:hover{border-color:rgba(227,184,102,.5)}
+  #log{font:12.5px ui-monospace,Menlo,monospace;color:var(--muted);white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:60px}
+  #boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+</style>
+<link rel="stylesheet" href="../coach.css">
+</head>
+<body>
+<main>
+  <h1>Coach demo</h1>
+  <p>Simulates a full game (sloppy "human" vs the engine), analyses it and opens the coach overlays. Uses an in-memory store, so your real record is not touched. Add <code>?ai=stub</code> to force the stub evaluator, <code>?view=stats|quiz|none</code> to pick what opens, <code>?seed=N</code> for another game.</p>
+  <div class="row">
+    <button id="bReview">Open review</button>
+    <button id="bFresh">Review with live analysis</button>
+    <button id="bStats">Open stats</button>
+    <button id="bQuiz">Quick quiz</button>
+    <button id="bNew">New simulated game</button>
+  </div>
+  <div id="log">loading…</div>
+  <div id="boards"></div>
+</main>
+<script src="../engine.js"></script>
+<script src="stubs/coach/ai_stub.js"></script>
+<script>
+(function () {
+  const Q = new URLSearchParams(location.search);
+  const log = t => { document.getElementById('log').textContent += '\n' + t; };
+  const load = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+  let AI, aiName, client, record, report, seed = +(Q.get('seed') || 7);
+
+  function simulate(seed0) {
+    let s = seed0 >>> 0; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const die = () => 1 + Math.floor(rnd() * 6);
+    let pos = BG.newPosition(), turn = seed0 & 1, cube = 1, owner = -1, n = 0, result = null;
+    const turns = [], first = turn;
+    while (!result && n < 400) {
+      const gm = { pos, turn, dice: null, cube, cubeOwner: owner, matchLen: 0, score: [0, 0], crawford: false, jacoby: false };
+      const could = BG.canDouble(gm, turn) && n > 1;
+      if (could && cube < 4) {
+        const a = AI.analyzeCube(gm, turn);
+        const wants = turn === 1 ? a.shouldDouble : (a.shouldDouble ? rnd() < 0.4 : rnd() < 0.04);
+        if (wants) {
+          const take = turn === 0 ? a.shouldTake : (a.shouldTake ? rnd() < 0.85 : rnd() < 0.35);
+          turns.push({ n: ++n, type: 'double', player: turn, posBefore: pos, cube, cubeOwner: owner, response: take ? 'take' : 'pass' });
+          if (!take) { result = { winner: turn, mult: 1, points: cube, dropped: true }; break; }
+          cube *= 2; owner = 1 - turn;
+        }
+      }
+      const dice = [die(), die()];
+      const ranked = AI.rankTurns(pos, turn, dice, { deep: false });
+      let pick = ranked[0] || null;
+      if (turn === 0 && ranked.length > 1) { const r = rnd(); if (r < 0.22) pick = ranked[Math.floor(rnd() * Math.min(ranked.length, 10))]; else if (r < 0.4) pick = ranked[1]; }
+      const after = pick ? pick.pos : pos;
+      turns.push({ n: ++n, type: 'move', player: turn, posBefore: pos, dice, moves: pick ? pick.moves : [], posAfter: after, cube, cubeOwner: owner, couldDouble: could, hintUsed: false, tutorWarned: false });
+      pos = after;
+      const r = BG.result(pos); if (r) result = { winner: r.winner, mult: r.mult, points: cube * r.mult, dropped: false };
+      turn = 1 - turn;
+    }
+    return { id: 'demo' + seed0, startedAt: Date.now() - 600000, endedAt: Date.now(), level: 'advanced', matchLen: 0, scoreBefore: [0, 0], scoreAfter: [0, 0], crawford: false, firstPlayer: first, turns, result, matchOver: false, matchWinner: -1 };
+  }
+  function seedHistory() {
+    const S = BGCoach.store, themes = Object.keys(BGCoach.THEMES), lv = ['casual', 'intermediate', 'advanced'];
+    for (let i = 0; i < 14; i++) {
+      const won = (i * 7) % 5 < 3, er = 34 - i * 1.1 + ((i * 13) % 7) - 3, id = 'hist' + i;
+      S.saveGame({ id, endedAt: Date.now() - (15 - i) * 86400000, level: lv[i % 3], matchLen: 0, turns: [], result: { winner: won ? 0 : 1, mult: i % 6 === 0 ? 2 : 1, points: i % 6 === 0 ? 2 : 1, dropped: false } },
+        { version: 1, id, errorRate: er, pr: er / 2, rating: BGCoach.ratingFor(er / 2), totalLoss: er * 0.03, counts: { mistakes: 2 + i % 3, blunders: i % 4 === 0 ? 2 : 1, inaccuracies: 4, unforced: 30 },
+          themes: [{ id: themes[1 + i % 4], count: 2, loss: 0.2 + (i % 3) * 0.08 }, { id: themes[5 + i % 6], count: 1, loss: 0.09 }], phases: [{ id: 'middle', count: 3, loss: 0.3, decisions: 18 }, { id: 'race', count: 1, loss: 0.08 + (i % 2) * 0.1, decisions: 6 }, { id: 'opening', count: 1, loss: 0.05, decisions: 4 }],
+          decisions: [], mistakes: [], luck: null, timeline: [], diceStats: { 0: {}, 1: {} } });
+    }
+  }
+  const opts = () => ({ ai: client, onDrill: (d, extra) => { log('onDrill → ' + (d ? d.id + ' ' + d.dice.join('-') : '(none)') + (extra && extra.queue ? ' queue=' + extra.queue.length : '')); alert('onDrill(' + (d ? d.id : '') + ') — the real UI would load this position on the board.'); } });
+  async function fresh() {
+    record = simulate(seed);
+    log('simulated game ' + record.id + ': ' + record.turns.length + ' turns, result ' + JSON.stringify(record.result));
+    const t0 = performance.now();
+    report = await BGCoach.analyzeGame(record, client);
+    log('analysed in ' + Math.round(performance.now() - t0) + ' ms — PR ' + (report.pr == null ? '—' : report.pr.toFixed(1)) + ' (' + report.rating + '), ' + report.mistakes.length + ' errors, luck ' + (report.luck ? report.luck.net.toFixed(2) : 'omitted'));
+    BGCoach.store.saveGame(record, report);
+    window.demo = { record, report };
+  }
+  (async function boot() {
+    let real = false;
+    if (Q.get('ai') !== 'stub') { await load('../net.js'); real = await load('../ai.js') && window.BGAI && BGAI.rankTurns; }
+    await load('../coach.js');
+    AI = real ? BGAI : BGAIStub; aiName = real ? 'real ai.js' + (window.BGNet ? ' + net.js' : ' (no net)') : 'stub';
+    try { client = real && BGAI.client ? BGAI.client() : BGAIStub.client(); } catch (e) { client = AI; }
+    BGCoach.store = BGCoach.makeStore(BGCoach.memoryStorage());   // never touch the owner's real data
+    document.getElementById('log').textContent = 'AI: ' + aiName;
+    seedHistory();
+    await fresh();
+    // a few standalone miniBoards
+    const b = document.getElementById('boards'), st = BG.newPosition(), bk = BGCoach.openingBook();
+    b.appendChild(BGCoach.ui.miniBoard(st, { dice: [3, 1], arrows: [{ moves: bk['31'][0].moves, color: '#4fd08a' }] }));
+    b.appendChild(BGCoach.ui.miniBoard(st, { dice: [6, 5], arrows: [{ moves: bk['65'][0].moves, color: '#4fd08a' }, { moves: BG.legalTurns(st, 0, [6, 5])[3].moves, color: '#ff7a6b' }] }));
+    const last = record.turns[record.turns.length - 1]; b.appendChild(BGCoach.ui.miniBoard(last.posAfter || last.posBefore, { cube: { value: last.cube, owner: last.cubeOwner } }));
+    document.getElementById('bReview').onclick = () => BGCoach.ui.openReview(record, report, opts());
+    document.getElementById('bFresh').onclick = () => { const r2 = Object.assign({}, record, { id: record.id + 'live' }); BGCoach.ui.openReview(r2, null, opts()); };
+    document.getElementById('bStats').onclick = () => BGCoach.ui.openStats(opts());
+    document.getElementById('bQuiz').onclick = () => BGCoach.ui.openFlashcards({ ai: client });
+    document.getElementById('bNew').onclick = async () => { seed = Math.floor(Math.random() * 1e6); await fresh(); BGCoach.ui.openReview(record, report, opts()); };
+    const view = Q.get('view') || 'review';
+    if (view === 'stats') BGCoach.ui.openStats(opts()); else if (view === 'quiz') BGCoach.ui.openFlashcards({ ai: client }); else if (view !== 'none') BGCoach.ui.openReview(record, report, opts());
+  })().catch(e => { log('ERROR ' + (e && e.stack || e)); });
+})();
+</script>
+</body>
+</html>

@@ -18,6 +18,18 @@
   .hero p{color:var(--muted);margin:0;font-size:15px}
   .hero .links{margin-top:14px;display:flex;gap:16px;font-size:14px;align-items:center}
   .hero .links a{color:var(--accent);cursor:pointer}
+  .hero .links{flex-wrap:wrap}
+  .hero .links a.bg-btn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:7px 14px 7px 9px;border-radius:999px;
+    color:#1b1407;font-weight:650;background:linear-gradient(180deg,#f1d08a,#d9a84e);border:1px solid #f6e0ad;
+    box-shadow:0 4px 16px rgba(227,184,102,.22);transition:transform .12s ease,box-shadow .12s ease}
+  .hero .links a.bg-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(227,184,102,.36)}
+  .bg-die{width:20px;height:20px;border-radius:5px;background:#fbf4e3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);display:grid;
+    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:3px;transition:transform .35s ease}
+  .bg-btn:hover .bg-die{transform:rotate(180deg)}
+  .bg-die i{width:3.5px;height:3.5px;border-radius:50%;background:#7a2e2e;place-self:center}
+  .bg-die i:nth-child(1){grid-area:1/1}.bg-die i:nth-child(2){grid-area:1/3}.bg-die i:nth-child(3){grid-area:2/2}
+  .bg-die i:nth-child(4){grid-area:3/1}.bg-die i:nth-child(5){grid-area:3/3}
+  @media (max-width:560px){.hero .links a.bg-btn{margin-left:0}}
   h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:40px 0 14px;font-weight:600}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
   @media (max-width:560px){
@@ -197,6 +209,7 @@ document.getElementById("gateForm").addEventListener("submit",async e=>{
       <a href="https://github.com/hlash99">github.com/hlash99 ↗</a>
       <a id="tok" onclick="manageToken()">⚙ refresh token</a>
       <a onclick="resetLayout()">⤺ reset order</a>
+      <a class="bg-btn" href="backgammon/" title="Play backgammon against the computer — with a coach that reviews your mistakes"><span class="bg-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Backgammon</a>
     </div>
   </div>
 

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a141f">
+<meta name="description" content="Backgammon trainer — play the computer, then review your mistakes.">
+<title>Backgammon Trainer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d3e'/%3E%3Cpath d='M10 6l9 34 9-34zM36 58l9-34 9 34z' fill='%23c9a45c'/%3E%3Ccircle cx='41' cy='22' r='13' fill='%238d2b2b' stroke='%235c1717' stroke-width='2'/%3E%3Ccircle cx='24' cy='42' r='13' fill='%23f3ead7' stroke='%23b9a888' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="coach.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <a class="back" href="../" aria-label="Back to dashboard">&larr; <span>Dashboard</span></a>
+    <h1 class="brand">Backgammon <em>Trainer</em></h1>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSound" type="button" aria-label="Toggle sound" title="Sound"></button>
+      <button class="icon-btn" id="btnMenu" type="button" aria-label="Menu" title="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="table" aria-label="Backgammon table">
+      <div class="plaque opp" id="plaqueOpp">
+        <span class="chip p1" aria-hidden="true"></span>
+        <div class="who"><b id="oppName">Computer</b><small id="oppSub"></small></div>
+        <div class="stat pips"><small>Pips</small><b id="oppPips">167</b></div>
+        <div class="stat score"><small id="oppScoreLbl">Score</small><b id="oppScore">0</b></div>
+      </div>
+      <div id="meter" aria-label="Win probability">
+        <div class="meter-track"><div class="meter-fill" id="meterFill"></div><div class="meter-mid"></div></div>
+        <span class="meter-lbl" id="meterLbl"></span>
+      </div>
+      <div id="boardWrap"><div id="board" role="application" aria-label="Backgammon board"></div></div>
+      <div class="plaque you" id="plaqueYou">
+        <span class="chip p0" aria-hidden="true"></span>
+        <div class="who"><b>You</b><small id="youSub"></small></div>
+        <div class="stat pips"><small>Pips</small><b id="youPips">167</b></div>
+        <div class="stat score"><small id="youScoreLbl">Score</small><b id="youScore">0</b></div>
+      </div>
+      <div id="status" aria-live="polite"></div>
+      <div id="actions">
+        <button class="btn" id="btnUndo" type="button" title="Undo (Z)">Undo</button>
+        <button class="btn" id="btnDouble" type="button" title="Double (D)">Double</button>
+        <button class="btn primary" id="btnMain" type="button" title="Space">Roll</button>
+        <button class="btn" id="btnHint" type="button" title="Hint (H)">Hint</button>
+      </div>
+    </section>
+    <aside id="side" aria-label="Game log">
+      <div class="side-card" id="matchCard"></div>
+      <div class="side-card grow">
+        <h3>Moves</h3>
+        <ol id="log" class="log"></ol>
+      </div>
+      <div id="sideSheet"></div>
+      <div class="side-card keys"><kbd>Space</kbd> roll / confirm &nbsp; <kbd>Z</kbd> undo &nbsp; <kbd>D</kbd> double &nbsp; <kbd>H</kbd> hint</div>
+    </aside>
+  </main>
+
+  <div id="home" class="screen" hidden></div>
+  <div id="sheetRoot"></div>
+  <div id="modalRoot"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+</div>
+<noscript><p style="padding:24px;color:#eaf2fc">This game needs JavaScript.</p></noscript>
+
+<script src="engine.js"></script>
+<script src="net.js"></script>
+<script src="ai.js"></script>
+<script src="coach.js"></script>
+<script src="sound.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
