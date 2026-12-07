@@ -201,6 +201,7 @@
       v['--die' + p + '-bg'] = d.bg; v['--die' + p + '-edge'] = d.edge; v['--die' + p + '-pip'] = d.pip;
     });
     v['--cube-bg'] = t.cube.bg; v['--cube-ink'] = t.cube.ink; v['--cube-edge'] = t.cube.edge; v['--cube-inksh'] = t.cube.inksh;
+    v['--rail-a'] = t.frame.c[0]; v['--rail-b'] = t.frame.c[t.frame.c.length - 1]; v['--rail-edge'] = t.frame.edge || 'rgba(255,255,255,.14)'; v['--rail-felt'] = t.field.c[1];
     v['--glow'] = t.glow; v['--sel'] = t.sel; v['--hit'] = t.hit; v['--tray-n'] = t.trayN; v['--glow-a'] = t.glowA ? '1' : '.75';
     return v;
   }
@@ -688,10 +689,14 @@
       });
       return new Promise(r => setTimeout(r, noMotion() ? 0 : 430 * ANIM));
     }
-    function markDice(vals, prefix, done) {
+    /** playable = how many dice the rules let this roll use (fewer than rolled when blocked); the rest are struck out */
+    function markDice(vals, prefix, done, playable) {
       if (!dice.length || !vals) return;
       const left = BG.remainingDice(vals, prefix || []);
-      if (vals[0] === vals[1]) { const used = 4 - left.length; dice.forEach((o, i) => o.el.classList.toggle('used', done || i < used)); }
+      if (vals[0] === vals[1]) {
+        const used = 4 - left.length;
+        dice.forEach((o, i) => { const dead = playable != null && i >= playable; o.el.classList.toggle('dead', dead); o.el.classList.toggle('used', !dead && (done || i < used)); });
+      }
       else { const l = left.slice(); dice.forEach(o => { const k = l.indexOf(o.v); if (k >= 0) { l.splice(k, 1); o.el.classList.toggle('used', !!done); } else o.el.classList.add('used'); }); }
     }
     const dimDice = () => dice.forEach(o => o.el.classList.add('used'));
@@ -754,12 +759,14 @@
       root.appendChild(e); setTimeout(() => e.remove(), (ms || 1700) + 60);
     }
 
+    /** x of the bar's centre line for a board W wide (mirrors computeGeo) — used to sit the bar on a foldable's hinge */
+    function barXFor(W) { const fx = clamp(W * 0.02, 7, 20), div = fx * 0.75; return fx + 6.5 * ((W - 2 * fx - div) / (12 + 1.0 + 1.08)); }
     // ---------- sizing ----------
     function resize() {
       const wrap = $('#boardWrap');
       const aw = wrap.clientWidth, ah = wrap.clientHeight;
       if (aw < 50 || ah < 50) return;
-      const ratio = clamp(aw / ah, 0.8, 1.42);
+      const ratio = clamp(aw / ah, 0.8, 1.42);   // (hinge layout sizes #boardWrap itself, so this still holds)
       let W = Math.min(aw, ah * ratio), H = W / ratio;
       if (H > ah) { H = ah; W = H * ratio; }
       W = Math.floor(W); H = Math.floor(H);
@@ -784,7 +791,7 @@
       root, setPosition, move, unmove, topOf, idle, fly, place, restack, slot, keyOf,
       clearMarks, markSources, select, showTargets, showArrows, locAt, localXY,
       rollDice, rollOpening, gatherDice, markDice, dimDice, clearDice, diceHit,
-      setCube, offerCube, callout, toast, resize,
+      setCube, offerCube, callout, toast, resize, barXFor,
       setNumbers(on) { showNumbers = !!on; if (g) drawArt(); },
       setTheme, note,
       get theme() { return theme; },
@@ -1096,8 +1103,43 @@
     $('#home').hidden = true; closeSheet(null); closeAllModals(); FX.clear();
     Board.showArrows(null); Board.clearMarks();
     verdictEl.className = 'verdict'; streakEl.textContent = S.streak > 1 ? 'Streak ' + S.streak : '';
-    requestAnimationFrame(() => Board.resize());
+    requestAnimationFrame(() => { layoutHinge(); Board.resize(); });
   }
+  /** Foldable inner screen held like a book: size the two side rails so the board's centre bar sits exactly on the
+   *  hinge (the middle of the viewport) — each half of the board gets its own panel, like a real folding set.
+   *  Safari gives pages no fold/posture signal, so this is keyed on the screen's size and serves flat-open too. */
+  const HINGE_Q = '(min-width:800px) and (max-width:1079px) and (min-height:440px) and (max-height:720px) and (min-aspect-ratio:13/10)';
+  const HINGE_VQ = '(min-width:600px) and (max-width:700px) and (min-height:700px) and (max-height:980px)';
+  function layoutHinge() {
+    const table = $('#table'), wrap = $('#boardWrap'), on = window.matchMedia(HINGE_Q).matches, onV = !on && window.matchMedia(HINGE_VQ).matches;
+    document.body.classList.toggle('hinge', on);
+    let litLong = 0;
+    try { litLong = +localStorage.getItem('bg1.lit') || 0; } catch (e) { litLong = 0; }
+    if (on && window.innerWidth > litLong) { try { localStorage.setItem('bg1.lit', String(window.innerWidth)); } catch (e) { /* private mode */ } }
+    // laptop-style (hinge across the middle): centre the board's empty middle band on the fold, so the far row of
+    // points stands on the upright panel and the near row, with every control, lies on the flat one
+    let boardH = 0;
+    if (onV) {
+      const ih = window.innerHeight, standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      const lit = standalone ? ih : (litLong > ih && litLong - ih < 220 ? litLong : ih + 132);   // browser bars sit above the page
+      const hy = ih - lit / 2;
+      document.body.classList.remove('hinge-v'); wrap.style.removeProperty('--boardH');
+      const top = wrap.getBoundingClientRect().top, h2 = Math.floor(2 * (hy - top));
+      if (h2 >= 300 && ih - (top + h2) >= 170) boardH = h2;
+    }
+    document.body.classList.toggle('hinge-v', boardH > 0);
+    if (boardH > 0) wrap.style.setProperty('--boardH', boardH + 'px'); else wrap.style.removeProperty('--boardH');
+    if (!on) { table.style.removeProperty('--railL'); table.style.removeProperty('--railR'); return; }
+    const r = table.getBoundingClientRect(), hx = window.innerWidth / 2, gap = 10, minL = 132, minR = 100;
+    if (r.height < 50) return;
+    let W = Math.floor(r.height * 1.42);
+    for (; W > 300; W -= 2) { const bx = Board.barXFor(W); if (hx - r.left - gap - bx >= minL && r.right - hx - gap - (W - bx) >= minR) break; }
+    const bx = Board.barXFor(W);
+    table.style.setProperty('--railL', Math.floor(hx - r.left - gap - bx) + 'px');
+    table.style.setProperty('--railR', Math.floor(r.right - hx - gap - (W - bx)) + 'px');
+  }
+  window.addEventListener('resize', layoutHinge);
+  window.addEventListener('orientationchange', () => setTimeout(layoutHinge, 220));
   function newMatch() {
     const st = S.settings, mode = st.mode;
     const matchLen = mode === 'm3' ? 3 : mode === 'm5' ? 5 : mode === 'm7' ? 7 : 0;
@@ -1209,8 +1251,31 @@
       }
     }
     setPhase('h-move');
-    status('Your move — <b>' + dice[0] + '-' + dice[1] + '</b>');
     refreshMarks();
+    const rolled = dice[0] === dice[1] ? 4 : 2;
+    if (n < rolled && !S.auto) { Board.toast(shortNote(n, dice), 2600); snd('tick'); }
+  }
+  /** plain-words reason a roll cannot be played in full (the rules require as many dice as possible, no more) */
+  function shortNote(n, dice) {
+    const dbl = dice[0] === dice[1];
+    return dbl ? 'Only ' + n + ' of your four ' + dice[0] + 's can be played — the ' + (n === 3 ? 'last one is' : 'rest are') + ' blocked' : 'Only one of these dice can be played';
+  }
+  function moveStatus() {
+    const dice = S.game.dice, n = BG.turnLength(S.startPos, 0, dice), dbl = dice[0] === dice[1], rolled = dbl ? 4 : 2;
+    let s = 'Your move — <b>' + dice[0] + '-' + dice[1] + '</b>';
+    if (dbl) s += ' · <b>' + S.prefix.length + '</b> of ' + n + ' played';
+    if (n < rolled) s += ' <span class="gold">(' + (rolled - n) + ' blocked)</span>';
+    return s;
+  }
+  /** why a tapped checker of yours cannot move right now */
+  function whyStuck(loc) {
+    const dice = S.game.dice, cur = BG.applyMoves(S.startPos, 0, S.prefix), left = BG.remainingDice(dice, S.prefix);
+    if (!left.length) return 'All your dice are played — confirm or undo';
+    if (cur.bar[0] > 0 && loc !== BG.BAR) return 'Your checker on the bar has to come in first';
+    const raw = left.some(d => BG.singleMoves(cur, 0, d).some(m => m.from === loc));
+    if (!raw) return 'That checker is blocked for ' + (left[0] === left[left.length - 1] ? left[0] + 's' : left.join(' and '));
+    if (BG.turnLength(S.startPos, 0, dice) === 1 && dice[0] !== dice[1]) return 'Only one die can be played, and it must be the ' + Math.max(dice[0], dice[1]) + ' if possible';
+    return 'Moving that one first would strand a die — you must play as many dice as you can';
   }
   async function playAuto(moves, tok) {
     for (const m of moves) { S.prefix.push(m); await Board.move(0, m); if (!alive(tok)) return; Board.markDice(S.game.dice, S.prefix); await sleep(90); }
@@ -1283,9 +1348,10 @@
     if (moving()) {
       const nm = BG.nextMoves(S.startPos, 0, S.game.dice, S.prefix);
       Board.markSources(Array.from(new Set(nm.map(m => m.from))));
-      Board.markDice(S.game.dice, S.prefix, nm.length === 0);
-      if (nm.length === 0 && S.phase === 'h-move') status('<span class="gold">Confirm</span> your move, or undo');
-      else if (S.phase === 'h-move') status('Your move — <b>' + S.game.dice[0] + '-' + S.game.dice[1] + '</b>');
+      const need = BG.turnLength(S.startPos, 0, S.game.dice);
+      Board.markDice(S.game.dice, S.prefix, nm.length === 0, need);
+      if (nm.length === 0 && S.phase === 'h-move') { const rolled = S.game.dice[0] === S.game.dice[1] ? 4 : 2; status('<span class="gold">Confirm</span> your move, or undo' + (need < rolled ? ' · ' + (rolled - need) + ' blocked' : '')); }
+      else if (S.phase === 'h-move') status(moveStatus());
     } else Board.markSources([]);
     refreshUI();
   }
@@ -1585,7 +1651,7 @@
     }
     const sources = BG.nextMoves(S.startPos, 0, S.game.dice, S.prefix).map(m => m.from);
     if (sources.indexOf(loc) < 0) {
-      if (S.sel != null) refreshMarks(); else if (loc !== BG.OFF && Board.topOf(0, loc)) snd('bad');
+      if (S.sel != null) refreshMarks(); else if (loc !== BG.OFF && Board.topOf(0, loc)) { snd('bad'); if (S.phase === 'h-move') Board.toast(whyStuck(loc), 2200); }
       return;
     }
     const was = S.sel === loc;
