@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T07:16-08:00",
+ "updated": "2026-12-07T08:25-08:00",
  "date": "2026-12-07",
  "date_line": "Monday · December 7 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "348.90",
-  "change_pct": "+0.88%",
+  "price": "348.67",
+  "change_pct": "+0.81%",
   "dir": "up"
  },
  "cars": [
