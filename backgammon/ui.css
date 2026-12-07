@@ -190,8 +190,8 @@ kbd{font:inherit;font-size:10.5px;border:1px solid var(--line);border-bottom-wid
 .die.used{opacity:.36;filter:saturate(.6)}
 .die.dead{opacity:.5;filter:grayscale(1) brightness(.7)}
 .die.dead::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;height:calc(var(--ds)*.09);margin-top:calc(var(--ds)*-.045);border-radius:9px;background:var(--bad);transform:rotate(-38deg);box-shadow:0 1px 3px rgba(0,0,0,.6)}
-.die.ghost{animation:popIn .3s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes popIn{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+.die.ghost{animation:popIn .3s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes popIn{from{opacity:0;scale:.4}}
 
 /* doubling cube */
 .dcube{position:absolute;left:0;top:0;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*7);
