@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-06T19:32-08:00",
- "date": "2026-12-06",
- "date_line": "Sunday · December 6 2026",
+ "updated": "2026-12-07T07:17-08:00",
+ "date": "2026-12-07",
+ "date_line": "Monday · December 7 2026",
  "weather": {
   "high": 58,
-  "low": 40,
-  "summary": "Tomorrow · Sunny",
+  "low": 41,
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "345.87",
-  "change_pct": "-0.28%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "344.86",
-   "change_pct": "-0.29%",
-   "dir": "down"
-  }
+  "price": "348.29",
+  "change_pct": "+0.70%",
+  "dir": "up"
  },
  "cars": [
   {
@@ -71,15 +64,16 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
-   "href": "https://www.npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot",
-   "source": "NPR"
+   "title": "Malaysia deports 1,450 Myanmar nationals, including children, despite safety fears",
+   "href": "https://www.npr.org/2026/12/07/g-s1-157819/malaysia-deports-1-450-myanmar-nationals-including-children-despite-safety-fears",
+   "source": "NPR",
+   "stat": "1,450"
   },
   {
-   "kind": "health",
-   "label": "HEALTH",
-   "title": "Hospital bosses given one month to draw up plans to end corridor care",
-   "href": "https://www.bbc.co.uk/news/articles/c6808m5exr8eo?at_medium=RSS&at_campaign=rss",
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William",
+   "href": "https://www.bbc.co.uk/news/articles/cwm2m90e470zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
@@ -97,13 +91,13 @@
    "source": "NYT"
   },
   {
-   "title": "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
-   "href": "https://www.npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot",
+   "title": "Malaysia deports 1,450 Myanmar nationals, including children, despite safety fears",
+   "href": "https://www.npr.org/2026/12/07/g-s1-157819/malaysia-deports-1-450-myanmar-nationals-including-children-despite-safety-fears",
    "source": "NPR"
   },
   {
-   "title": "Hospital bosses given one month to draw up plans to end corridor care",
-   "href": "https://www.bbc.co.uk/news/articles/c6808m5exr8eo?at_medium=RSS&at_campaign=rss",
+   "title": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William",
+   "href": "https://www.bbc.co.uk/news/articles/cwm2m90e470zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
