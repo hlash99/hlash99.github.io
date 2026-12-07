@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-07T08:25-08:00",
+ "updated": "2026-12-07T13:26-08:00",
  "date": "2026-12-07",
  "date_line": "Monday · December 7 2026",
  "weather": {
   "high": 58,
-  "low": 41,
+  "low": 40,
   "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "347.25",
-  "change_pct": "+0.40%",
-  "dir": "up"
+  "price": "349.46",
+  "change_pct": "+1.04%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "349.10",
+   "change_pct": "-0.10%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -54,12 +61,11 @@
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover",
-   "href": "https://www.nytimes.com/2026/12/06/us/politics/trump-tiktok-settlement-dc-makeover.html",
-   "source": "NYT",
-   "stat": "$300 Million"
+   "kind": "tech",
+   "label": "TECH",
+   "title": "How China Exploited a Loophole to Access Nvidia Chips and American Money",
+   "href": "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html",
+   "source": "NYT"
   },
   {
    "kind": "world",
@@ -76,17 +82,17 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Posts Renderings of a Transformed Kennedy Center to Truth Social",
-   "href": "https://www.nytimes.com/2026/12/06/arts/design/trump-kennedy-center-renovation-truth-social.html",
+   "kind": "markets",
+   "label": "MARKETS",
+   "title": "How Jensen Huang Avoids Paying Taxes on Billions Worth of Nvidia Shares",
+   "href": "https://www.nytimes.com/2026/12/07/business/economy/jensen-huang-nvidia-taxes.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover",
-   "href": "https://www.nytimes.com/2026/12/06/us/politics/trump-tiktok-settlement-dc-makeover.html",
+   "title": "How China Exploited a Loophole to Access Nvidia Chips and American Money",
+   "href": "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html",
    "source": "NYT"
   },
   {
@@ -100,17 +106,17 @@
    "source": "BBC"
   },
   {
-   "title": "Trump Posts Renderings of a Transformed Kennedy Center to Truth Social",
-   "href": "https://www.nytimes.com/2026/12/06/arts/design/trump-kennedy-center-renovation-truth-social.html",
+   "title": "How Jensen Huang Avoids Paying Taxes on Billions Worth of Nvidia Shares",
+   "href": "https://www.nytimes.com/2026/12/07/business/economy/jensen-huang-nvidia-taxes.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 79,
+  "checked": 80,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 59,
+   "CorvetteForum": 60,
    "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
