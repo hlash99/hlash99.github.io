@@ -1116,19 +1116,19 @@
     let litLong = 0;
     try { litLong = +localStorage.getItem('bg1.lit') || 0; } catch (e) { litLong = 0; }
     if (on && window.innerWidth > litLong) { try { localStorage.setItem('bg1.lit', String(window.innerWidth)); } catch (e) { /* private mode */ } }
-    // laptop-style (hinge across the middle): centre the board's empty middle band on the fold, so the far row of
-    // points stands on the upright panel and the near row, with every control, lies on the flat one
-    let boardH = 0;
+    // laptop-style (hinge across the middle): the whole board stands on the upright panel; the flat panel on the
+    // table becomes the desk — status, win chance, match card, move list with the coach's verdicts, coach sheets, buttons
+    let upperH = 0;
     if (onV) {
       const ih = window.innerHeight, standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
       const lit = standalone ? ih : (litLong > ih && litLong - ih < 220 ? litLong : ih + 132);   // browser bars sit above the page
-      const hy = ih - lit / 2;
-      document.body.classList.remove('hinge-v'); wrap.style.removeProperty('--boardH');
-      const top = wrap.getBoundingClientRect().top, h2 = Math.floor(2 * (hy - top));
-      if (h2 >= 300 && ih - (top + h2) >= 170) boardH = h2;
+      const hy = ih - lit / 2, app = $('#app'), top = app.getBoundingClientRect().top + (parseFloat(window.getComputedStyle(app).paddingTop) || 0);
+      const u = Math.floor(hy - top - 5);
+      if (u >= 240 && ih - hy >= 300) upperH = u;
     }
-    document.body.classList.toggle('hinge-v', boardH > 0);
-    if (boardH > 0) wrap.style.setProperty('--boardH', boardH + 'px'); else wrap.style.removeProperty('--boardH');
+    document.body.classList.toggle('hinge-v', upperH > 0);
+    if (upperH > 0) $('#stage').style.setProperty('--upperH', upperH + 'px'); else $('#stage').style.removeProperty('--upperH');
+    wrap.style.removeProperty('--boardH');
     if (!on) { table.style.removeProperty('--railL'); table.style.removeProperty('--railR'); return; }
     const r = table.getBoundingClientRect(), hx = window.innerWidth / 2, gap = 10, minL = 132, minR = 100;
     if (r.height < 50) return;

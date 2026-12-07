@@ -463,12 +463,44 @@ body.pips-hidden .plaque .pips b{filter:blur(6px)}
   .modal-bg{padding:12px 14px 12px calc(50% + 14px)}
 }
 
-/* ---------- foldable inner screen turned upright (laptop-style): ui.js centres the board on the fold; everything
-   you press sits on the lower, flat panel ---------- */
-body.hinge-v #boardWrap{flex:none;height:var(--boardH)}
-body.hinge-v #table{gap:8px}
-body.hinge-v #status{flex:1;display:flex;align-items:center;justify-content:center;gap:.35em;min-height:24px;font-family:var(--display);font-style:italic;font-size:15px;white-space:normal}
+/* ---------- foldable inner screen turned upright (laptop-style). Upper panel: the whole board, a score card either
+   side. Lower panel (flat on the table): the desk — status, win chance, match card, move list, coach sheets, buttons.
+   ui.js (layoutHinge) sets --upperH so the split falls on the fold. ---------- */
+body.hinge-v .topbar{order:2;height:38px}
+body.hinge-v #table,body.hinge-v #side{display:contents}
+body.hinge-v #stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  grid-template-rows:var(--upperH) auto auto minmax(0,1fr) auto;column-gap:10px;row-gap:8px;padding:4px 8px 0}
+body.hinge-v #boardWrap{grid-column:1/-1;grid-row:1;padding:0 90px;min-height:0}
+body.hinge-v #plaqueOpp,body.hinge-v #plaqueYou{grid-row:1;align-self:center;width:82px;height:auto;flex-direction:column;gap:7px;padding:12px 6px;z-index:2;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--rail-a,#6a4326) 40%,#0e1824),color-mix(in srgb,var(--rail-b,#2f1d10) 38%,#070c13));
+  border-color:var(--rail-edge,rgba(255,225,170,.28));box-shadow:inset 0 0 0 3px rgba(0,0,0,.2),inset 0 0 0 4px color-mix(in srgb,var(--gold) 26%,transparent)}
+body.hinge-v #plaqueOpp{grid-column:1;justify-self:start}
+body.hinge-v #plaqueYou{grid-column:2;justify-self:end}
+body.hinge-v .plaque .who{flex:none;align-items:center;max-width:100%;text-align:center}
+body.hinge-v .plaque .who b{font-family:var(--display);font-size:13.5px}
+body.hinge-v .plaque .who small{font-size:10px;max-width:70px}
+body.hinge-v .plaque .stat{align-items:center;min-width:0}
+body.hinge-v .plaque .stat b{font-size:19px}
+body.hinge-v .plaque .verdict,body.hinge-v .streak{display:none}
+body.hinge-v .plaque.active::after{left:10px;right:10px}
+/* the desk */
+body.hinge-v #stage::before{content:"";grid-column:1/-1;grid-row:2/-1;border-radius:20px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 18%),
+    radial-gradient(90% 55% at 50% 0%,color-mix(in srgb,var(--rail-felt,#0f3d3e) 36%,transparent),transparent 72%),
+    linear-gradient(180deg,color-mix(in srgb,var(--rail-a,#6a4326) 42%,#0e1824),color-mix(in srgb,var(--rail-b,#2f1d10) 38%,#070c13));
+  border:1px solid var(--rail-edge,rgba(255,225,170,.28));
+  box-shadow:inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent)}
+body.hinge-v #status,body.hinge-v #meter,body.hinge-v #matchCard,body.hinge-v #side .side-card.grow,body.hinge-v #sideSheet,body.hinge-v #actions{position:relative;z-index:1}
+body.hinge-v #status{grid-column:1/-1;grid-row:2;margin:14px 18px 0;min-height:26px;display:flex;align-items:center;justify-content:center;gap:.35em;flex-wrap:wrap;
+  font-family:var(--display);font-style:italic;font-size:17px;white-space:normal;color:var(--ink)}
 body.hinge-v #status b,body.hinge-v #status .gold{font-style:normal;font-family:var(--font)}
-body.hinge-v #actions .btn{height:clamp(52px,8vh,68px);font-size:16px}
-body.hinge-v #sheetRoot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-body.hinge-v .sheet{max-height:calc(100vh - var(--boardH) / 2 - 190px)}
+body.hinge-v #meter{grid-column:1/-1;grid-row:3;margin:0 18px}
+body.hinge-v #matchCard{grid-column:1;grid-row:4;margin-left:14px;align-self:stretch;overflow:auto;background:rgba(0,0,0,.26);border-color:rgba(255,255,255,.09)}
+body.hinge-v #side .side-card.grow{grid-column:2;grid-row:4;margin-right:14px;min-height:0;background:rgba(0,0,0,.26);border-color:rgba(255,255,255,.09)}
+body.hinge-v #side .side-card.keys{display:none}
+body.hinge-v #sideSheet{grid-column:1/-1;grid-row:4;position:relative;left:auto;right:auto;bottom:auto;margin:0 10px;pointer-events:none;z-index:50}
+body.hinge-v #sideSheet .sheet{position:absolute;left:0;right:0;bottom:0;max-height:100%;overflow:auto;pointer-events:auto}
+body.hinge-v #sideSheet .sheet .btns .btn{min-width:0}
+body.hinge-v #actions{grid-column:1/-1;grid-row:5;margin:0 14px 14px}
+body.hinge-v #actions .btn{height:clamp(54px,8vh,70px);font-size:16px}
+body.hinge-v #actions .btn:not(.primary){background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.11)}
