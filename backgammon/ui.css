@@ -405,8 +405,8 @@ body.pips-hidden .plaque .pips b{filter:blur(6px)}
 .design.on b{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.bnote{animation-duration:2.5s!important}}
 
-/* ---------- short landscape (phone on its side, half-open foldable): board left, controls in a right-hand column ---------- */
-@media (max-height:520px) and (min-aspect-ratio:13/10) and (max-width:1079px){
+/* ---------- wide-but-short screens (phone on its side, open or half-open foldable): board left, controls in a right-hand column ---------- */
+@media (max-height:720px) and (min-aspect-ratio:13/10) and (max-width:1079px){
   #stage{padding:0 8px 6px}
   #table{display:grid;grid-template-columns:minmax(0,1fr) clamp(168px,25vw,232px);grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:10px;row-gap:6px}
   #boardWrap{grid-column:1;grid-row:1/-1}
