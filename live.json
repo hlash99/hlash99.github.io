@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T13:54-08:00",
+ "updated": "2026-12-06T19:32-08:00",
  "date": "2026-12-06",
  "date_line": "Sunday · December 6 2026",
  "weather": {
   "high": 58,
   "low": 40,
-  "summary": "Sunny",
+  "summary": "Tomorrow · Sunny",
   "icon": "sun"
  },
  "stock": {
@@ -61,56 +61,55 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Here are 5 things to know about Gadi Eisenkot.",
-   "href": "https://www.nytimes.com/live/2026/12/06/world/israel-eisenkot-new-government/here-are-5-things-to-know-about-gadi-eisenkot",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover",
+   "href": "https://www.nytimes.com/2026/12/06/us/politics/trump-tiktok-settlement-dc-makeover.html",
    "source": "NYT",
-   "stat": "5"
+   "stat": "$300 Million"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "'No doubt' Man City chairman knew of disguised funding, says new 958-page document",
-   "href": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "958"
+   "title": "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot",
+   "source": "NPR"
+  },
+  {
+   "kind": "health",
+   "label": "HEALTH",
+   "title": "Hospital bosses given one month to draw up plans to end corridor care",
+   "href": "https://www.bbc.co.uk/news/articles/c6808m5exr8eo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Schumer’s Retirement Sharpens a Dilemma for Ocasio-Cortez: Run for Senate or President?",
-   "href": "https://www.nytimes.com/2026/12/06/us/politics/schumer-retirement-ocasio-cortez-senate-president-2028.html",
+   "title": "Trump Posts Renderings of a Transformed Kennedy Center to Truth Social",
+   "href": "https://www.nytimes.com/2026/12/06/arts/design/trump-kennedy-center-renovation-truth-social.html",
    "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
-   "href": "https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
-   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Here are 5 things to know about Gadi Eisenkot.",
-   "href": "https://www.nytimes.com/live/2026/12/06/world/israel-eisenkot-new-government/here-are-5-things-to-know-about-gadi-eisenkot",
+   "title": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover",
+   "href": "https://www.nytimes.com/2026/12/06/us/politics/trump-tiktok-settlement-dc-makeover.html",
    "source": "NYT"
   },
   {
-   "title": "'No doubt' Man City chairman knew of disguised funding, says new 958-page document",
-   "href": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
+   "title": "Gadi Eisenkot set to become Israel's next prime minister: Here's what to know",
+   "href": "https://www.npr.org/2026/12/06/nx-s1-6064107/israel-new-prime-minister-eisenkot",
+   "source": "NPR"
+  },
+  {
+   "title": "Hospital bosses given one month to draw up plans to end corridor care",
+   "href": "https://www.bbc.co.uk/news/articles/c6808m5exr8eo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Schumer’s Retirement Sharpens a Dilemma for Ocasio-Cortez: Run for Senate or President?",
-   "href": "https://www.nytimes.com/2026/12/06/us/politics/schumer-retirement-ocasio-cortez-senate-president-2028.html",
+   "title": "Trump Posts Renderings of a Transformed Kennedy Center to Truth Social",
+   "href": "https://www.nytimes.com/2026/12/06/arts/design/trump-kennedy-center-renovation-truth-social.html",
    "source": "NYT"
-  },
-  {
-   "title": "A skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
-   "href": "https://www.npr.org/2026/12/06/g-s1-157736/skyscraper-saudi-arabia-capital-iran-backed-houthis",
-   "source": "NPR"
   }
  ],
  "alerts": {},
