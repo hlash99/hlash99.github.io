@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-06T08:38-08:00",
- "date": "2026-12-06",
- "date_line": "Sunday · December 6 2026",
+ "updated": "2026-12-07T07:16-08:00",
+ "date": "2026-12-07",
+ "date_line": "Monday · December 7 2026",
  "weather": {
   "high": 58,
-  "low": 39,
+  "low": 41,
   "icon": "sun",
-  "summary": "Fog, then sunny"
+  "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "345.87",
-  "change_pct": "-0.28%",
-  "dir": "down",
-  "session": "Close Fri",
-  "after": {
-   "label": "After hours",
-   "price": "344.86",
-   "change_pct": "-0.29%",
-   "dir": "down"
-  }
+  "price": "348.90",
+  "change_pct": "+0.88%",
+  "dir": "up"
  },
  "cars": [
   {
