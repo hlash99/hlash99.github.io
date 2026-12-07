@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T07:30-08:00",
+ "updated": "2026-12-07T08:25-08:00",
  "date": "2026-12-07",
  "date_line": "Monday · December 7 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "348.67",
-  "change_pct": "+0.81%",
+  "price": "347.25",
+  "change_pct": "+0.40%",
   "dir": "up"
  },
  "cars": [
@@ -64,10 +64,9 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Malaysia deports 1,450 Myanmar nationals, including children, despite safety fears",
-   "href": "https://www.npr.org/2026/12/07/g-s1-157819/malaysia-deports-1-450-myanmar-nationals-including-children-despite-safety-fears",
-   "source": "NPR",
-   "stat": "1,450"
+   "title": "Tesla and SpaceX call off a merger — at least for now",
+   "href": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
+   "source": "NPR"
   },
   {
    "kind": "weather",
@@ -91,8 +90,8 @@
    "source": "NYT"
   },
   {
-   "title": "Malaysia deports 1,450 Myanmar nationals, including children, despite safety fears",
-   "href": "https://www.npr.org/2026/12/07/g-s1-157819/malaysia-deports-1-450-myanmar-nationals-including-children-despite-safety-fears",
+   "title": "Tesla and SpaceX call off a merger — at least for now",
+   "href": "https://www.npr.org/2026/12/07/nx-s1-6067972/tesla-spacex-merger-called-off",
    "source": "NPR"
   },
   {
