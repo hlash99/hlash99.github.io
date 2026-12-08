@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:42-08:00",
+ "updated": "2026-12-08T08:47-08:00",
  "date": "2026-12-08",
  "date_line": "Tuesday · December 8 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "351.29",
-  "change_pct": "+0.52%",
+  "price": "350.67",
+  "change_pct": "+0.35%",
   "dir": "up"
  },
  "cars": [
@@ -46,9 +46,10 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Chinese chef's U.S. death sparks outrage in China as Asian stars pay tribute",
-   "href": "https://www.npr.org/2026/12/08/g-s1-158058/chinese-chefs-us-death-sparks-outrage-in-china-as-asian-stars-pay-tribute",
-   "source": "NPR"
+   "title": "A 27-year-old died of Ebola. In the chaotic aftermath, nothing seemed to go right",
+   "href": "https://www.npr.org/2026/12/08/g-s1-156810/ebola-death-burial-democratic-republic-of-congo",
+   "source": "NPR",
+   "stat": "27"
   },
   {
    "kind": "world",
@@ -73,8 +74,8 @@
    "source": "NYT"
   },
   {
-   "title": "Chinese chef's U.S. death sparks outrage in China as Asian stars pay tribute",
-   "href": "https://www.npr.org/2026/12/08/g-s1-158058/chinese-chefs-us-death-sparks-outrage-in-china-as-asian-stars-pay-tribute",
+   "title": "A 27-year-old died of Ebola. In the chaotic aftermath, nothing seemed to go right",
+   "href": "https://www.npr.org/2026/12/08/g-s1-156810/ebola-death-burial-democratic-republic-of-congo",
    "source": "NPR"
   },
   {
@@ -121,9 +122,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "dupont"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
