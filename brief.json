@@ -1,19 +1,18 @@
 {
- "updated": "2026-12-07T13:25-08:00",
- "date": "2026-12-07",
- "date_line": "Monday · December 7 2026",
+ "updated": "2026-12-08T07:42-08:00",
+ "date": "2026-12-08",
+ "date_line": "Tuesday · December 8 2026",
  "weather": {
-  "high": 58,
-  "low": 41,
+  "high": 62,
+  "low": 43,
   "icon": "sun",
   "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "348.42",
-  "change_pct": "+0.74%",
-  "dir": "up",
-  "session": "Last check"
+  "price": "352.27",
+  "change_pct": "+0.80%",
+  "dir": "up"
  },
  "cars": [
   {
@@ -31,22 +30,6 @@
    "href": "https://www.dupontregistry.com/car/acura/nsx/1997/JH4NA2160VT000148/647060",
    "source": "duPont Registry",
    "vin": "JH4NA2160VT000148"
-  },
-  {
-   "group": "Chevrolet Corvette Z06"
-  },
-  {
-   "car": "2024 Z06 2LZ coupe",
-   "color": "Red Mist / Jet Black",
-   "miles": "16k",
-   "price": "$93,257",
-   "title": "Clean (AutoCheck)",
-   "seller": "Bill Black Chevrolet",
-   "location": "Greensboro, NC",
-   "flag": "Lift and wing unconfirmed",
-   "href": "https://www.billblackauto.com/used/Chevrolet/2024-Chevrolet-Corvette-Z06-ecbe9037ac18317c333ce9bdb9fcf7e4.htm",
-   "source": "CarGurus",
-   "vin": "1G1YE2D3XR5604443"
   }
  ]
 }
