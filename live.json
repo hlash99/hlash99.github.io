@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-08T18:40-08:00",
- "date": "2026-12-08",
- "date_line": "Tuesday · December 8 2026",
+ "updated": "2026-12-09T07:55-08:00",
+ "date": "2026-12-09",
+ "date_line": "Wednesday · December 9 2026",
  "weather": {
   "high": 65,
   "low": 43,
-  "summary": "Tomorrow · Sunny",
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "354.05",
-  "change_pct": "+1.31%",
-  "dir": "up",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "353.00",
-   "change_pct": "-0.30%",
-   "dir": "down"
-  }
+  "price": "352.34",
+  "change_pct": "-0.48%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -44,53 +37,53 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Why Even College-Educated Workers Are Falling Behind",
-   "href": "https://www.nytimes.com/2026/12/07/upshot/college-educated-workers-falling-behind.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "What to Know About Trump’s Third-Country Deportations",
+   "href": "https://www.nytimes.com/2026/12/09/us/politics/trump-third-country-deportations-what-to-know.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "How ChatGPT helped Canadian school shooter plan an attack and avoid detection",
-   "href": "https://www.npr.org/2026/12/08/nx-s1-6069908/openai-chatgpt-tumbler-ridge-mass-shooting",
+   "title": "Hacks on water facilities more widespread than previously thought, new research finds",
+   "href": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
    "source": "NPR"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "World on borrowed time with AI safety, Microsoft warns",
-   "href": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Burnham refuses to rule out options including household levy to fund BBC",
+   "href": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency",
-   "href": "https://www.nytimes.com/2026/12/08/us/politics/nvidia-megaspeed-huang-china-mss.html",
+   "title": "He Invited Neighbors Over to Pray. Now It’s a Supreme Court Case.",
+   "href": "https://www.nytimes.com/2026/12/09/us/ohio-prayer-gathering-supreme-court.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Why Even College-Educated Workers Are Falling Behind",
-   "href": "https://www.nytimes.com/2026/12/07/upshot/college-educated-workers-falling-behind.html",
+   "title": "What to Know About Trump’s Third-Country Deportations",
+   "href": "https://www.nytimes.com/2026/12/09/us/politics/trump-third-country-deportations-what-to-know.html",
    "source": "NYT"
   },
   {
-   "title": "How ChatGPT helped Canadian school shooter plan an attack and avoid detection",
-   "href": "https://www.npr.org/2026/12/08/nx-s1-6069908/openai-chatgpt-tumbler-ridge-mass-shooting",
+   "title": "Hacks on water facilities more widespread than previously thought, new research finds",
+   "href": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
    "source": "NPR"
   },
   {
-   "title": "World on borrowed time with AI safety, Microsoft warns",
-   "href": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
+   "title": "Burnham refuses to rule out options including household levy to fund BBC",
+   "href": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency",
-   "href": "https://www.nytimes.com/2026/12/08/us/politics/nvidia-megaspeed-huang-china-mss.html",
+   "title": "He Invited Neighbors Over to Pray. Now It’s a Supreme Court Case.",
+   "href": "https://www.nytimes.com/2026/12/09/us/ohio-prayer-gathering-supreme-court.html",
    "source": "NYT"
   }
  ],
