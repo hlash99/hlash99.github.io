@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:55-08:00",
+ "updated": "2026-12-09T08:25-08:00",
  "date": "2026-12-09",
  "date_line": "Wednesday · December 9 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "352.34",
-  "change_pct": "-0.48%",
+  "price": "352.39",
+  "change_pct": "-0.47%",
   "dir": "down"
  },
  "cars": [
@@ -46,14 +46,14 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Hacks on water facilities more widespread than previously thought, new research finds",
-   "href": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
+   "title": "Jensen Huang didn't start the leather jacket trend, and he won't end it either",
+   "href": "https://www.npr.org/2026/12/09/nx-s1-6068124/leather-jacket-jensen-huang-nvidia",
    "source": "NPR"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Burnham refuses to rule out options including household levy to fund BBC",
+   "kind": "economy",
+   "label": "ECONOMY",
+   "title": "Councils warn adding BBC levy to council tax could see non-payment rise",
    "href": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
@@ -72,12 +72,12 @@
    "source": "NYT"
   },
   {
-   "title": "Hacks on water facilities more widespread than previously thought, new research finds",
-   "href": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
+   "title": "Jensen Huang didn't start the leather jacket trend, and he won't end it either",
+   "href": "https://www.npr.org/2026/12/09/nx-s1-6068124/leather-jacket-jensen-huang-nvidia",
    "source": "NPR"
   },
   {
-   "title": "Burnham refuses to rule out options including household levy to fund BBC",
+   "title": "Councils warn adding BBC levy to council tax could see non-payment rise",
    "href": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
