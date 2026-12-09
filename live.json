@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-08T08:47-08:00",
+ "updated": "2026-12-08T18:40-08:00",
  "date": "2026-12-08",
  "date_line": "Tuesday · December 8 2026",
  "weather": {
-  "high": 62,
+  "high": 65,
   "low": 43,
-  "summary": "Sunny",
+  "summary": "Tomorrow · Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "350.67",
-  "change_pct": "+0.35%",
-  "dir": "up"
+  "price": "354.05",
+  "change_pct": "+1.31%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "353.00",
+   "change_pct": "-0.30%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -39,53 +46,51 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "A.I. May Threaten Vital Tool for Digital Security, N.S.A. Fears",
-   "href": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html",
+   "title": "Why Even College-Educated Workers Are Falling Behind",
+   "href": "https://www.nytimes.com/2026/12/07/upshot/college-educated-workers-falling-behind.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "A 27-year-old died of Ebola. In the chaotic aftermath, nothing seemed to go right",
-   "href": "https://www.npr.org/2026/12/08/g-s1-156810/ebola-death-burial-democratic-republic-of-congo",
-   "source": "NPR",
-   "stat": "27"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "I was 14. How could the man accused of raping me argue successfully I consented to sex?",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyex4p7v3lo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "14."
+   "title": "How ChatGPT helped Canadian school shooter plan an attack and avoid detection",
+   "href": "https://www.npr.org/2026/12/08/nx-s1-6069908/openai-chatgpt-tumbler-ridge-mass-shooting",
+   "source": "NPR"
   },
   {
    "kind": "tech",
    "label": "TECH",
-   "title": "Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue",
-   "href": "https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html",
+   "title": "World on borrowed time with AI safety, Microsoft warns",
+   "href": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency",
+   "href": "https://www.nytimes.com/2026/12/08/us/politics/nvidia-megaspeed-huang-china-mss.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "A.I. May Threaten Vital Tool for Digital Security, N.S.A. Fears",
-   "href": "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html",
+   "title": "Why Even College-Educated Workers Are Falling Behind",
+   "href": "https://www.nytimes.com/2026/12/07/upshot/college-educated-workers-falling-behind.html",
    "source": "NYT"
   },
   {
-   "title": "A 27-year-old died of Ebola. In the chaotic aftermath, nothing seemed to go right",
-   "href": "https://www.npr.org/2026/12/08/g-s1-156810/ebola-death-burial-democratic-republic-of-congo",
+   "title": "How ChatGPT helped Canadian school shooter plan an attack and avoid detection",
+   "href": "https://www.npr.org/2026/12/08/nx-s1-6069908/openai-chatgpt-tumbler-ridge-mass-shooting",
    "source": "NPR"
   },
   {
-   "title": "I was 14. How could the man accused of raping me argue successfully I consented to sex?",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyex4p7v3lo?at_medium=RSS&at_campaign=rss",
+   "title": "World on borrowed time with AI safety, Microsoft warns",
+   "href": "https://www.bbc.co.uk/news/articles/c5vg2zxnz743o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Inside OpenAI’s Scramble to Stop A.I. Agents From Going Rogue",
-   "href": "https://www.nytimes.com/2026/12/08/science/openai-artificial-intelligence-rogue-misalignment.html",
+   "title": "Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency",
+   "href": "https://www.nytimes.com/2026/12/08/us/politics/nvidia-megaspeed-huang-china-mss.html",
    "source": "NYT"
   }
  ],
@@ -94,8 +99,8 @@
   "checked": 81,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 61,
-   "BaT": 2
+   "CorvetteForum": 62,
+   "BaT": 1
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
