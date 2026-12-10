@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-10T08:25-08:00",
+ "updated": "2026-12-10T13:26-08:00",
  "date": "2026-12-10",
  "date_line": "Thursday · December 10 2026",
  "weather": {
   "high": 62,
   "low": 44,
-  "summary": "Sunny",
-  "icon": "sun"
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "346.16",
-  "change_pct": "-1.73%",
-  "dir": "down"
+  "price": "341.43",
+  "change_pct": "-3.08%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "342.02",
+   "change_pct": "+0.17%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -21,55 +28,54 @@
  ],
  "items": [
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "Tools to Measure the Economy Are Getting an Upgrade",
-   "href": "https://www.nytimes.com/2026/12/10/business/economy/economic-data-modernize.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Netanyahu’s Ouster as Israel’s Prime Minister Gives Democrats Hope, and Some Caution",
+   "href": "https://www.nytimes.com/2026/12/10/us/politics/israel-eisenkot-netanyahu-democrats.html",
    "source": "NYT"
   },
   {
-   "kind": "markets",
-   "label": "MARKETS",
-   "title": "Greetings from a Nairobi market, where the West's unwanted clothes begin a second life",
-   "href": "https://www.npr.org/2026/12/10/g-s1-158199/nairobi-gikomba-secondhand-clothing-market-kenya",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S.",
+   "href": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "TV presenter Eamonn Holmes dies aged 67",
-   "href": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "67"
+   "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
+   "href": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Despite Trump’s Best Efforts, the Fed Pushes Ahead With Higher Rates",
-   "href": "https://www.nytimes.com/2026/12/10/business/fed-higher-rates-warsh-trump.html",
-   "source": "NYT"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Do mosquitoes like beer drinkers? Shun sunscreen users? An offbeat study dives in",
+   "href": "https://www.npr.org/2026/12/10/g-s1-158411/mosquitoes-beer-sunscreen-viruses",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Tools to Measure the Economy Are Getting an Upgrade",
-   "href": "https://www.nytimes.com/2026/12/10/business/economy/economic-data-modernize.html",
+   "title": "Netanyahu’s Ouster as Israel’s Prime Minister Gives Democrats Hope, and Some Caution",
+   "href": "https://www.nytimes.com/2026/12/10/us/politics/israel-eisenkot-netanyahu-democrats.html",
    "source": "NYT"
   },
   {
-   "title": "Greetings from a Nairobi market, where the West's unwanted clothes begin a second life",
-   "href": "https://www.npr.org/2026/12/10/g-s1-158199/nairobi-gikomba-secondhand-clothing-market-kenya",
+   "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S.",
+   "href": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
    "source": "NPR"
   },
   {
-   "title": "TV presenter Eamonn Holmes dies aged 67",
-   "href": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o?at_medium=RSS&at_campaign=rss",
+   "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
+   "href": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Despite Trump’s Best Efforts, the Fed Pushes Ahead With Higher Rates",
-   "href": "https://www.nytimes.com/2026/12/10/business/fed-higher-rates-warsh-trump.html",
-   "source": "NYT"
+   "title": "Do mosquitoes like beer drinkers? Shun sunscreen users? An offbeat study dives in",
+   "href": "https://www.npr.org/2026/12/10/g-s1-158411/mosquitoes-beer-sunscreen-viruses",
+   "source": "NPR"
   }
  ],
  "alerts": {},
@@ -105,7 +111,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
