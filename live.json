@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:18-08:00",
+ "updated": "2026-12-10T08:25-08:00",
  "date": "2026-12-10",
  "date_line": "Thursday · December 10 2026",
  "weather": {
@@ -10,42 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "349.68",
-  "change_pct": "-0.74%",
+  "price": "346.16",
+  "change_pct": "-1.73%",
   "dir": "down"
  },
  "cars": [
   {
    "group": "Chevrolet Corvette Z06"
-  },
-  {
-   "car": "2023 Corvette Z06 2LZ coupe",
-   "color": "Red Mist / Jet Black",
-   "miles": "28.7k",
-   "price": "$98,880",
-   "seller": "Dealer",
-   "location": "Garner, NC",
-   "href": "https://www.cargurus.com/details/464898018",
-   "source": "CarGurus",
-   "stated_title": "Clean, 0 accidents",
-   "flags": [
-    "Lift unconfirmed"
-   ],
-   "vin": "1G1YE2D36P5602444",
-   "title": "Clean, 0 accidents",
-   "flag": "New, History unconfirmed, Lift unconfirmed"
   }
  ],
  "items": [
-  {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 2023 Corvette Z06 2LZ coupe, 28.7k mi, Garner, NC",
-   "href": "https://www.cargurus.com/details/464898018",
-   "source": "CarGurus",
-   "stat": "$98,880",
-   "alert": true
-  },
   {
    "kind": "economy",
    "label": "ECONOMY",
@@ -63,9 +37,10 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Eritrean nationals blocked from visiting UK after row over migrant returns",
-   "href": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "TV presenter Eamonn Holmes dies aged 67",
+   "href": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "67"
   },
   {
    "kind": "politics",
@@ -87,8 +62,8 @@
    "source": "NPR"
   },
   {
-   "title": "Eritrean nationals blocked from visiting UK after row over migrant returns",
-   "href": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
+   "title": "TV presenter Eamonn Holmes dies aged 67",
+   "href": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
@@ -97,17 +72,7 @@
    "source": "NYT"
   }
  ],
- "alerts": {
-  "car:1G1YE2D36P5602444": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$98,880",
-   "source": "CarGurus",
-   "title": "New listing: 2023 Corvette Z06 2LZ coupe, 28.7k mi, Garner, NC",
-   "href": "https://www.cargurus.com/details/464898018",
-   "date": "2026-12-09"
-  }
- },
+ "alerts": {},
  "z06_watch": {
   "checked": 80,
   "by_source": {
