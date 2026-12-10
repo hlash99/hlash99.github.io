@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T19:25-08:00",
+ "updated": "2026-12-09T22:54-08:00",
  "date": "2026-12-09",
  "date_line": "Wednesday · December 9 2026",
  "weather": {
-  "high": 63,
+  "high": 62,
   "low": 42,
   "summary": "Tomorrow · Sunny",
   "icon": "sun"
@@ -91,10 +91,10 @@
    "source": "BBC"
   },
   {
-   "kind": "markets",
-   "label": "MARKETS",
-   "title": "Iran Shuts Down to Contend With Flu and Energy Crisis",
-   "href": "https://www.nytimes.com/2026/12/09/world/middleeast/iran-shutdown-flu-energy-holiday.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "The U.S.’s Economic War Is Driving a Medical Care Crisis in Iran",
+   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/iran-war-health-care-outbreak.html",
    "source": "NYT"
   }
  ],
@@ -115,8 +115,8 @@
    "source": "BBC"
   },
   {
-   "title": "Iran Shuts Down to Contend With Flu and Energy Crisis",
-   "href": "https://www.nytimes.com/2026/12/09/world/middleeast/iran-shutdown-flu-energy-holiday.html",
+   "title": "The U.S.’s Economic War Is Driving a Medical Care Crisis in Iran",
+   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/iran-war-health-care-outbreak.html",
    "source": "NYT"
   }
  ],
