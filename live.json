@@ -1,43 +1,20 @@
 {
- "updated": "2026-12-09T22:54-08:00",
- "date": "2026-12-09",
- "date_line": "Wednesday · December 9 2026",
+ "updated": "2026-12-10T07:18-08:00",
+ "date": "2026-12-10",
+ "date_line": "Thursday · December 10 2026",
  "weather": {
   "high": 62,
-  "low": 42,
-  "summary": "Tomorrow · Sunny",
+  "low": 44,
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "352.27",
-  "change_pct": "-0.50%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "348.90",
-   "change_pct": "-0.96%",
-   "dir": "down"
-  }
+  "price": "349.68",
+  "change_pct": "-0.74%",
+  "dir": "down"
  },
  "cars": [
-  {
-   "group": "Acura NSX-T"
-  },
-  {
-   "vin": "JH4NA2160VT000148",
-   "car": "1997 NSX-T 6-speed",
-   "color": "Red",
-   "miles": "50k",
-   "price": "$144,950",
-   "seller": "Park Place Ltd.",
-   "location": "Bellevue, WA",
-   "href": "https://www.dupontregistry.com/car/acura/nsx/1997/JH4NA2160VT000148/647060",
-   "source": "duPont Registry",
-   "title": "Clean (Carfax)",
-   "flag": ""
-  },
   {
    "group": "Chevrolet Corvette Z06"
   },
@@ -70,53 +47,53 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Before Iran War, Top Commander Pushed for More Planning in Secret Message",
-   "href": "https://www.nytimes.com/2026/12/09/us/politics/iran-war-memo.html",
+   "kind": "economy",
+   "label": "ECONOMY",
+   "title": "Tools to Measure the Economy Are Getting an Upgrade",
+   "href": "https://www.nytimes.com/2026/12/10/business/economy/economic-data-modernize.html",
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "House passes bill that would ban lawmakers from buying stocks",
-   "href": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
+   "kind": "markets",
+   "label": "MARKETS",
+   "title": "Greetings from a Nairobi market, where the West's unwanted clothes begin a second life",
+   "href": "https://www.npr.org/2026/12/10/g-s1-158199/nairobi-gikomba-secondhand-clothing-market-kenya",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Next year 'virtually certain' to be world's hottest on record, says Met Office",
-   "href": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
+   "title": "Eritrean nationals blocked from visiting UK after row over migrant returns",
+   "href": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "The U.S.’s Economic War Is Driving a Medical Care Crisis in Iran",
-   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/iran-war-health-care-outbreak.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Despite Trump’s Best Efforts, the Fed Pushes Ahead With Higher Rates",
+   "href": "https://www.nytimes.com/2026/12/10/business/fed-higher-rates-warsh-trump.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Before Iran War, Top Commander Pushed for More Planning in Secret Message",
-   "href": "https://www.nytimes.com/2026/12/09/us/politics/iran-war-memo.html",
+   "title": "Tools to Measure the Economy Are Getting an Upgrade",
+   "href": "https://www.nytimes.com/2026/12/10/business/economy/economic-data-modernize.html",
    "source": "NYT"
   },
   {
-   "title": "House passes bill that would ban lawmakers from buying stocks",
-   "href": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
+   "title": "Greetings from a Nairobi market, where the West's unwanted clothes begin a second life",
+   "href": "https://www.npr.org/2026/12/10/g-s1-158199/nairobi-gikomba-secondhand-clothing-market-kenya",
    "source": "NPR"
   },
   {
-   "title": "Next year 'virtually certain' to be world's hottest on record, says Met Office",
-   "href": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
+   "title": "Eritrean nationals blocked from visiting UK after row over migrant returns",
+   "href": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "The U.S.’s Economic War Is Driving a Medical Care Crisis in Iran",
-   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/iran-war-health-care-outbreak.html",
+   "title": "Despite Trump’s Best Efforts, the Fed Pushes Ahead With Higher Rates",
+   "href": "https://www.nytimes.com/2026/12/10/business/fed-higher-rates-warsh-trump.html",
    "source": "NYT"
   }
  ],
