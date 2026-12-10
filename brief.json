@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-09T08:25-08:00",
+ "updated": "2026-12-09T19:25-08:00",
  "date": "2026-12-09",
  "date_line": "Wednesday · December 9 2026",
  "weather": {
   "high": 65,
-  "low": 43,
+  "low": 42,
   "icon": "sun",
   "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "352.82",
-  "change_pct": "-0.35%",
+  "price": "351.85",
+  "change_pct": "-0.62%",
   "dir": "down"
  },
  "cars": [
@@ -30,6 +30,22 @@
    "href": "https://www.dupontregistry.com/car/acura/nsx/1997/JH4NA2160VT000148/647060",
    "source": "duPont Registry",
    "vin": "JH4NA2160VT000148"
+  },
+  {
+   "group": "Corvette Z06"
+  },
+  {
+   "car": "2023 Z06 2LZ coupe",
+   "color": "Red Mist / Jet Black",
+   "miles": "28.7k",
+   "price": "$98,880",
+   "title": "Clean, 0 accidents",
+   "seller": "Dealer",
+   "location": "Garner, NC",
+   "flag": "Lift unconfirmed",
+   "href": "https://www.cargurus.com/details/464898018",
+   "source": "CarGurus",
+   "vin": "1G1YE2D36P5602444"
   }
  ]
 }
