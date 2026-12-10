@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-09T08:53-08:00",
+ "updated": "2026-12-09T19:25-08:00",
  "date": "2026-12-09",
  "date_line": "Wednesday · December 9 2026",
  "weather": {
-  "high": 65,
-  "low": 43,
-  "summary": "Sunny",
+  "high": 63,
+  "low": 42,
+  "summary": "Tomorrow · Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "351.85",
-  "change_pct": "-0.62%",
-  "dir": "down"
+  "price": "352.27",
+  "change_pct": "-0.50%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "348.90",
+   "change_pct": "-0.96%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -33,67 +40,103 @@
   },
   {
    "group": "Chevrolet Corvette Z06"
+  },
+  {
+   "car": "2023 Corvette Z06 2LZ coupe",
+   "color": "Red Mist / Jet Black",
+   "miles": "28.7k",
+   "price": "$98,880",
+   "seller": "Dealer",
+   "location": "Garner, NC",
+   "href": "https://www.cargurus.com/details/464898018",
+   "source": "CarGurus",
+   "stated_title": "Clean, 0 accidents",
+   "flags": [
+    "Lift unconfirmed"
+   ],
+   "vin": "1G1YE2D36P5602444",
+   "title": "Clean, 0 accidents",
+   "flag": "New, History unconfirmed, Lift unconfirmed"
   }
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "What to Know About Trump’s Third-Country Deportations",
-   "href": "https://www.nytimes.com/2026/12/09/us/politics/trump-third-country-deportations-what-to-know.html",
+   "kind": "car",
+   "label": "NEW LISTING",
+   "title": "New listing: 2023 Corvette Z06 2LZ coupe, 28.7k mi, Garner, NC",
+   "href": "https://www.cargurus.com/details/464898018",
+   "source": "CarGurus",
+   "stat": "$98,880",
+   "alert": true
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Before Iran War, Top Commander Pushed for More Planning in Secret Message",
+   "href": "https://www.nytimes.com/2026/12/09/us/politics/iran-war-memo.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Jensen Huang didn't start the leather jacket trend, and he won't end it either",
-   "href": "https://www.npr.org/2026/12/09/nx-s1-6068124/leather-jacket-jensen-huang-nvidia",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "House passes bill that would ban lawmakers from buying stocks",
+   "href": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
    "source": "NPR"
   },
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "Councils warn adding BBC levy to council tax could see non-payment rise",
-   "href": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Next year 'virtually certain' to be world's hottest on record, says Met Office",
+   "href": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "He Invited Neighbors Over to Pray. Now It’s a Supreme Court Case.",
-   "href": "https://www.nytimes.com/2026/12/09/us/ohio-prayer-gathering-supreme-court.html",
+   "kind": "markets",
+   "label": "MARKETS",
+   "title": "Iran Shuts Down to Contend With Flu and Energy Crisis",
+   "href": "https://www.nytimes.com/2026/12/09/world/middleeast/iran-shutdown-flu-energy-holiday.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "What to Know About Trump’s Third-Country Deportations",
-   "href": "https://www.nytimes.com/2026/12/09/us/politics/trump-third-country-deportations-what-to-know.html",
+   "title": "Before Iran War, Top Commander Pushed for More Planning in Secret Message",
+   "href": "https://www.nytimes.com/2026/12/09/us/politics/iran-war-memo.html",
    "source": "NYT"
   },
   {
-   "title": "Jensen Huang didn't start the leather jacket trend, and he won't end it either",
-   "href": "https://www.npr.org/2026/12/09/nx-s1-6068124/leather-jacket-jensen-huang-nvidia",
+   "title": "House passes bill that would ban lawmakers from buying stocks",
+   "href": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
    "source": "NPR"
   },
   {
-   "title": "Councils warn adding BBC levy to council tax could see non-payment rise",
-   "href": "https://www.bbc.co.uk/news/articles/cwlympel47pjo?at_medium=RSS&at_campaign=rss",
+   "title": "Next year 'virtually certain' to be world's hottest on record, says Met Office",
+   "href": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "He Invited Neighbors Over to Pray. Now It’s a Supreme Court Case.",
-   "href": "https://www.nytimes.com/2026/12/09/us/ohio-prayer-gathering-supreme-court.html",
+   "title": "Iran Shuts Down to Contend With Flu and Energy Crisis",
+   "href": "https://www.nytimes.com/2026/12/09/world/middleeast/iran-shutdown-flu-energy-holiday.html",
    "source": "NYT"
   }
  ],
- "alerts": {},
+ "alerts": {
+  "car:1G1YE2D36P5602444": {
+   "kind": "car",
+   "label": "New listing",
+   "stat": "$98,880",
+   "source": "CarGurus",
+   "title": "New listing: 2023 Corvette Z06 2LZ coupe, 28.7k mi, Garner, NC",
+   "href": "https://www.cargurus.com/details/464898018",
+   "date": "2026-12-09"
+  }
+ },
  "z06_watch": {
-  "checked": 81,
+  "checked": 80,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 62,
-   "BaT": 1
+   "BaT": 0
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
@@ -133,6 +176,7 @@
   "https://www.cargurus.com/details/463983602?pid=ClaudeApp": "2026-11-20",
   "https://www.billblackauto.com/used/Chevrolet/2024-Chevrolet-Corvette-Z06-ecbe9037ac18317c333ce9bdb9fcf7e4.htm": "2026-11-22",
   "https://bringatrailer.com/listing/1997-acura-nsx-t-32/": "2026-11-23",
-  "1G1YE2D3XR5604443": "2026-11-25"
+  "1G1YE2D3XR5604443": "2026-11-25",
+  "1G1YE2D36P5602444": "2026-12-09"
  }
 }
