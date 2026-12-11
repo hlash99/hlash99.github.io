@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:07-08:00",
+ "updated": "2026-12-11T13:25-08:00",
  "date": "2026-12-11",
  "date_line": "Friday · December 11 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "339.87",
-  "change_pct": "-0.46%",
-  "dir": "down"
+  "price": "338.65",
+  "change_pct": "-0.81%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "339.29",
+   "change_pct": "+0.19%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -21,53 +28,54 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "U.S. Escalates Pressure on Cuban Leadership: Accept Exile or Risk Invasion",
-   "href": "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War",
+   "href": "https://www.nytimes.com/2026/12/11/business/trump-tariffs-democrats.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Indonesia elects new vice president as authorities probe alleged plot",
-   "href": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
+   "title": "Police respond to Milwaukee shooting, mayor's office says possibly 'multiple victims'",
+   "href": "https://www.npr.org/2026/12/11/nx-s1-6076309/milwaukee-shooting-islamic-center",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "'No siren, no warning': At scene of Kyiv car bomb attack",
-   "href": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Zelensky condemns 'insane' Russian strike on bus as attacks kill 29 in Ukraine",
+   "href": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "29"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "What to Know About the U.S. Blockade of Cuba",
-   "href": "https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html",
+   "title": "New Permitting Law Will Lead to More Power Lines and Pipelines",
+   "href": "https://www.nytimes.com/2026/12/11/business/energy-environment/energy-demand-permits-data-centers.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "U.S. Escalates Pressure on Cuban Leadership: Accept Exile or Risk Invasion",
-   "href": "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
+   "title": "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War",
+   "href": "https://www.nytimes.com/2026/12/11/business/trump-tariffs-democrats.html",
    "source": "NYT"
   },
   {
-   "title": "Indonesia elects new vice president as authorities probe alleged plot",
-   "href": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
+   "title": "Police respond to Milwaukee shooting, mayor's office says possibly 'multiple victims'",
+   "href": "https://www.npr.org/2026/12/11/nx-s1-6076309/milwaukee-shooting-islamic-center",
    "source": "NPR"
   },
   {
-   "title": "'No siren, no warning': At scene of Kyiv car bomb attack",
-   "href": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
+   "title": "Zelensky condemns 'insane' Russian strike on bus as attacks kill 29 in Ukraine",
+   "href": "https://www.bbc.co.uk/news/articles/cm782y0v445do?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "What to Know About the U.S. Blockade of Cuba",
-   "href": "https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html",
+   "title": "New Permitting Law Will Lead to More Power Lines and Pipelines",
+   "href": "https://www.nytimes.com/2026/12/11/business/energy-environment/energy-demand-permits-data-centers.html",
    "source": "NYT"
   }
  ],
