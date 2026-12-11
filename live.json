@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-10T13:26-08:00",
+ "updated": "2026-12-10T19:26-08:00",
  "date": "2026-12-10",
  "date_line": "Thursday · December 10 2026",
  "weather": {
-  "high": 62,
+  "high": 57,
   "low": 44,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Sunny",
+  "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "342.02",
-   "change_pct": "+0.17%",
-   "dir": "up"
+   "price": "341.40",
+   "change_pct": "-0.01%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -28,53 +28,53 @@
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Netanyahu’s Ouster as Israel’s Prime Minister Gives Democrats Hope, and Some Caution",
-   "href": "https://www.nytimes.com/2026/12/10/us/politics/israel-eisenkot-netanyahu-democrats.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Gadi Eisenkot Replaces Benjamin Netanyahu as Israel’s Prime Minister",
+   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/israel-eisenkot-new-prime-minister-netanyahu.html",
    "source": "NYT"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S.",
-   "href": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "A Birmingham exhibit highlights the 'sacred' U.S. history that exists beyond museums",
+   "href": "https://www.npr.org/2026/12/10/nx-s1-6028767/grassroots-movement-historic-preservation-civil-rights-birmingham",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
-   "href": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Netanyahu Is Out. What Now?",
+   "href": "https://www.nytimes.com/video/podcasts/the-daily/100000011338571/netanyahu-is-out-what-now.html",
+   "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Do mosquitoes like beer drinkers? Shun sunscreen users? An offbeat study dives in",
-   "href": "https://www.npr.org/2026/12/10/g-s1-158411/mosquitoes-beer-sunscreen-viruses",
+   "title": "'I think I will know exactly how much I'm ready': Diane Rehm on choosing physician-assisted death",
+   "href": "https://www.npr.org/2026/12/10/nx-s1-6065742/diane-rehm-cancer-diagnosis-npr-interview-assisted-death-conversation-advocacy",
    "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Netanyahu’s Ouster as Israel’s Prime Minister Gives Democrats Hope, and Some Caution",
-   "href": "https://www.nytimes.com/2026/12/10/us/politics/israel-eisenkot-netanyahu-democrats.html",
+   "title": "Gadi Eisenkot Replaces Benjamin Netanyahu as Israel’s Prime Minister",
+   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/israel-eisenkot-new-prime-minister-netanyahu.html",
    "source": "NYT"
   },
   {
-   "title": "Jensen Huang tells lawmakers Nvidia will overhaul chip sales outside the U.S.",
-   "href": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing",
+   "title": "A Birmingham exhibit highlights the 'sacred' U.S. history that exists beyond museums",
+   "href": "https://www.npr.org/2026/12/10/nx-s1-6028767/grassroots-movement-historic-preservation-civil-rights-birmingham",
    "source": "NPR"
   },
   {
-   "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
-   "href": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Netanyahu Is Out. What Now?",
+   "href": "https://www.nytimes.com/video/podcasts/the-daily/100000011338571/netanyahu-is-out-what-now.html",
+   "source": "NYT"
   },
   {
-   "title": "Do mosquitoes like beer drinkers? Shun sunscreen users? An offbeat study dives in",
-   "href": "https://www.npr.org/2026/12/10/g-s1-158411/mosquitoes-beer-sunscreen-viruses",
+   "title": "'I think I will know exactly how much I'm ready': Diane Rehm on choosing physician-assisted death",
+   "href": "https://www.npr.org/2026/12/10/nx-s1-6065742/diane-rehm-cancer-diagnosis-npr-interview-assisted-death-conversation-advocacy",
    "source": "NPR"
   }
  ],
@@ -111,9 +111,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
