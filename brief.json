@@ -1,42 +1,18 @@
 {
- "updated": "2026-12-10T19:25-08:00",
- "date": "2026-12-10",
- "date_line": "Thursday · December 10 2026",
+ "updated": "2026-12-11T07:07-08:00",
+ "date": "2026-12-11",
+ "date_line": "Friday · December 11 2026",
  "weather": {
-  "high": 62,
-  "low": 44,
+  "high": 57,
+  "low": 38,
   "icon": "sun",
-  "summary": "Mostly sunny"
+  "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "341.43",
-  "change_pct": "-3.08%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "342.02",
-   "change_pct": "+0.17%",
-   "dir": "up"
-  }
+  "price": "340.41",
+  "change_pct": "-0.30%",
+  "dir": "down"
  },
- "cars": [
-  {
-   "group": "Acura NSX-T"
-  },
-  {
-   "car": "1997 NSX-T 6-speed",
-   "color": "Red / Camel",
-   "miles": "50k",
-   "price": "$144,950",
-   "title": "Clean (Carfax)",
-   "seller": "Park Place Ltd.",
-   "location": "Bellevue, WA",
-   "flag": "",
-   "href": "https://www.dupontregistry.com/car/acura/nsx/1997/JH4NA2160VT000148/647060",
-   "source": "duPont Registry",
-   "vin": "JH4NA2160VT000148"
-  }
- ]
+ "cars": []
 }
