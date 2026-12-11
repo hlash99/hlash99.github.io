@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-10T23:09-08:00",
- "date": "2026-12-10",
- "date_line": "Thursday · December 10 2026",
+ "updated": "2026-12-11T07:07-08:00",
+ "date": "2026-12-11",
+ "date_line": "Friday · December 11 2026",
  "weather": {
   "high": 57,
-  "low": 44,
-  "summary": "Tomorrow · Sunny",
+  "low": 38,
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "341.43",
-  "change_pct": "-3.08%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "341.40",
-   "change_pct": "-0.01%",
-   "dir": "down"
-  }
+  "price": "339.87",
+  "change_pct": "-0.46%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -30,52 +23,52 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Gadi Eisenkot Replaces Benjamin Netanyahu as Israel’s Prime Minister",
-   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/israel-eisenkot-new-prime-minister-netanyahu.html",
+   "title": "U.S. Escalates Pressure on Cuban Leadership: Accept Exile or Risk Invasion",
+   "href": "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "A Birmingham exhibit highlights the 'sacred' U.S. history that exists beyond museums",
-   "href": "https://www.npr.org/2026/12/10/nx-s1-6028767/grassroots-movement-historic-preservation-civil-rights-birmingham",
+   "title": "Indonesia elects new vice president as authorities probe alleged plot",
+   "href": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
-   "href": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss",
+   "title": "'No siren, no warning': At scene of Kyiv car bomb attack",
+   "href": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "'I think I will know exactly how much I'm ready': Diane Rehm on choosing physician-assisted death",
-   "href": "https://www.npr.org/2026/12/10/nx-s1-6065742/diane-rehm-cancer-diagnosis-npr-interview-assisted-death-conversation-advocacy",
-   "source": "NPR"
+   "title": "What to Know About the U.S. Blockade of Cuba",
+   "href": "https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Gadi Eisenkot Replaces Benjamin Netanyahu as Israel’s Prime Minister",
-   "href": "https://www.nytimes.com/2026/12/10/world/middleeast/israel-eisenkot-new-prime-minister-netanyahu.html",
+   "title": "U.S. Escalates Pressure on Cuban Leadership: Accept Exile or Risk Invasion",
+   "href": "https://www.nytimes.com/2026/12/11/us/politics/trump-cuba-leaders-exile.html",
    "source": "NYT"
   },
   {
-   "title": "A Birmingham exhibit highlights the 'sacred' U.S. history that exists beyond museums",
-   "href": "https://www.npr.org/2026/12/10/nx-s1-6028767/grassroots-movement-historic-preservation-civil-rights-birmingham",
+   "title": "Indonesia elects new vice president as authorities probe alleged plot",
+   "href": "https://www.npr.org/2026/12/11/g-s1-158877/indonesia-elects-new-vice-president-as-authorities-probe-alleged-plot",
    "source": "NPR"
   },
   {
-   "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
-   "href": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo?at_medium=RSS&at_campaign=rss",
+   "title": "'No siren, no warning': At scene of Kyiv car bomb attack",
+   "href": "https://www.bbc.co.uk/news/videos/cqp86rd69d7ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "'I think I will know exactly how much I'm ready': Diane Rehm on choosing physician-assisted death",
-   "href": "https://www.npr.org/2026/12/10/nx-s1-6065742/diane-rehm-cancer-diagnosis-npr-interview-assisted-death-conversation-advocacy",
-   "source": "NPR"
+   "title": "What to Know About the U.S. Blockade of Cuba",
+   "href": "https://www.nytimes.com/2026/12/11/world/americas/us-cuba-blockade.html",
+   "source": "NYT"
   }
  ],
  "alerts": {},
