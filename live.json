@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:14-08:00",
+ "updated": "2026-12-12T08:25-08:00",
  "date": "2026-12-12",
  "date_line": "Saturday · December 12 2026",
  "weather": {
@@ -75,9 +75,9 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Perspective: Let the woman have her lobster salad!",
-   "href": "https://www.npr.org/2026/12/12/nx-s1-6067192/perspective-let-the-woman-have-her-lobster-salad",
-   "source": "NPR"
+   "title": "ICE Claims Authority to Investigate Its Own Shootings",
+   "href": "https://www.nytimes.com/2026/12/12/us/politics/ice-shootings-mullin.html",
+   "source": "NYT"
   }
  ],
  "news": [
@@ -97,9 +97,9 @@
    "source": "BBC"
   },
   {
-   "title": "Perspective: Let the woman have her lobster salad!",
-   "href": "https://www.npr.org/2026/12/12/nx-s1-6067192/perspective-let-the-woman-have-her-lobster-salad",
-   "source": "NPR"
+   "title": "ICE Claims Authority to Investigate Its Own Shootings",
+   "href": "https://www.nytimes.com/2026/12/12/us/politics/ice-shootings-mullin.html",
+   "source": "NYT"
   }
  ],
  "alerts": {
