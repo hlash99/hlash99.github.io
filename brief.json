@@ -1,41 +1,25 @@
 {
- "updated": "2026-12-11T19:25-08:00",
- "date": "2026-12-11",
- "date_line": "Friday · December 11 2026",
+ "updated": "2026-12-12T08:25-08:00",
+ "date": "2026-12-12",
+ "date_line": "Saturday · December 12 2026",
  "weather": {
   "high": 57,
-  "low": 38,
+  "low": 37,
   "icon": "sun",
-  "summary": "Sunny; cold advisory tonight"
+  "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
   "price": "338.65",
   "change_pct": "-0.81%",
   "dir": "down",
-  "session": "Close",
+  "session": "Close Fri",
   "after": {
    "label": "After hours",
-   "price": "339.29",
-   "change_pct": "+0.19%",
+   "price": "339.46",
+   "change_pct": "+0.24%",
    "dir": "up"
   }
  },
- "cars": [
-  {
-   "group": "Acura NSX-T"
-  },
-  {
-   "car": "1996 Acura NSX-T, 5-speed manual",
-   "color": "Red / Black",
-   "miles": "38,750",
-   "price": "$149,999",
-   "title": "Clean, no accidents",
-   "seller": "Dealer",
-   "location": "Costa Mesa, CA",
-   "flag": "",
-   "href": "https://www.cargurus.com/details/465467688",
-   "source": "CarGurus"
-  }
- ]
+ "cars": []
 }
