@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-12T21:38-08:00",
- "date": "2026-12-12",
- "date_line": "Saturday · December 12 2026",
+ "updated": "2026-12-13T07:24-08:00",
+ "date": "2026-12-13",
+ "date_line": "Sunday · December 13 2026",
  "weather": {
-  "high": 58,
-  "low": 37,
-  "summary": "Tomorrow · Sunny",
+  "high": 59,
+  "low": 38,
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
@@ -53,52 +53,52 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "‘Who Will Be Next?’ Race for President Is the Most Wide Open in Generations",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/who-will-be-next-race-for-president-is-the-most-wide-open-in-generations.html",
+   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
+   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
-   "href": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
-   "source": "NPR"
+   "title": "A 116-year-old Pennsylvania woman has been named the world's oldest person",
+   "href": "https://www.npr.org/2026/12/13/nx-s1-6076865/oldest-person-in-world-american-naomi-whitehead-116",
+   "source": "NPR",
+   "stat": "116"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Blast at Serbia explosives factory devastates town, killing 11 and injuring more than 1,700",
-   "href": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "11"
+   "title": "Buckingham Palace issued warning over Andrew bankers’ North Korea links",
+   "href": "https://www.bbc.co.uk/news/articles/c64gnyz3ryepo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Midterms End With Republican Victories in Louisiana House Runoffs",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/12pol-louisiana-5th-district-runoff.html",
+   "title": "Judge Indefinitely Blocks Trump Administration From Closing D.C. Golf Course",
+   "href": "https://www.nytimes.com/2026/12/13/us/politics/judge-reyes-trump-east-potomac-golf.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "‘Who Will Be Next?’ Race for President Is the Most Wide Open in Generations",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/who-will-be-next-race-for-president-is-the-most-wide-open-in-generations.html",
+   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
+   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
    "source": "NYT"
   },
   {
-   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
-   "href": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
+   "title": "A 116-year-old Pennsylvania woman has been named the world's oldest person",
+   "href": "https://www.npr.org/2026/12/13/nx-s1-6076865/oldest-person-in-world-american-naomi-whitehead-116",
    "source": "NPR"
   },
   {
-   "title": "Blast at Serbia explosives factory devastates town, killing 11 and injuring more than 1,700",
-   "href": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
+   "title": "Buckingham Palace issued warning over Andrew bankers’ North Korea links",
+   "href": "https://www.bbc.co.uk/news/articles/c64gnyz3ryepo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Midterms End With Republican Victories in Louisiana House Runoffs",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/12pol-louisiana-5th-district-runoff.html",
+   "title": "Judge Indefinitely Blocks Trump Administration From Closing D.C. Golf Course",
+   "href": "https://www.nytimes.com/2026/12/13/us/politics/judge-reyes-trump-east-potomac-golf.html",
    "source": "NYT"
   }
  ],
