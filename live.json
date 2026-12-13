@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-13T07:24-08:00",
+ "updated": "2026-12-13T13:25-08:00",
  "date": "2026-12-13",
  "date_line": "Sunday · December 13 2026",
  "weather": {
   "high": 59,
-  "low": 38,
+  "low": 39,
   "summary": "Sunny",
   "icon": "sun"
  },
@@ -29,7 +29,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$35,000 bid, ends Dec 19",
+   "price": "$40,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -47,58 +47,58 @@
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
-   "stat": "$35k bid",
+   "stat": "$40k bid",
    "alert": true
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
-   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
+   "title": "A New Mayor and New Promises for L.A., With the Same Thorny Challenges",
+   "href": "https://www.nytimes.com/2026/12/13/us/raman-mayor-los-angeles.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "A 116-year-old Pennsylvania woman has been named the world's oldest person",
-   "href": "https://www.npr.org/2026/12/13/nx-s1-6076865/oldest-person-in-world-american-naomi-whitehead-116",
-   "source": "NPR",
-   "stat": "116"
+   "title": "New York Archbishop named among Pope Leo's first new cardinals",
+   "href": "https://www.npr.org/2026/12/13/nx-s1-6077452/new-york-archbishop-named-among-pope-leos-first-new-cardinals",
+   "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Buckingham Palace issued warning over Andrew bankers’ North Korea links",
-   "href": "https://www.bbc.co.uk/news/articles/c64gnyz3ryepo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Serbia explosion death toll rises to 14 as thousands still displaced",
+   "href": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "14"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Judge Indefinitely Blocks Trump Administration From Closing D.C. Golf Course",
-   "href": "https://www.nytimes.com/2026/12/13/us/politics/judge-reyes-trump-east-potomac-golf.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Schumer and Gillibrand Face Scrutiny Over Family Ties to Tech and A.I.",
+   "href": "https://www.nytimes.com/2026/12/13/nyregion/schumer-gillibrand-children-jobs-nepotism.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
-   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
+   "title": "A New Mayor and New Promises for L.A., With the Same Thorny Challenges",
+   "href": "https://www.nytimes.com/2026/12/13/us/raman-mayor-los-angeles.html",
    "source": "NYT"
   },
   {
-   "title": "A 116-year-old Pennsylvania woman has been named the world's oldest person",
-   "href": "https://www.npr.org/2026/12/13/nx-s1-6076865/oldest-person-in-world-american-naomi-whitehead-116",
+   "title": "New York Archbishop named among Pope Leo's first new cardinals",
+   "href": "https://www.npr.org/2026/12/13/nx-s1-6077452/new-york-archbishop-named-among-pope-leos-first-new-cardinals",
    "source": "NPR"
   },
   {
-   "title": "Buckingham Palace issued warning over Andrew bankers’ North Korea links",
-   "href": "https://www.bbc.co.uk/news/articles/c64gnyz3ryepo?at_medium=RSS&at_campaign=rss",
+   "title": "Serbia explosion death toll rises to 14 as thousands still displaced",
+   "href": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Judge Indefinitely Blocks Trump Administration From Closing D.C. Golf Course",
-   "href": "https://www.nytimes.com/2026/12/13/us/politics/judge-reyes-trump-east-potomac-golf.html",
+   "title": "Schumer and Gillibrand Face Scrutiny Over Family Ties to Tech and A.I.",
+   "href": "https://www.nytimes.com/2026/12/13/nyregion/schumer-gillibrand-children-jobs-nepotism.html",
    "source": "NYT"
   }
  ],
@@ -106,7 +106,7 @@
   "car:1G1YF3D32R5603290": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$35k bid",
+   "stat": "$40k bid",
    "source": "BaT",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -114,10 +114,10 @@
   }
  },
  "z06_watch": {
-  "checked": 82,
+  "checked": 83,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 62,
+   "CorvetteForum": 63,
    "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
