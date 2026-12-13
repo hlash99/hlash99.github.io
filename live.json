@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-12T08:25-08:00",
+ "updated": "2026-12-12T21:38-08:00",
  "date": "2026-12-12",
  "date_line": "Saturday · December 12 2026",
  "weather": {
-  "high": 57,
+  "high": 58,
   "low": 37,
-  "summary": "Sunny",
+  "summary": "Tomorrow · Sunny",
   "icon": "sun"
  },
  "stock": {
@@ -29,7 +29,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$5,000 bid, ends Dec 19",
+   "price": "$35,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -47,58 +47,58 @@
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
-   "stat": "$5k bid",
+   "stat": "$35k bid",
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Expands Use of Political Appointees Across Federal Government",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/trump-political-appointees-federal-government.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "‘Who Will Be Next?’ Race for President Is the Most Wide Open in Generations",
+   "href": "https://www.nytimes.com/2026/12/12/us/politics/who-will-be-next-race-for-president-is-the-most-wide-open-in-generations.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile",
-   "href": "https://www.npr.org/2026/12/12/nx-s1-6076829/catalan-separatist-puigdemont-returns-to-spain",
-   "source": "NPR",
-   "stat": "9"
+   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
+   "href": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
+   "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Moment blast rips through Serbia explosives factory",
-   "href": "https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Blast at Serbia explosives factory devastates town, killing 11 and injuring more than 1,700",
+   "href": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "11"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "ICE Claims Authority to Investigate Its Own Shootings",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/ice-shootings-mullin.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Midterms End With Republican Victories in Louisiana House Runoffs",
+   "href": "https://www.nytimes.com/2026/12/12/us/politics/12pol-louisiana-5th-district-runoff.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump Expands Use of Political Appointees Across Federal Government",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/trump-political-appointees-federal-government.html",
+   "title": "‘Who Will Be Next?’ Race for President Is the Most Wide Open in Generations",
+   "href": "https://www.nytimes.com/2026/12/12/us/politics/who-will-be-next-race-for-president-is-the-most-wide-open-in-generations.html",
    "source": "NYT"
   },
   {
-   "title": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile",
-   "href": "https://www.npr.org/2026/12/12/nx-s1-6076829/catalan-separatist-puigdemont-returns-to-spain",
+   "title": "Milwaukee mosque leaders praise sacrifice of man killed by gunman",
+   "href": "https://www.npr.org/2026/12/12/g-s1-159087/milwaukee-mosque-victim-gunman",
    "source": "NPR"
   },
   {
-   "title": "Moment blast rips through Serbia explosives factory",
-   "href": "https://www.bbc.co.uk/news/videos/c9772gv4elk3o?at_medium=RSS&at_campaign=rss",
+   "title": "Blast at Serbia explosives factory devastates town, killing 11 and injuring more than 1,700",
+   "href": "https://www.bbc.co.uk/news/articles/c6vg2xje8mz2o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "ICE Claims Authority to Investigate Its Own Shootings",
-   "href": "https://www.nytimes.com/2026/12/12/us/politics/ice-shootings-mullin.html",
+   "title": "Midterms End With Republican Victories in Louisiana House Runoffs",
+   "href": "https://www.nytimes.com/2026/12/12/us/politics/12pol-louisiana-5th-district-runoff.html",
    "source": "NYT"
   }
  ],
@@ -106,7 +106,7 @@
   "car:1G1YF3D32R5603290": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$5k bid",
+   "stat": "$35k bid",
    "source": "BaT",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
