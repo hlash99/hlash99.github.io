@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-14T02:00-08:00",
+ "updated": "2026-12-14T07:55-08:00",
  "date": "2026-12-14",
  "date_line": "Monday · December 14 2026",
  "weather": {
   "high": 63,
-  "low": 39,
-  "summary": "Tomorrow · Sunny",
+  "low": 43,
+  "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "338.65",
-  "change_pct": "-0.81%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "Pre-market",
-   "price": "339.85",
-   "change_pct": "+0.35%",
-   "dir": "up"
-  }
+  "price": "337.62",
+  "change_pct": "-0.31%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -51,54 +44,54 @@
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Rare Earth Shortages Raise the Stakes for Trump’s Meeting With Xi",
-   "href": "https://www.nytimes.com/2026/12/13/business/china-us-rare-earths.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Ten Commandments Can Be Required in Some Classrooms After Supreme Court Acts",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "NEWSBRIEF: TRUMP G20 AT DORAL, CONGRESS' UNFINISHED BUSINESS, TRUMP'S LISA COOK 'HEARING'",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-6071913/newsbrief-trump-g20-at-doral-congress-unfinished-business-trumps-lisa-cook-hearing",
-   "source": "NPR",
-   "stat": "20"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
+   "href": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors",
+   "source": "NPR"
   },
   {
-   "kind": "health",
-   "label": "HEALTH",
-   "title": "Woman raped by strangers after husband drugged her tells BBC it could happen to anyone",
-   "href": "https://www.bbc.co.uk/news/articles/c3grek95n90xo?at_medium=RSS&at_campaign=rss",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Russia likely to step up hybrid warfare against Europe, UK armed forces chief warns",
+   "href": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "China’s Leader Tells Europe the Answer to Trade Tensions Is More Trade",
-   "href": "https://www.nytimes.com/2026/12/14/world/asia/china-europe-g20-trade-tensions-tariffs.html",
-   "source": "NYT"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Economic Tension Between U.S. and Its Allies and Adversaries Hangs Over G20",
+   "href": "https://www.nytimes.com/2026/12/14/business/g20-economy-tariffs-us-china.html",
+   "source": "NYT",
+   "stat": "20"
   }
  ],
  "news": [
   {
-   "title": "Rare Earth Shortages Raise the Stakes for Trump’s Meeting With Xi",
-   "href": "https://www.nytimes.com/2026/12/13/business/china-us-rare-earths.html",
+   "title": "Ten Commandments Can Be Required in Some Classrooms After Supreme Court Acts",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
    "source": "NYT"
   },
   {
-   "title": "NEWSBRIEF: TRUMP G20 AT DORAL, CONGRESS' UNFINISHED BUSINESS, TRUMP'S LISA COOK 'HEARING'",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-6071913/newsbrief-trump-g20-at-doral-congress-unfinished-business-trumps-lisa-cook-hearing",
+   "title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
+   "href": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors",
    "source": "NPR"
   },
   {
-   "title": "Woman raped by strangers after husband drugged her tells BBC it could happen to anyone",
-   "href": "https://www.bbc.co.uk/news/articles/c3grek95n90xo?at_medium=RSS&at_campaign=rss",
+   "title": "Russia likely to step up hybrid warfare against Europe, UK armed forces chief warns",
+   "href": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "China’s Leader Tells Europe the Answer to Trade Tensions Is More Trade",
-   "href": "https://www.nytimes.com/2026/12/14/world/asia/china-europe-g20-trade-tensions-tariffs.html",
+   "title": "Economic Tension Between U.S. and Its Allies and Adversaries Hangs Over G20",
+   "href": "https://www.nytimes.com/2026/12/14/business/g20-economy-tariffs-us-china.html",
    "source": "NYT"
   }
  ],
