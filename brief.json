@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:55-08:00",
+ "updated": "2026-12-14T08:25-08:00",
  "date": "2026-12-14",
  "date_line": "Monday · December 14 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "338.13",
-  "change_pct": "-0.15%",
+  "price": "337.62",
+  "change_pct": "-0.31%",
   "dir": "down"
  },
  "cars": [
@@ -26,7 +26,7 @@
    "title": "Title not stated",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
-   "flag": "New, lift, wing and history unconfirmed",
+   "flag": "Lift, wing and history unconfirmed",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
    "vin": "1G1YF3D32R5603290"
