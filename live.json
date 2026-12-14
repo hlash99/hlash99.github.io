@@ -1,20 +1,42 @@
 {
- "updated": "2026-12-14T08:26-08:00",
+ "updated": "2026-12-14T13:26-08:00",
  "date": "2026-12-14",
  "date_line": "Monday · December 14 2026",
  "weather": {
   "high": 63,
-  "low": 43,
+  "low": 44,
   "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "337.04",
-  "change_pct": "-0.48%",
-  "dir": "down"
+  "price": "332.67",
+  "change_pct": "-1.77%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "332.62",
+   "change_pct": "-0.02%",
+   "dir": "down"
+  }
  },
  "cars": [
+  {
+   "group": "Acura NSX-T"
+  },
+  {
+   "car": "1999 Acura NSX-T 6-Speed",
+   "color": "—",
+   "miles": "—",
+   "price": "$55,000 bid, ends Dec 21",
+   "seller": "BaT auction",
+   "location": "",
+   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
+   "source": "BaT",
+   "title": "Title not stated",
+   "flag": "New, History unconfirmed"
+  },
   {
    "group": "Chevrolet Corvette Z06"
   },
@@ -37,6 +59,15 @@
   {
    "kind": "car",
    "label": "NEW LISTING",
+   "title": "New listing: 1999 Acura NSX-T 6-Speed",
+   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
+   "source": "BaT",
+   "stat": "$55k bid",
+   "alert": true
+  },
+  {
+   "kind": "car",
+   "label": "NEW LISTING",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
@@ -46,52 +77,46 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Ten Commandments Can Be Required in Some Classrooms After Supreme Court Acts",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors",
-   "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Russia likely to step up hybrid warfare against Europe, UK armed forces chief warns",
-   "href": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Economic Tension Between U.S. and Its Allies and Adversaries Hangs Over G20",
-   "href": "https://www.nytimes.com/2026/12/14/business/g20-economy-tariffs-us-china.html",
+   "title": "As G20 Takes Place in Doral, Residents Fear Increased ICE Presence",
+   "href": "https://www.nytimes.com/2026/12/14/us/g20-ice-immigration-doral-miami.html",
    "source": "NYT",
    "stat": "20"
+  },
+  {
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+   "href": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+   "source": "NPR",
+   "stat": "94"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time",
+   "href": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "Ten Commandments Can Be Required in Some Classrooms After Supreme Court Acts",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
+   "title": "As G20 Takes Place in Doral, Residents Fear Increased ICE Presence",
+   "href": "https://www.nytimes.com/2026/12/14/us/g20-ice-immigration-doral-miami.html",
    "source": "NYT"
   },
   {
-   "title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors",
+   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+   "href": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
    "source": "NPR"
   },
   {
-   "title": "Russia likely to step up hybrid warfare against Europe, UK armed forces chief warns",
-   "href": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
+   "title": "'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time",
+   "href": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Economic Tension Between U.S. and Its Allies and Adversaries Hangs Over G20",
-   "href": "https://www.nytimes.com/2026/12/14/business/g20-economy-tariffs-us-china.html",
+   "title": "Supreme Court Declines Challenge to Laws Requiring Ten Commandments in Classrooms",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
    "source": "NYT"
   }
  ],
@@ -104,6 +129,15 @@
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "date": "2026-12-12"
+  },
+  "car:https://bringatrailer.com/listing/1999-acura-nsx-t-14/": {
+   "kind": "car",
+   "label": "New listing",
+   "stat": "$55k bid",
+   "source": "BaT",
+   "title": "New listing: 1999 Acura NSX-T 6-Speed",
+   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
+   "date": "2026-12-14"
   }
  },
  "z06_watch": {
@@ -153,6 +187,7 @@
   "https://bringatrailer.com/listing/1997-acura-nsx-t-32/": "2026-11-23",
   "1G1YE2D3XR5604443": "2026-11-25",
   "1G1YE2D36P5602444": "2026-12-09",
-  "1G1YF3D32R5603290": "2026-12-12"
+  "1G1YF3D32R5603290": "2026-12-12",
+  "https://bringatrailer.com/listing/1999-acura-nsx-t-14/": "2026-12-14"
  }
 }
