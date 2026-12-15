@@ -1,54 +1,48 @@
 {
- "updated": "2026-12-14T19:25-08:00",
- "date": "2026-12-14",
- "date_line": "Monday · December 14 2026",
+ "updated": "2026-12-15T08:25-08:00",
+ "date": "2026-12-15",
+ "date_line": "Tuesday · December 15 2026",
  "weather": {
-  "high": 63,
-  "low": 44,
-  "icon": "sun",
-  "summary": "Sunny"
+  "high": 62,
+  "low": 39,
+  "icon": "fog",
+  "summary": "Fog, then sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "332.67",
-  "change_pct": "-1.77%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "332.62",
-   "change_pct": "-0.02%",
-   "dir": "down"
-  }
+  "price": "330.16",
+  "change_pct": "-0.75%",
+  "dir": "down"
  },
  "cars": [
   {
    "group": "Acura NSX-T"
   },
   {
-   "car": "1999 NSX-T 6-speed",
-   "color": "— / —",
-   "miles": "—",
+   "car": "1999 NSX-T 6-speed, modified",
+   "color": "Formula Red / Onyx",
+   "miles": "59k",
    "price": "$55,000 bid, ends Dec 21",
-   "title": "Title not stated",
-   "seller": "BaT auction",
-   "location": "—",
-   "flag": "Miles and history unconfirmed",
+   "title": "Clean (New York)",
+   "seller": "BaT auction (Local Partner)",
+   "location": "New Jersey",
+   "flag": "New",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
-   "source": "BaT"
+   "source": "BaT",
+   "vin": "JH4NA2161XT000095"
   },
   {
    "group": "Chevrolet Corvette Z06"
   },
   {
    "car": "2024 Z06 3LZ convertible",
-   "color": "Red Mist Metallic Tintcoat / —",
+   "color": "Red Mist Metallic Tintcoat / Jet Black",
    "miles": "8k",
-   "price": "$45,000 bid, ends Dec 19",
-   "title": "Title not stated",
-   "seller": "BaT auction",
+   "price": "$55,000 bid, ends Dec 19",
+   "title": "Clean (Carfax)",
+   "seller": "BaT auction (Beesley Motorcars)",
    "location": "Baton Rouge, LA",
-   "flag": "Lift, wing and history unconfirmed",
+   "flag": "",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
    "vin": "1G1YF3D32R5603290"
