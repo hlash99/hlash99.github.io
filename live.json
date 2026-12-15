@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:19-08:00",
+ "updated": "2026-12-15T08:25-08:00",
  "date": "2026-12-15",
  "date_line": "Tuesday · December 15 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "330.00",
-  "change_pct": "-0.80%",
+  "price": "330.74",
+  "change_pct": "-0.58%",
   "dir": "down"
  },
  "cars": [
@@ -181,9 +181,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
