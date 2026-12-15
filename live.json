@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14T13:26-08:00",
+ "updated": "2026-12-14T19:25-08:00",
  "date": "2026-12-14",
  "date_line": "Monday · December 14 2026",
  "weather": {
-  "high": 63,
+  "high": 62,
   "low": 44,
-  "summary": "Sunny",
-  "icon": "sun"
+  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "332.62",
-   "change_pct": "-0.02%",
-   "dir": "down"
+   "price": "333.03",
+   "change_pct": "+0.11%",
+   "dir": "up"
   }
  },
  "cars": [
@@ -44,7 +44,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$45,000 bid, ends Dec 19",
+   "price": "$50,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -66,47 +66,48 @@
    "alert": true
   },
   {
+   "kind": "science",
+   "label": "KHODADOUST PAPER",
+   "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consor",
+   "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
+   "source": "PubMed",
+   "stat": "New",
+   "alert": true
+  },
+  {
    "kind": "car",
    "label": "NEW LISTING",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
-   "stat": "$45k bid",
+   "stat": "$50k bid",
    "alert": true
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "As G20 Takes Place in Doral, Residents Fear Increased ICE Presence",
-   "href": "https://www.nytimes.com/2026/12/14/us/g20-ice-immigration-doral-miami.html",
+   "title": "Putin Joined the G20 by Video. Then His Phantom Haunted the Summit.",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/putin-g20-summit-video.html",
    "source": "NYT",
    "stat": "20"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
-   "source": "NPR",
-   "stat": "94"
-  },
-  {
    "kind": "world",
    "label": "WORLD",
-   "title": "'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time",
-   "href": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
+   "href": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "As G20 Takes Place in Doral, Residents Fear Increased ICE Presence",
-   "href": "https://www.nytimes.com/2026/12/14/us/g20-ice-immigration-doral-miami.html",
+   "title": "Putin Joined the G20 by Video. Then His Phantom Haunted the Summit.",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/putin-g20-summit-video.html",
    "source": "NYT"
   },
   {
-   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+   "title": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
+   "href": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
    "source": "NPR"
   },
   {
@@ -115,8 +116,8 @@
    "source": "BBC"
   },
   {
-   "title": "Supreme Court Declines Challenge to Laws Requiring Ten Commandments in Classrooms",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/supreme-court-ten-commandments-schools.html",
+   "title": "As G20 Opens, Rubio and Vance Offer a Preview of a Possible 2028 Rivalry",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/rubio-vance-trump-g20-summit.html",
    "source": "NYT"
   }
  ],
@@ -124,7 +125,7 @@
   "car:1G1YF3D32R5603290": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$45k bid",
+   "stat": "$50k bid",
    "source": "BaT",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -137,6 +138,15 @@
    "source": "BaT",
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
+   "date": "2026-12-14"
+  },
+  "paper:43185216": {
+   "kind": "science",
+   "label": "Khodadoust paper",
+   "stat": "New",
+   "source": "PubMed",
+   "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consor",
+   "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
    "date": "2026-12-14"
   }
  },
@@ -161,9 +171,16 @@
   "41674600",
   "42579817",
   "42640855",
-  "43061060"
+  "43061060",
+  "43185216"
  ],
  "papers_new": [
+  {
+   "id": "43185216",
+   "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consortium",
+   "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
+   "date": "2026-12-14"
+  },
   {
    "id": "43061060",
    "title": "Rosai-Dorfman disease: a 30-year institutional study of clinical features, treatment patterns, and outcomes",
