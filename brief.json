@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:25-08:00",
+ "updated": "2026-12-15T13:25-08:00",
  "date": "2026-12-15",
  "date_line": "Tuesday · December 15 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "330.16",
-  "change_pct": "-0.75%",
+  "price": "330.74",
+  "change_pct": "-0.58%",
   "dir": "down"
  },
  "cars": [
@@ -26,7 +26,7 @@
    "title": "Clean (New York)",
    "seller": "BaT auction (Local Partner)",
    "location": "New Jersey",
-   "flag": "New",
+   "flag": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
    "vin": "JH4NA2161XT000095"
