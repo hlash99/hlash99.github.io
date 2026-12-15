@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-15T08:25-08:00",
+ "updated": "2026-12-15T13:25-08:00",
  "date": "2026-12-15",
  "date_line": "Tuesday · December 15 2026",
  "weather": {
   "high": 62,
-  "low": 39,
-  "summary": "Patchy Fog then Mostly Sunny",
-  "icon": "fog"
+  "low": 40,
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "330.74",
-  "change_pct": "-0.58%",
-  "dir": "down"
+  "price": "327.68",
+  "change_pct": "-1.50%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "327.94",
+   "change_pct": "+0.08%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -79,37 +86,37 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister",
-   "href": "https://www.nytimes.com/2026/12/15/world/middleeast/israel-eisenkot-prime-minister.html",
+   "title": "Another U.S. Agent Charged in Minneapolis Fought Extradition From Texas",
+   "href": "https://www.nytimes.com/2026/12/15/us/christian-castro-agent-minneapolis-extradition-texas.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Rescuers in India race to reach dozens trapped underground after mine blast",
-   "href": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
+   "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
+   "href": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
    "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister",
-   "href": "https://www.nytimes.com/2026/12/15/world/middleeast/israel-eisenkot-prime-minister.html",
+   "title": "Another U.S. Agent Charged in Minneapolis Fought Extradition From Texas",
+   "href": "https://www.nytimes.com/2026/12/15/us/christian-castro-agent-minneapolis-extradition-texas.html",
    "source": "NYT"
   },
   {
-   "title": "Rescuers in India race to reach dozens trapped underground after mine blast",
-   "href": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
+   "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
+   "href": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
    "source": "NPR"
   },
   {
-   "title": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row",
-   "href": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
+   "title": "No 10 launches inquiry after leak of UK ambassador's Trump memo",
+   "href": "https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Putin Joined the G20 by Video. Then His Phantom Haunted the Summit.",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/putin-g20-summit-video.html",
+   "title": "With Each Pro-Russia Move by Trump, Ukrainians’ Faith in Talks Evaporates",
+   "href": "https://www.nytimes.com/2026/12/15/world/europe/ukraine-g20-russia-christmas-ceasefire.html",
    "source": "NYT"
   }
  ],
