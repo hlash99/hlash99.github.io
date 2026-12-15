@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-14T19:25-08:00",
- "date": "2026-12-14",
- "date_line": "Monday · December 14 2026",
+ "updated": "2026-12-15T03:30-08:00",
+ "date": "2026-12-15",
+ "date_line": "Tuesday · December 15 2026",
  "weather": {
   "high": 62,
   "low": 44,
@@ -15,10 +15,10 @@
   "dir": "down",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "333.03",
-   "change_pct": "+0.11%",
-   "dir": "up"
+   "label": "Pre-market",
+   "price": "331.55",
+   "change_pct": "-0.34%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -44,7 +44,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$50,000 bid, ends Dec 19",
+   "price": "$55,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -52,7 +52,7 @@
    "vin": "1G1YF3D32R5603290",
    "flags": [],
    "title": "Title not stated",
-   "flag": "New, History unconfirmed"
+   "flag": "History unconfirmed"
   }
  ],
  "items": [
@@ -80,44 +80,43 @@
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
-   "stat": "$50k bid",
+   "stat": "$55k bid",
    "alert": true
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Putin Joined the G20 by Video. Then His Phantom Haunted the Summit.",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/putin-g20-summit-video.html",
-   "source": "NYT",
-   "stat": "20"
+   "title": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister",
+   "href": "https://www.nytimes.com/2026/12/15/world/middleeast/israel-eisenkot-prime-minister.html",
+   "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
+   "href": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
    "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Putin Joined the G20 by Video. Then His Phantom Haunted the Summit.",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/putin-g20-summit-video.html",
+   "title": "How Gadi Eisenkot Navigated Intrigue and Deception to Become Israel’s Prime Minister",
+   "href": "https://www.nytimes.com/2026/12/15/world/middleeast/israel-eisenkot-prime-minister.html",
    "source": "NYT"
   },
   {
-   "title": "Supreme Court leaves in place laws requiring Ten Commandments in public schools",
-   "href": "https://www.npr.org/2026/12/14/nx-s1-6078503/supreme-court-texas-ten-commandments",
+   "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
+   "href": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
    "source": "NPR"
   },
   {
-   "title": "'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time",
-   "href": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o?at_medium=RSS&at_campaign=rss",
+   "title": "Millions of drivers face possible payment delays after car finance compensation scheme axed",
+   "href": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "As G20 Opens, Rubio and Vance Offer a Preview of a Possible 2028 Rivalry",
-   "href": "https://www.nytimes.com/2026/12/14/us/politics/rubio-vance-trump-g20-summit.html",
+   "title": "Putin Joined the G20 by Video. Then His Phantom Haunted the Summit.",
+   "href": "https://www.nytimes.com/2026/12/14/us/politics/putin-g20-summit-video.html",
    "source": "NYT"
   }
  ],
@@ -125,7 +124,7 @@
   "car:1G1YF3D32R5603290": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$50k bid",
+   "stat": "$55k bid",
    "source": "BaT",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -189,7 +188,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "papers"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
