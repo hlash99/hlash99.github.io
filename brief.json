@@ -1,20 +1,42 @@
 {
- "updated": "2026-12-14T13:25-08:00",
+ "updated": "2026-12-14T19:25-08:00",
  "date": "2026-12-14",
  "date_line": "Monday · December 14 2026",
  "weather": {
   "high": 63,
-  "low": 43,
+  "low": 44,
   "icon": "sun",
   "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "337.04",
-  "change_pct": "-0.48%",
-  "dir": "down"
+  "price": "332.67",
+  "change_pct": "-1.77%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "332.62",
+   "change_pct": "-0.02%",
+   "dir": "down"
+  }
  },
  "cars": [
+  {
+   "group": "Acura NSX-T"
+  },
+  {
+   "car": "1999 NSX-T 6-speed",
+   "color": "— / —",
+   "miles": "—",
+   "price": "$55,000 bid, ends Dec 21",
+   "title": "Title not stated",
+   "seller": "BaT auction",
+   "location": "—",
+   "flag": "Miles and history unconfirmed",
+   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
+   "source": "BaT"
+  },
   {
    "group": "Chevrolet Corvette Z06"
   },
