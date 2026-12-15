@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-15T03:30-08:00",
+ "updated": "2026-12-15T07:19-08:00",
  "date": "2026-12-15",
  "date_line": "Tuesday · December 15 2026",
  "weather": {
   "high": 62,
-  "low": 44,
-  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "low": 39,
+  "summary": "Patchy Fog then Mostly Sunny",
   "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "332.67",
-  "change_pct": "-1.77%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "Pre-market",
-   "price": "331.55",
-   "change_pct": "-0.34%",
-   "dir": "down"
-  }
+  "price": "330.00",
+  "change_pct": "-0.80%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -91,10 +84,10 @@
    "source": "NYT"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
-   "href": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Rescuers in India race to reach dozens trapped underground after mine blast",
+   "href": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
    "source": "NPR"
   }
  ],
@@ -105,13 +98,13 @@
    "source": "NYT"
   },
   {
-   "title": "Nvidia partner Super Micro steps up lobbying amid chip smuggling scrutiny",
-   "href": "https://www.npr.org/2026/12/15/nx-s1-6078557/nvidia-partner-super-micro-steps-up-lobbying-amid-chip-smuggling-scrutiny",
+   "title": "Rescuers in India race to reach dozens trapped underground after mine blast",
+   "href": "https://www.npr.org/2026/12/15/g-s1-159266/rescuers-in-india-race-to-reach-dozens-trapped-underground-after-mine-blast",
    "source": "NPR"
   },
   {
-   "title": "Millions of drivers face possible payment delays after car finance compensation scheme axed",
-   "href": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
+   "title": "Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row",
+   "href": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
@@ -189,7 +182,7 @@
  ],
  "parcels": [],
  "stale": [
-  "papers"
+  "corvetteforum"
  ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
