@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-15T19:26-08:00",
+ "updated": "2026-12-15T22:59-08:00",
  "date": "2026-12-15",
  "date_line": "Tuesday · December 15 2026",
  "weather": {
-  "high": 61,
+  "high": 62,
   "low": 40,
   "summary": "Tomorrow · Patchy Fog then Mostly ",
   "icon": "fog"
@@ -29,7 +29,7 @@
    "car": "1999 Acura NSX-T 6-Speed",
    "color": "—",
    "miles": "—",
-   "price": "$55,000 bid, ends Dec 21",
+   "price": "$55,500 bid, ends Dec 21",
    "seller": "BaT auction",
    "location": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
@@ -62,7 +62,7 @@
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
-   "stat": "$55k bid",
+   "stat": "$56k bid",
    "alert": true
   },
   {
@@ -94,9 +94,10 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
-   "href": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
-   "source": "NPR"
+   "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+   "source": "NPR",
+   "stat": "500"
   }
  ],
  "news": [
@@ -106,13 +107,13 @@
    "source": "NYT"
   },
   {
-   "title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
-   "href": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
+   "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
    "source": "NPR"
   },
   {
-   "title": "West Ham co-owner David Sullivan faces new sexual misconduct claims from 12 women",
-   "href": "https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: Burnham on importance of BBC in 'an era of misinformation'",
+   "href": "https://www.bbc.co.uk/news/videos/ck879z5r53jeo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
@@ -134,7 +135,7 @@
   "car:https://bringatrailer.com/listing/1999-acura-nsx-t-14/": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$55k bid",
+   "stat": "$56k bid",
    "source": "BaT",
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
