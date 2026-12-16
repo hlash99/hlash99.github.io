@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-15T22:59-08:00",
- "date": "2026-12-15",
- "date_line": "Tuesday · December 15 2026",
+ "updated": "2026-12-16T07:18-08:00",
+ "date": "2026-12-16",
+ "date_line": "Wednesday · December 16 2026",
  "weather": {
   "high": 62,
-  "low": 40,
-  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "low": 41,
+  "summary": "Patchy Fog then Mostly Sunny",
   "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "327.68",
-  "change_pct": "-1.50%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "327.40",
-   "change_pct": "-0.09%",
-   "dir": "down"
-  }
+  "price": "326.19",
+  "change_pct": "-0.46%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -75,63 +68,51 @@
    "alert": true
   },
   {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
-   "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
-   "source": "BaT",
-   "stat": "$65k bid",
-   "alert": true
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Supreme Court Will Hear Appeal of $83 Million E. Jean Carroll Payment",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/supreme-court-e-jean-carroll-trump.html",
+   "source": "NYT",
+   "stat": "$83 Million"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump Brings the G20 Into His World, on His Terms, and With His Brand",
-   "href": "https://www.nytimes.com/2026/12/15/us/politics/trump-g20-host-properties.html",
-   "source": "NYT",
-   "stat": "20"
+   "title": "Greetings from India's Himalayan village dotted with 'ghost houses'",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6079928/india-ghost-houses",
+   "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
-   "source": "NPR",
-   "stat": "500"
+   "title": "How will the BBC licence fee change?",
+   "href": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "Trump Brings the G20 Into His World, on His Terms, and With His Brand",
-   "href": "https://www.nytimes.com/2026/12/15/us/politics/trump-g20-host-properties.html",
+   "title": "Supreme Court Will Hear Appeal of $83 Million E. Jean Carroll Payment",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/supreme-court-e-jean-carroll-trump.html",
    "source": "NYT"
   },
   {
-   "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+   "title": "Greetings from India's Himalayan village dotted with 'ghost houses'",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6079928/india-ghost-houses",
    "source": "NPR"
   },
   {
-   "title": "Watch: Burnham on importance of BBC in 'an era of misinformation'",
-   "href": "https://www.bbc.co.uk/news/videos/ck879z5r53jeo?at_medium=RSS&at_campaign=rss",
+   "title": "How will the BBC licence fee change?",
+   "href": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Tech Titans, Billionaires and Shakira: Miami Embraces Its G20 Spotlight",
-   "href": "https://www.nytimes.com/2026/12/15/us/miami-billionaires-celebrities-g20.html",
+   "title": "The Nvidia Scandal and A.I. Are Disrupting Trump’s Détente With China",
+   "href": "https://www.nytimes.com/2026/12/15/us/politics/trump-xi-china-detente-artificial-intelligence.html",
    "source": "NYT"
   }
  ],
  "alerts": {
-  "car:1G1YF3D32R5603290": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$65k bid",
-   "source": "BaT",
-   "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
-   "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
-   "date": "2026-12-12"
-  },
   "car:https://bringatrailer.com/listing/1999-acura-nsx-t-14/": {
    "kind": "car",
    "label": "New listing",
