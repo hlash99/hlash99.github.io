@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-15T19:25-08:00",
- "date": "2026-12-15",
- "date_line": "Tuesday · December 15 2026",
+ "updated": "2026-12-16T07:18-08:00",
+ "date": "2026-12-16",
+ "date_line": "Wednesday · December 16 2026",
  "weather": {
   "high": 62,
-  "low": 39,
+  "low": 41,
   "icon": "fog",
   "summary": "Fog, then sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "327.68",
-  "change_pct": "-1.50%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "327.94",
-   "change_pct": "+0.08%",
-   "dir": "up"
-  }
+  "price": "326.82",
+  "change_pct": "-0.26%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -29,7 +22,7 @@
    "car": "1999 NSX-T 6-speed, modified",
    "color": "Formula Red / Onyx",
    "miles": "59k",
-   "price": "$55,000 bid, ends Dec 21",
+   "price": "$55,500 bid, ends Dec 21",
    "title": "Clean (New York)",
    "seller": "BaT auction (Local Partner)",
    "location": "New Jersey",
@@ -45,7 +38,7 @@
    "car": "2024 Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat / Jet Black",
    "miles": "8k",
-   "price": "$55,000 bid, ends Dec 19",
+   "price": "$65,000 bid, ends Dec 19",
    "title": "Clean (Carfax)",
    "seller": "BaT auction (Beesley Motorcars)",
    "location": "Baton Rouge, LA",
