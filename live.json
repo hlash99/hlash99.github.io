@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-16T07:18-08:00",
+ "updated": "2026-12-16T14:13-08:00",
  "date": "2026-12-16",
  "date_line": "Wednesday · December 16 2026",
  "weather": {
   "high": 62,
-  "low": 41,
-  "summary": "Patchy Fog then Mostly Sunny",
-  "icon": "fog"
+  "low": 42,
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "326.19",
-  "change_pct": "-0.46%",
-  "dir": "down"
+  "price": "326.57",
+  "change_pct": "-0.34%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "327.00",
+   "change_pct": "+0.13%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -22,7 +29,7 @@
    "car": "1999 Acura NSX-T 6-Speed",
    "color": "—",
    "miles": "—",
-   "price": "$55,500 bid, ends Dec 21",
+   "price": "$66,666 bid, ends Dec 21",
    "seller": "BaT auction",
    "location": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
@@ -37,7 +44,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$65,000 bid, ends Dec 19",
+   "price": "$85,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -55,7 +62,7 @@
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
-   "stat": "$56k bid",
+   "stat": "$67k bid",
    "alert": true
   },
   {
@@ -68,47 +75,47 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Supreme Court Will Hear Appeal of $83 Million E. Jean Carroll Payment",
-   "href": "https://www.nytimes.com/2026/12/16/us/politics/supreme-court-e-jean-carroll-trump.html",
-   "source": "NYT",
-   "stat": "$83 Million"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Toxic Gases and Diesel Leaks: Under Trump, Polluters Are Going Unpunished",
+   "href": "https://www.nytimes.com/2026/12/16/climate/trump-environmental-enforcement-pollution.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Google says it will let schools turn off its AI features following a $1B settlement",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
+   "source": "NPR",
+   "stat": "$1"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Greetings from India's Himalayan village dotted with 'ghost houses'",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6079928/india-ghost-houses",
-   "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "How will the BBC licence fee change?",
-   "href": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
+   "title": "New BBC licence fee plan for every household set out by culture secretary",
+   "href": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "Supreme Court Will Hear Appeal of $83 Million E. Jean Carroll Payment",
-   "href": "https://www.nytimes.com/2026/12/16/us/politics/supreme-court-e-jean-carroll-trump.html",
+   "title": "Toxic Gases and Diesel Leaks: Under Trump, Polluters Are Going Unpunished",
+   "href": "https://www.nytimes.com/2026/12/16/climate/trump-environmental-enforcement-pollution.html",
    "source": "NYT"
   },
   {
-   "title": "Greetings from India's Himalayan village dotted with 'ghost houses'",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6079928/india-ghost-houses",
+   "title": "Google says it will let schools turn off its AI features following a $1B settlement",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
    "source": "NPR"
   },
   {
-   "title": "How will the BBC licence fee change?",
-   "href": "https://www.bbc.co.uk/news/articles/cz9k27yy839o?at_medium=RSS&at_campaign=rss",
+   "title": "New BBC licence fee plan for every household set out by culture secretary",
+   "href": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "The Nvidia Scandal and A.I. Are Disrupting Trump’s Détente With China",
-   "href": "https://www.nytimes.com/2026/12/15/us/politics/trump-xi-china-detente-artificial-intelligence.html",
+   "title": "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/lutnick-republicans-senate.html",
    "source": "NYT"
   }
  ],
@@ -116,7 +123,7 @@
   "car:https://bringatrailer.com/listing/1999-acura-nsx-t-14/": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$56k bid",
+   "stat": "$67k bid",
    "source": "BaT",
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
