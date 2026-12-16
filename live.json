@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-15T13:25-08:00",
+ "updated": "2026-12-15T19:26-08:00",
  "date": "2026-12-15",
  "date_line": "Tuesday · December 15 2026",
  "weather": {
-  "high": 62,
+  "high": 61,
   "low": 40,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "327.94",
-   "change_pct": "+0.08%",
-   "dir": "up"
+   "price": "327.40",
+   "change_pct": "-0.09%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -44,7 +44,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$55,000 bid, ends Dec 19",
+   "price": "$65,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -80,43 +80,44 @@
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
    "source": "BaT",
-   "stat": "$55k bid",
+   "stat": "$65k bid",
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Another U.S. Agent Charged in Minneapolis Fought Extradition From Texas",
-   "href": "https://www.nytimes.com/2026/12/15/us/christian-castro-agent-minneapolis-extradition-texas.html",
-   "source": "NYT"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Brings the G20 Into His World, on His Terms, and With His Brand",
+   "href": "https://www.nytimes.com/2026/12/15/us/politics/trump-g20-host-properties.html",
+   "source": "NYT",
+   "stat": "20"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
-   "href": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
+   "title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
+   "href": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
    "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Another U.S. Agent Charged in Minneapolis Fought Extradition From Texas",
-   "href": "https://www.nytimes.com/2026/12/15/us/christian-castro-agent-minneapolis-extradition-texas.html",
+   "title": "Trump Brings the G20 Into His World, on His Terms, and With His Brand",
+   "href": "https://www.nytimes.com/2026/12/15/us/politics/trump-g20-host-properties.html",
    "source": "NYT"
   },
   {
-   "title": "Saddam Hussein's interrogator reveals intimate details about the fallen dictator",
-   "href": "https://www.npr.org/2026/12/15/nx-s1-6078298/saddam-hussein-iterrogation-george-piro",
+   "title": "Supreme Court denies Washington teen's request to ban trans athletes in school sports",
+   "href": "https://www.npr.org/2026/12/15/nx-s1-6001818/supreme-court-transgender-sports-wrestling-washington-state",
    "source": "NPR"
   },
   {
-   "title": "No 10 launches inquiry after leak of UK ambassador's Trump memo",
-   "href": "https://www.bbc.co.uk/news/articles/cmwy943w1dryo?at_medium=RSS&at_campaign=rss",
+   "title": "West Ham co-owner David Sullivan faces new sexual misconduct claims from 12 women",
+   "href": "https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "With Each Pro-Russia Move by Trump, Ukrainians’ Faith in Talks Evaporates",
-   "href": "https://www.nytimes.com/2026/12/15/world/europe/ukraine-g20-russia-christmas-ceasefire.html",
+   "title": "Tech Titans, Billionaires and Shakira: Miami Embraces Its G20 Spotlight",
+   "href": "https://www.nytimes.com/2026/12/15/us/miami-billionaires-celebrities-g20.html",
    "source": "NYT"
   }
  ],
@@ -124,7 +125,7 @@
   "car:1G1YF3D32R5603290": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$55k bid",
+   "stat": "$65k bid",
    "source": "BaT",
    "title": "New listing: 2024 Corvette Z06 3LZ convertible, 8k mi, Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
