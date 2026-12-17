@@ -235,6 +235,8 @@
     const cks = [];               // {el, badge, p, q, x, y, tx, ty, z}
     let stacks = {};
     let lastTargets = null, lastArrows = null, lastSel = null, lastSources = null;
+    let view = null;              // 3D renderer (board3d.js); null = the plain 2D board
+    const wake = () => { if (view) view.invalidate(); };
 
     for (let p = 0; p < 2; p++) for (let i = 0; i < 15; i++) {
       const el = h('div', 'ck p' + p, '<div class="disc"></div><div class="badge"></div>');
@@ -252,19 +254,29 @@
       const top = fy, bot = H - fy, innerH = bot - top;
       const d = Math.floor(Math.min(u * 0.9, innerH / 11.4));
       const barL = fx + 6 * u, barW = u * BARU, trayL = fx + 12 * u + barW + div, trayW = u * TRAYU;
-      g = { W, H, fx, fy, div, u, top, bot, innerH, d, ds: Math.round(d * 0.92), barL, barW, trayL, trayW, x0: fx,
+      g = { W, H, fx, fy, div, u, top, bot, innerH, d, ds: Math.round(view ? Math.max(d * 0.66, Math.min(d * 0.9, 20)) : d * 0.92), qs: Math.round(d * (view ? 0.84 : 0.92)), barL, barW, trayL, trayW, x0: fx,
         cy: (top + bot) / 2, bx: barL + barW / 2, tx: trayL + trayW / 2,
         pointH: Math.min(innerH * 0.435, d * 5.6), cxL: fx + 3 * u, cxR: barL + barW + 3 * u,
         th: Math.max(3, Math.min(d * 0.27, (innerH / 2 - d * 0.4) / 15 - 1)) };
       root.style.setProperty('--d', g.d + 'px'); root.style.setProperty('--u', u.toFixed(2) + 'px');
-      root.style.setProperty('--th', g.th.toFixed(2) + 'px'); root.style.setProperty('--ds', g.ds + 'px');
+      root.style.setProperty('--th', g.th.toFixed(2) + 'px'); root.style.setProperty('--ds', g.ds + 'px'); root.style.setProperty('--qs', g.qs + 'px');
     }
     const colOf = idx => (idx <= 11 ? 11 - idx : idx - 12);
     const colLeft = col => (col < 6 ? g.x0 + col * g.u : g.barL + g.barW + (col - 6) * g.u);
     const colX = col => colLeft(col) + g.u / 2;
 
+    /** 3D board: pieces can't overlap, so a sixth checker goes on top of the first five, like on a real board */
+    function layer(key, k) {
+      if (key[0] === 'b') return [k / 3 | 0, k % 3 + (k / 3 | 0) % 2 * 0.5];
+      return k < 5 ? [0, k] : k < 9 ? [1, k - 4.5] : k < 14 ? [2, k - 9] : [3, k - 13.5];
+    }
     function slot(key, k, n) {
       const d = g.d, pad = Math.max(1.5, d * 0.05);
+      if (view && key[0] === 'p') {
+        const idx = +key.slice(1), y = pad + d / 2 + layer(key, k)[1] * d;
+        return [colX(colOf(idx)), idx >= 12 ? g.top + y : g.bot - y];
+      }
+      if (view && key[0] === 'b') { const y = d * (1.15 + layer(key, k)[1] * 1.01); return [g.bx, key === 'bar0' ? g.cy - y : g.cy + y]; }
       if (key[0] === 'p') {
         const idx = +key.slice(1), sp = n <= 5 ? d : (d * 4) / (n - 1);
         return [colX(colOf(idx)), idx >= 12 ? g.top + pad + d / 2 + k * sp : g.bot - pad - d / 2 - k * sp];
@@ -279,6 +291,12 @@
 
     // ---------- art ----------
     function drawArt() {
+      if (view) {
+        const box = '0 0 ' + g.W.toFixed(1) + ' ' + g.H.toFixed(1);
+        art.innerHTML = ''; hl.setAttribute('viewBox', box); arrows.setAttribute('viewBox', box);
+        root.style.borderRadius = (g.u * (theme.frame.round || 0.42)).toFixed(1) + 'px';
+        view.layout(g, theme, showNumbers); return;
+      }
       const t = theme, fr = t.frame, { W, H, fx, fy, u, top, bot, barL, barW, trayL, trayW, x0, pointH } = g;
       const r = u * (fr.round || 0.42);
       const P = n => n.toFixed(1);
@@ -395,9 +413,19 @@
     }
 
     // ---------- checker motion ----------
-    function place(c) { c.el.style.transform = T(c.x - g.d / 2, c.y - g.d / 2); }
+    function placeEl(c) { const s = view ? view.shift(c) : null; c.el.style.transform = s ? T(s[0] - g.d / 2, s[1] - g.d / 2) : T(c.x - g.d / 2, c.y - g.d / 2); }
+    function place(c) { placeEl(c); wake(); }
+    const settle3 = c => { c.z3 = c.bz; c.st = c.off3 ? 1 : 0; c.tx3 = c.ty3 = 0; };
+    const thud = v => { if (window.BGSound) { try { window.BGSound.play('piece', v); } catch (e) { /* ignore */ } } };
     function fly(c, x, y, o) {
       o = o || {};
+      if (view && !o.snap && !noMotion() && (Math.hypot(x - c.x, y - c.y) >= 0.5 || Math.abs((c.z3 || 0) - c.bz) > 0.5)) {
+        c.el.style.zIndex = 600 + (o.zBoost || 0);
+        if (!o.flat) c.el.classList.add('fly');
+        const onLand = v => { if (o.sound === 'hit') snd('hit'); else if (o.sound || o.recoil) thud(v); c.el.classList.remove('fly'); if (o.onLand) o.onLand(); };
+        return view.fly(c, x, y, { flat: o.flat, recoil: o.recoil, onLand }).then(() => { c.el.classList.remove('fly'); c.el.style.zIndex = c.z; });
+      }
+      if (view) settle3(c);
       const x0 = c.x, y0 = c.y, d = g.d;
       c.x = x; c.y = y;
       const dist = Math.hypot(x - x0, y - y0);
@@ -438,6 +466,7 @@
       const st = stacks[key], n = st.length;
       const lim = key[0] === 'p' ? 5 : key[0] === 'b' ? 3 : 99;
       st.forEach((c, i) => {
+        if (view) { c.off3 = key[0] === 'o'; c.onBar = key[0] === 'b'; const h3 = view.heights; c.bz = c.off3 ? 0 : layer(key, i)[0] * h3.thick + (c.onBar ? h3.bar : 0); c.floor = c.bz; }
         c.z = 10 + i; if (!c.el.classList.contains('fly')) c.el.style.zIndex = c.z;
         c.badge.textContent = (i === n - 1 && n > lim) ? n : '';
         c.el.classList.toggle('off', key[0] === 'o');
@@ -458,6 +487,8 @@
         else if (Math.abs(c.tx - x) > 0.5 || Math.abs(c.ty - y) > 0.5) enqueue(c, x, y, { flat: true, dur: 150 });
       });
       decorate(key);
+      if (snap && view) st.forEach(c => { if (c !== skip) settle3(c); });
+      wake();
     }
     function emptyStacks() {
       const s = { bar0: [], bar1: [], off0: [], off1: [] };
@@ -499,14 +530,16 @@
       stacks[tk].push(c);
       const n = stacks[tk].length, [x, y] = slot(tk, n - 1, n);
       let onLand = null;
+      const fl = Math.hypot(x - c.x, y - c.y) || 1, from3 = [(x - c.x) / fl, (y - c.y) / fl];
+      if (view && !noMotion()) view.makeRoom(x, y);
       if (hitC) {
         const nb = stacks[bk].length, [hx, hy] = slot(bk, nb - 1, nb);
         let res; hitP = new Promise(r => { res = r; });
         hitC.tx = hx; hitC.ty = hy;
         onLand = () => {
           const rc = root.getBoundingClientRect();
-          FX.burst(rc.left + x, rc.top + y, 16, ['#f4d48d', '#e3b866', '#fff', '#ff8a70'], g.d * 5);
-          hitC.q = hitC.q.then(() => fly(hitC, hx, hy, { dur: 430, zBoost: 5 })).then(res);
+          if (!view) FX.burst(rc.left + x, rc.top + y, 16, ['#f4d48d', '#e3b866', '#fff', '#ff8a70'], g.d * 5);
+          hitC.q = hitC.q.then(() => fly(hitC, hx, hy, { dur: 430, zBoost: 5, recoil: from3 })).then(res);
         };
       }
       const pr = enqueue(c, x, y, { sound: m.hit ? 'hit' : 'click', onLand, dur: o.dur, flat: o.flat });
@@ -537,6 +570,7 @@
       $$('.ring', ringLayer).forEach(e => e.remove());
       hl.innerHTML = '';
       lastTargets = lastSel = lastSources = null;
+      wake();
     }
     function markSources(locs) {
       lastSources = locs;
@@ -547,6 +581,7 @@
       lastSel = loc;
       cks.forEach(c => c.el.classList.remove('sel'));
       if (loc != null) { const c = topOf(0, loc); if (c) c.el.classList.add('sel'); }
+      wake();
     }
     function showTargets(dests) {
       lastTargets = dests;
@@ -570,6 +605,11 @@
         r.style.transform = T(xy[0] - g.d / 2, xy[1] - g.d / 2);
         ringLayer.appendChild(r);
       });
+      if (view && s) {   // the canvas lies under the highlights: cut the pieces out so the glow stays on the board
+        const all = [].concat.apply([], Object.keys(stacks).filter(k => k[0] === 'p').map(k => stacks[k]));
+        s = '<defs><mask id="hlCut" maskUnits="userSpaceOnUse" x="0" y="0" width="' + P(g.W) + '" height="' + P(g.H) + '"><rect width="' + P(g.W) + '" height="' + P(g.H) + '" fill="#fff"/>' +
+          all.map(c => { const q = view.shift(c); return '<circle cx="' + P(q[0]) + '" cy="' + P(q[1]) + '" r="' + P(g.d / 2) + '" fill="#000"/>'; }).join('') + '</mask></defs><g mask="url(#hlCut)">' + s + '</g>';
+      }
       hl.innerHTML = s;
     }
     /** list: [{moves, color, player}] drawn on the CURRENT position (call before the moves are played) */
@@ -634,7 +674,11 @@
       const cx = o.side === 0 ? g.cxR : g.cxL, gap = g.ds * 1.24;
       o.x = cx + (o.i - (o.n - 1) / 2) * gap; o.y = g.cy + (o.jy || 0) * g.ds;
     }
-    function settleDie(o) { dieRest(o); o.el.style.transform = dieT(o); o.c3.style.transform = c3T(o.v); }
+    function settleDie(o) {
+      if (view && o.rest) { o.x = (o.side === 0 ? g.cxR : g.cxL) + o.rest[0] * g.u; o.y = g.cy + o.rest[1] * g.d; }
+      else dieRest(o);
+      if (view) view.restDie(o);
+      o.el.style.transform = dieT(o); o.c3.style.transform = c3T(o.v); }
     function throwDie(o, delay) {
       dieRest(o);
       const end = dieT(o);
@@ -659,13 +703,27 @@
         { duration: dur * 0.92, delay: delay || 0, easing: 'cubic-bezier(.15,.7,.25,1)', fill: 'backwards' });
       return a1.finished.catch(() => {});
     }
-    function clearDice() { dice.forEach(o => o.el.remove()); dice = []; }
+    let left4 = null;
+    function clearDice() { dice.forEach(o => o.el.remove()); dice = []; if (view) view.clearDice(); if (left4) { left4.remove(); left4 = null; } }
+    /** 3D board: a double is played with the two real dice; this small counter shows how many of the four moves are left */
+    function place4() {
+      if (!left4 || !dice.length) return;
+      const y = Math.max.apply(null, dice.map(o => o.y)) + g.ds * 0.95, x = dice.reduce((s, o) => s + o.x, 0) / dice.length;
+      left4.style.transform = T(x, Math.min(y, g.bot - 12)) + ' translate(-50%,-50%)';
+    }
+    const rest3 = o => { o.el.style.transform = dieT(o); };
+    function throw3(side, list) { return view.throwDice(side, list).then(() => list.forEach(rest3)); }
     /** Show a roll for `side`. animate=false places the dice at rest (resume). */
     function rollDice(side, vals, animate) {
       clearDice();
-      const dbl = vals[0] === vals[1], n = dbl ? 4 : 2;
+      const dbl = vals[0] === vals[1], n = dbl && !view ? 4 : 2;
       const mk = (v, i) => { const o = makeDie(side, v); o.side = side; o.i = i; o.n = n; o.jy = (Math.random() - 0.5) * 0.18; dice.push(o); return o; };
-      const a = mk(vals[0], dbl ? 1 : 0), b = mk(vals[1], dbl ? 2 : 1);
+      const a = mk(vals[0], dbl && !view ? 1 : 0), b = mk(vals[1], dbl && !view ? 2 : 1);
+      if (view) {
+        const four = () => { if (dbl && dice[0] === a) { left4 = h('div', 'left4', '<i></i><i></i><i></i><i></i>'); diceLayer.appendChild(left4); place4(); } };
+        if (!animate || noMotion()) { settleDie(a); settleDie(b); four(); return Promise.resolve(); }
+        return throw3(side, [a, b]).then(four);
+      }
       const ghosts = () => { if (dbl) { [0, 3].forEach(i => { const o = mk(vals[0], i); o.jy = 0; o.el.classList.add('ghost'); settleDie(o); }); dice.sort((p, q) => p.i - q.i); } };
       if (!animate) { settleDie(a); settleDie(b); ghosts(); return Promise.resolve(); }
       snd('dice');
@@ -676,6 +734,7 @@
       const o0 = makeDie(0, a); o0.side = 0; o0.i = 0; o0.n = 1;
       const o1 = makeDie(1, b); o1.side = 1; o1.i = 0; o1.n = 1;
       dice.push(o0, o1);
+      if (view) { if (noMotion()) { settleDie(o0); settleDie(o1); return Promise.resolve(); } return Promise.all([throw3(0, [o0]), throw3(1, [o1])]); }
       snd('dice');
       return Promise.all([throwDie(o0, 0), throwDie(o1, 90 * ANIM)]);
     }
@@ -683,6 +742,12 @@
     function gatherDice(first) {
       dice.forEach((o, i) => {
         o.side = first; o.n = 2; o.i = i; o.jy = 0;
+        if (view) {
+          const px = o.x, py = o.y; dieRest(o); const nx = o.x, ny = o.y;
+          o.rest = [(nx - (first === 0 ? g.cxR : g.cxL)) / g.u, (ny - g.cy) / g.d]; o.x = px; o.y = py;
+          if (noMotion()) settleDie(o); else view.slideDie(o, nx, ny, 0.36).then(() => rest3(o));
+          return;
+        }
         const from = dieT(o); dieRest(o); const to = dieT(o);
         o.el.style.transform = to;
         if (!noMotion()) o.el.animate([{ transform: from }, { transform: to }], { duration: 420 * ANIM, easing: 'cubic-bezier(.3,.9,.3,1)' });
@@ -693,16 +758,24 @@
     function markDice(vals, prefix, done, playable) {
       if (!dice.length || !vals) return;
       const left = BG.remainingDice(vals, prefix || []);
+      if (view) setTimeout(wake, 0);
+      if (view && vals[0] === vals[1]) {
+        const used = done ? 4 : 4 - left.length, lim = playable == null ? 4 : playable;
+        dice.forEach((o, i) => { o.el.classList.toggle('used', used >= (i + 1) * 2 || lim <= i * 2); });
+        if (left4) Array.from(left4.children).forEach((e, i) => { e.className = i >= lim ? 'dead' : i < used ? 'used' : ''; });
+        return;
+      }
       if (vals[0] === vals[1]) {
         const used = 4 - left.length;
         dice.forEach((o, i) => { const dead = playable != null && i >= playable; o.el.classList.toggle('dead', dead); o.el.classList.toggle('used', !dead && (done || i < used)); });
       }
       else { const l = left.slice(); dice.forEach(o => { const k = l.indexOf(o.v); if (k >= 0) { l.splice(k, 1); o.el.classList.toggle('used', !!done); } else o.el.classList.add('used'); }); }
     }
-    const dimDice = () => dice.forEach(o => o.el.classList.add('used'));
+    const dimDice = () => { dice.forEach(o => o.el.classList.add('used')); if (left4) Array.from(left4.children).forEach(e => { e.className = 'used'; }); wake(); };
     function diceHit(clientX, clientY) {
       const [x, y] = localXY(clientX, clientY);
-      return dice.some(o => Math.abs(x - o.x) < g.ds * 0.8 && Math.abs(y - o.y) < g.ds * 0.8);
+      const r = Math.max(g.ds * 0.8, 18);
+      return dice.some(o => Math.abs(x - o.x) < r && Math.abs(y - o.y) < r);
     }
 
     // ---------- doubling cube ----------
@@ -714,7 +787,7 @@
     CUBE_FACES.forEach(f => { const e = h('div', 'f' + (f[0] >= 16 ? ' sm' : ''), String(f[0])); e.dataset.rx = f[1]; e.dataset.ry = f[2]; cubeEl.lastChild.appendChild(e); });
     const cube = { v: 1, owner: -1, offerTo: -1, spin: 0, hidden: false, dead: false };
     function layoutCube(noAnim) {
-      const hs = g.ds / 2;
+      const hs = g.qs / 2;
       $$('.f', cubeEl).forEach(e => { e.style.transform = 'rotateX(' + e.dataset.rx + 'deg) rotateY(' + e.dataset.ry + 'deg) translateZ(' + hs + 'px)'; });
       let x = g.bx, y = g.cy, sc = 1;
       if (cube.offerTo >= 0) { x = cube.offerTo === 0 ? g.cxR : g.cxL; sc = 1.35; }
@@ -722,6 +795,7 @@
       else if (cube.owner === 1) y = g.top + hs + 3;
       const shown = cube.offerTo >= 0 ? cube.v * 2 : cube.v;
       const rot = CUBE_SHOW[Math.min(shown, 64)] || [0, 0];
+      if (view) view.setCube({ x, y, scale: sc, value: shown === 1 ? 64 : Math.min(shown, 64), hidden: cube.hidden, dead: cube.dead, field: cube.offerTo >= 0 }, noAnim);
       if (noAnim) { cubeEl.style.transition = 'none'; cubeEl.lastChild.style.transition = 'none'; }
       cubeEl.style.transform = T(x - hs, y - hs) + ' scale(' + sc + ')';
       cubeEl.lastChild.style.transform = 'translateZ(' + (-hs) + 'px) rotateX(' + (rot[0] + cube.spin * 360) + 'deg) rotateY(' + rot[1] + 'deg)';
@@ -730,7 +804,7 @@
       cubeEl.classList.toggle('dead', cube.dead);
       cubeTag.hidden = !cube.dead || cube.hidden;
       cubeTag.textContent = cube.tag || '';
-      cubeTag.style.transform = 'translate(' + g.bx + 'px,' + (g.cy + g.ds * 0.5 + 9) + 'px) translate(-50%,-50%)';
+      cubeTag.style.transform = 'translate(' + g.bx + 'px,' + (g.cy + g.qs * 0.5 + 9) + 'px) translate(-50%,-50%)';
       if (noAnim) { void cubeEl.offsetWidth; cubeEl.style.transition = ''; cubeEl.lastChild.style.transition = ''; }
     }
     function setCube(v, owner, o) {
@@ -775,10 +849,29 @@
       computeGeo(W, H);
       drawArt();
       for (const k in stacks) restack(k, null, true);
-      dice.forEach(settleDie);
+      dice.forEach(settleDie); place4();
       layoutCube(true);
       if (lastTargets) showTargets(lastTargets);
       if (lastArrows) showArrows(lastArrows);
+    }
+    /** switch between the 3D and the plain board; the position, dice and cube carry over */
+    let lost3 = false;            // graphics memory can run out for a moment: try 3D once more, then stay with the plain board
+    function set3D(on) {
+      if (!!view === !!on) return !!view;
+      if (on) {
+        try {
+          view = window.BG3D.create(root, cks, { speed: () => ANIM || 1, place: placeEl, sound: snd,
+            impact: (k, v) => { if (window.BGSound) window.BGSound.play('die', v, k); }, onLost: () => { set3D(false); if (!lost3) { lost3 = true; setTimeout(() => idle().then(() => { if (S.settings.board3d && !view) set3D(true); }), 4000); } } });
+        } catch (e) { console.warn('[bg] 3D board unavailable, staying with the plain one:', e && e.message); view = null; $$('canvas.gl', root).forEach(x => x.remove()); return false; }
+      } else { const v = view; view = null; v.destroy(); }
+      root.classList.toggle('is3d', !!view);
+      dice.forEach(o => { o.d3 = null; });
+      computeGeo(g.W, g.H); drawArt();
+      for (const k in stacks) restack(k, null, true);
+      dice.forEach(settleDie); place4(); layoutCube(true);
+      if (lastTargets) showTargets(lastTargets);
+      if (lastArrows) showArrows(lastArrows);
+      return !!view;
     }
     stacks = emptyStacks();
     resize();
@@ -793,7 +886,8 @@
       rollDice, rollOpening, gatherDice, markDice, dimDice, clearDice, diceHit,
       setCube, offerCube, callout, toast, resize, barXFor,
       setNumbers(on) { showNumbers = !!on; if (g) drawArt(); },
-      setTheme, note,
+      setTheme, note, set3D, wake,
+      get view() { return view; },
       get theme() { return theme; },
       get geo() { return g; },
       get stacks() { return stacks; },
@@ -804,7 +898,7 @@
   // STATE, SETTINGS, AI / COACH ACCESS
   // =====================================================================================
   const DEFAULTS = { level: 'intermediate', mode: 'single', jacoby: true, tutor: true, pips: true, meter: true, autoRoll: false,
-    speed: 'normal', autoForced: false, autoBearoff: false, numbers: true, pipTrainer: false, verdicts: true, boardDesign: 'rotate' };
+    speed: 'normal', autoForced: false, autoBearoff: false, numbers: true, pipTrainer: false, verdicts: true, boardDesign: 'rotate', board3d: true };
   const S = {
     settings: Object.assign({}, DEFAULTS, LS.get('settings', {})),
     game: null, rec: null, sess: null, phase: 'home', startPos: null, prefix: [], meta: {},
@@ -869,6 +963,19 @@
     return out.map(o => o.t + (o.n > 1 ? '(' + o.n + ')' : '')).join(' ');
   }
 
+  /** the 3D board is a separate file: the plain board shows at once and is swapped when it is ready */
+  let load3 = null;
+  function load3D(on) {
+    if (!on) { if (Board.view) Board.set3D(false); return; }
+    if (Board.view) return;
+    if (window.BG3D) { Board.set3D(true); return; }
+    if (load3) return;
+    const self = document.querySelector('script[src*="ui.js"]'), v = self ? (self.getAttribute('src').split('?')[1] || '') : '';
+    load3 = document.createElement('script'); load3.src = 'board3d.js' + (v ? '?' + v : ''); load3.async = true;
+    load3.onload = () => Board.idle().then(() => { if (S.settings.board3d && !Board.view && window.BG3D) Board.set3D(true); });
+    load3.onerror = () => { load3.remove(); load3 = null; };
+    document.head.appendChild(load3);
+  }
   function applySettings() {
     const st = S.settings;
     document.body.classList.toggle('no-pips', !st.pips);
@@ -877,6 +984,7 @@
     ANIM = sp === 'instant' ? 0 : sp === 'fast' ? 0.5 : sp === 'turbo' ? 0 : 1;
     PACE = sp === 'instant' ? 0.3 : sp === 'fast' ? 0.55 : sp === 'turbo' ? 0.02 : 1;
     Board.setNumbers(st.numbers);
+    load3D(st.board3d);
     LS.set('settings', st);
     paintSound();
   }
@@ -1730,6 +1838,7 @@
     autoRoll: ['Auto-roll', 'When there is no cube decision'],
     sound: ['Sound', 'Quiet dice and checker clicks'],
     jacoby: ['Jacoby rule', 'Money play: gammons count only after a double'],
+    board3d: ['Realistic 3D board', 'Lifelike materials, light and dice physics; turn off for the simple board'],
     numbers: ['Point numbers', '1–24 along the board edge'],
     verdicts: ['Move verdicts', 'Grade each play after you confirm'],
     autoForced: ['Auto-play forced moves', 'When only one play is legal'],
@@ -1801,7 +1910,7 @@
       '<div class="lbl">Opponent</div><div class="levels">' + lv.map((l, i) => '<button type="button" class="level' + (l.id === st.level ? ' on' : '') + '" data-lv="' + esc(l.id) + '"><b>' + esc(l.name) + '</b><span class="dots">' + lv.map((_, j) => '<i class="' + (j <= i ? 'on' : '') + '"></i>').join('') + '</span></button>').join('') + '</div><div class="blurb" id="lvBlurb"></div>' +
       '<div class="lbl">Game</div><div class="seg" id="modeSeg">' + MODES.map(m => '<button type="button" data-v="' + m[0] + '" class="' + (st.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>').join('') + '</div>' +
       '<div class="lbl">Options</div><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'jacoby'].map(togHTML).join('') + '</div>' +
-      '<details class="more"><summary>More settings</summary><div class="toggles" style="margin-top:6px">' + ['verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + '</details>' + designHTML() +
+      '<details class="more"><summary>More settings</summary><div class="toggles" style="margin-top:6px">' + ['board3d', 'verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + '</details>' + designHTML() +
       '<div class="home-actions">' +
       (saved ? '<button type="button" class="btn primary wide" id="hResume">' + savedLbl + '</button>' : '') +
       '<button type="button" class="btn wide' + (saved ? '' : ' primary') + '" id="hPlay">' + (saved ? 'Start a new game' : 'Play') + '</button>' +
@@ -1845,7 +1954,7 @@
   function openMenu() {
     const inGame = S.game && !S.drill && S.phase !== 'home' && S.phase !== 'over';
     const c = coach();
-    modal({ title: 'Menu', html: '<div class="menu-list" id="mList"></div><h4>Settings</h4><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + designHTML(), wide: true,
+    modal({ title: 'Menu', html: '<div class="menu-list" id="mList"></div><h4>Settings</h4><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'board3d', 'verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + designHTML(), wide: true,
       onMount(m, close) {
         const add = (label, fn, cls, dis) => { const b = h('button', 'btn ' + (cls || ''), label); b.type = 'button'; b.disabled = !!dis; b.onclick = () => { close(null); fn(); }; $('#mList', m).appendChild(b); };
         add('Resign…', resign, 'danger', !inGame);
@@ -2114,6 +2223,7 @@
         return S.auto;
       },
       speed(s) { S.speedOverride = s || null; applySettings(); },
+      design(id) { useTheme(id, false); },
       /** theme() → current design id; theme(id | index) → switch design now (no rotation bookkeeping) */
       theme(name) { if (name != null) { const t = typeof name === 'number' ? THEMES[name] : themeById(name); if (!t) return null; useTheme(t.id, false); } return Board.theme.id; },
       themes: THEMES.map(t => t.id),

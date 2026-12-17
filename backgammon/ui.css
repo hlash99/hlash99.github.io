@@ -193,8 +193,25 @@ kbd{font:inherit;font-size:10.5px;border:1px solid var(--line);border-bottom-wid
 .die.ghost{animation:popIn .3s cubic-bezier(.2,1.4,.4,1) backwards}
 @keyframes popIn{from{opacity:0;scale:.4}}
 
+html,body{overflow:clip}   /* the canvas reaches a little past the board for its shadow */
+/* 3D board: the canvas draws the pieces; the page only adds the glow, counts and strike-through */
+#board > canvas.gl{position:absolute;pointer-events:none;z-index:0;display:block}
+#board.is3d{box-shadow:0 34px 70px -24px rgba(0,0,0,.9),0 12px 26px -8px rgba(0,0,0,.65);background:none}
+#board.is3d .art{display:none}
+#board.is3d .ck .disc{background:none;box-shadow:none;transform:none}
+#board.is3d .ck .disc::before,#board.is3d .ck .disc::after{display:none}
+#board.is3d .ck.can .disc{box-shadow:0 0 0 1.6px rgba(var(--glow),.95),0 0 calc(var(--d)*.28) calc(var(--d)*.02) rgba(var(--glow),.6)}
+#board.is3d .ck.sel .disc,#board.is3d .ck.drag .disc{box-shadow:0 0 0 2px rgb(var(--sel)),0 0 calc(var(--d)*.36) rgba(var(--sel),.75);transform:scale(1.05)}
+#board.is3d .ck.fly .disc{box-shadow:none}
+#board.is3d .die .sh,#board.is3d .die .c3,#board.is3d .dcube{display:none}
+#board.is3d .die.used,#board.is3d .die.dead{opacity:1;filter:none}
+.left4{position:absolute;left:0;top:0;display:flex;gap:4px;padding:4px 7px;border-radius:99px;background:rgba(8,14,20,.62);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.left4 i{width:7px;height:7px;border-radius:50%;background:#f3e6c4;box-shadow:0 0 4px rgba(243,230,196,.6)}
+.left4 i.used{background:rgba(243,230,196,.25);box-shadow:none}
+.left4 i.dead{background:var(--bad);box-shadow:none;opacity:.8}
+
 /* doubling cube */
-.dcube{position:absolute;left:0;top:0;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*7);
+.dcube{--ds:var(--qs);position:absolute;left:0;top:0;width:var(--ds);height:var(--ds);perspective:calc(var(--ds)*7);
   transition:transform .7s cubic-bezier(.3,1.25,.4,1),opacity .3s,filter .3s;will-change:transform;pointer-events:none}
 .dcube .sh{position:absolute;inset:4%;border-radius:20%;background:rgba(0,0,0,.55);filter:blur(calc(var(--ds)*.1));transform:translate(5%,12%)}
 .dcube .c3{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.1,.4,1)}

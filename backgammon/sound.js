@@ -63,8 +63,21 @@
     o.start(t); o.stop(t + dur + 0.03);
   }
 
+  let lastDie = -1;
   const kit = {
     click(t) { noise(t, 0.028, 2600, 1.2, 0.22); tone(t, 520, 210, 0.05, 0.16, 'triangle'); },
+    /* 3D board: loudness and brightness follow the real impact speed (m/s) */
+    die(t, v, on) {
+      if (t - lastDie < 0.02) return; lastDie = t;
+      const a = Math.pow(Math.min(1, (v || 0.3) / 1.2), 1.25) * 0.5 + 0.015, p = 0.95 + Math.random() * 0.1;
+      if (on === 'field') { noise(t, 0.035, 520 * p, 0.9, a * 0.9, 'lowpass'); tone(t, 240 * p, 120, 0.035, a * 0.35, 'triangle'); noise(t, 0.012, 2300 * p, 1.6, a * 0.22); }
+      else if (on === 'wood') { noise(t, 0.03, 1500 * p, 1.6, a); tone(t, 560 * p, 260, 0.045, a * 0.5, 'triangle'); }
+      else { noise(t, 0.018, 3300 * p, 2.4, a * 0.9); tone(t, 1500 * p, 900, 0.022, a * 0.3, 'triangle'); }
+    },
+    piece(t, v) {
+      const a = Math.min(1, (v || 0.4) / 0.6), p = 0.94 + Math.random() * 0.12;
+      noise(t, 0.04, 480 * p, 0.8, 0.26 * a, 'lowpass'); tone(t, 310 * p, 150, 0.05, 0.16 * a, 'triangle'); noise(t, 0.014, 2700 * p, 1.6, 0.11 * a); noise(t + 0.028, 0.02, 2100 * p, 1.4, 0.035 * a);
+    },
     hit(t) { tone(t, 190, 62, 0.16, 0.42); noise(t, 0.07, 700, 0.8, 0.3, 'lowpass'); noise(t + 0.02, 0.03, 2400, 1.5, 0.12); },
     dice(t) {
       const n = 6 + Math.floor(Math.random() * 3);
@@ -84,13 +97,13 @@
     bad(t) { tone(t, 150, 110, 0.14, 0.13, 'triangle'); },
   };
 
-  function play(name) {
+  function play(name, a, b) {
     if (muted || !unlocked || !kit[name]) return;
     const c = ensure();
     if (!c) return;
     try {
       if (c.state === 'suspended') c.resume().catch(() => {});
-      kit[name](c.currentTime + 0.005);
+      kit[name](c.currentTime + 0.005, a, b);
     } catch (e) { /* never let audio break the game */ }
   }
   function setMuted(m) {

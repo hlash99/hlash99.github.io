@@ -1,6 +1,6 @@
 # Backgammon trainer — build spec (shared by all build agents)
 
-Static, no-build, no-dependency web game served from GitHub Pages at `hlash99.github.io/backgammon/`.
+Static web game, no build step for the game itself served from GitHub Pages at `hlash99.github.io/backgammon/`.
 Plain ES2020 scripts loaded with `<script>` tags (no modules, no bundler, no CDN, no network calls).
 **The owner's goal: become a better backgammon player.** Human vs computer, selectable difficulty,
 persistent record, post-game mistake review with coaching tips, real rules incl. doubling cube,
@@ -165,3 +165,13 @@ Human = ivory checkers, computer = oxblood. Respect `prefers-reduced-motion`. No
 Logic: Node tests under `tools/`. Browser: the lead will run the integrated page; if you use the Browser
 pane, start the `dashboard` preview (port 8644 → `http://localhost:8644/backgammon/...`), work in your own tab, and never close other tabs.
 Final message: what you built, what you verified and how, known gaps, anything the lead must wire up.
+
+
+## 3D board (2026-12-17)
+- `board3d.js` is a BUILT file (three.js 0.187 + cannon-es 0.20, MIT). Source: `tools/board3d/` (`main.js` scene, pieces, moves; `surfaces.js` GPU-painted materials; `physics.js` dice). Rebuild: `tools/board3d/build.sh <folder with node_modules>`.
+- `ui.js` loads it after the plain board is up (`load3D` / `Board.set3D`). The plain SVG/DOM board stays as fallback: no WebGL2, context lost, or the "Realistic 3D board" setting off.
+- The dice result is always drawn by the game first. `findThrow` simulates throws until one lands flat and clear of the checkers; the die is then turned inside its body so the drawn number ends on top. Physics never influences the result.
+- Positions, taps and highlights use the same geometry as the plain board (`computeGeo`); the canvas only draws.
+- Nothing is rendered at rest. If the browser stops giving frames, a timer finishes the running move.
+- Keep the scene under ~100k triangles: at 320k, Macs short of memory dropped the 3D context about one load in five.
+- Looks per design: the `LOOK` table in `main.js`.
