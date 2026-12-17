@@ -87,6 +87,24 @@
   .card.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
   .card.risen{animation:none}
   @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  /* "Move tiles" mode: short rows with a grip and arrows, so the whole list fits a phone screen */
+  .mv{display:none}
+  .arranging .mv{display:flex;gap:4px;margin-left:auto;flex:none}
+  .arranging .mv>*{width:38px;height:44px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);
+    font:600 16px/1 inherit;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  .arranging .mv .gr{cursor:grab;touch-action:none;color:var(--muted);font-size:19px}
+  .arranging .card{padding:9px 10px 9px 13px;cursor:grab;transform:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .arranging .card :is(.preview,.meta,.corner),.arranging .card>p{display:none}
+  .arranging .card .head{margin:0;padding:0}
+  .arranging .card .ic{width:34px;height:34px;font-size:17px}
+  .arranging .card h3{font-size:15px;line-height:1.2;min-width:0}
+  .arranging .grid{gap:9px}
+  #arrBar{display:none}
+  .arranging #arrBar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;
+    width:max-content;max-width:calc(100vw - 20px);padding:8px;border-radius:16px;border:1px solid var(--line);background:rgba(13,22,36,.96);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  #arrBar button{min-height:42px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 13px inherit;cursor:pointer;white-space:nowrap}
+  #arrBar .done{background:linear-gradient(90deg,var(--violet),var(--cyan));color:#0a0a22;border:0}
+  .arranging .wrap{padding-bottom:120px}
   .card.dragging{opacity:.45;border-color:var(--accent);border-style:dashed;transform:none;cursor:grabbing;animation:none}
   .grid.dropping{outline:none}
   .head{display:flex;align-items:center;gap:11px;margin-top:2px;padding-right:64px}
@@ -398,12 +416,18 @@
     <div class="links">
       <a href="https://github.com/hlash99">github.com/hlash99 ↗</a>
       <a id="tok" onclick="manageToken()">⚙ refresh token</a>
-      <a onclick="resetLayout()">⤺ reset order</a>
+      <a id="arrLink" role="button" tabindex="0" onclick="arrange(true)" onkeydown="if(event.key==='Enter')arrange(true)">⇅ move tiles</a>
       <a class="bg-btn" href="backgammon/" title="Play backgammon against the computer — with a coach that reviews your mistakes"><span class="bg-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Backgammon</a>
     </div>
   </div>
 
   <section id="brief" aria-label="Morning brief" hidden></section>
+  <div id="arrBar" role="toolbar" aria-label="Arrange tiles">
+    <button type="button" onclick="sortTiles('name')">A–Z</button>
+    <button type="button" onclick="sortTiles('new')">Newest</button>
+    <button type="button" onclick="sortTiles('default')">Default</button>
+    <button type="button" class="done" onclick="arrange(false)">Done</button>
+  </div>
 
   <h2>Live sites <span id="staleNote" class="note-chip" style="display:none"></span></h2>
   <div class="grid" id="sites"></div>
@@ -762,13 +786,14 @@ function render(sel,list,live){
       `<a class="card" href="${url}" draggable="true" data-name="${r.name}" title="${esc(r.name)} — ${blurb}" style="--ac:${color}">
          <span class="accent" style="background:${color}"></span>
          <div class="corner">${rfr}<span class="arrow">↗</span></div>
-         <div class="head"><div class="ic" style="background:${color}22">${m.icon||"📦"}</div><h3>${esc(m.title||r.name)}</h3></div>
+         <div class="head"><div class="ic" style="background:${color}22">${m.icon||"📦"}</div><h3>${esc(m.title||r.name)}</h3><span class="mv"><button type="button" data-mv="-1" aria-label="Move ${esc(m.title||r.name)} earlier">↑</button><button type="button" data-mv="1" aria-label="Move ${esc(m.title||r.name)} later">↓</button><span class="gr" aria-hidden="true">⠿</span></span></div>
          ${m.preview?`<div class="preview" id="pv-${r.name}"><span class="empty" style="font-size:12px">loading preview…</span></div>`:`<p>${blurb||"—"}</p>`}
          <div class="meta"><span class="badge" id="up-${r.name}">updated</span></div>
        </a>`);
     setBadge(r.name);
     if(m.preview && (m.data||m.dataUrl)) loadPreview(r.name, m);
   });
+  defOrder[sel]=list.map(r=>r.name);
   applyOrder(el, sel);
   enableDnD(el, sel);
   if(window.hubMotion) hubMotion.reveal(el);   // look only: staggered rise-in
@@ -791,49 +816,82 @@ function applyOrder(container, sel){
     .sort((a,b)=>(pos.has(a.dataset.name)?pos.get(a.dataset.name):1e6)-(pos.has(b.dataset.name)?pos.get(b.dataset.name):1e6))
     .forEach(c=>container.appendChild(c));
 }
-function cardAfter(container, x, y){
-  let best=null, bestDist=Infinity;
-  for(const el of container.querySelectorAll(".card:not(.dragging)")){
-    const b=el.getBoundingClientRect(), cx=b.left+b.width/2, cy=b.top+b.height/2;
-    const dist=Math.hypot(x-cx, y-cy);
-    if(dist<bestDist){bestDist=dist; best={el,cx,cy,h:b.height};}
-  }
-  if(!best) return null;
-  const after = x>best.cx || y>best.cy+best.h/2;   // drop to the right of / below center → after
-  return after ? best.el.nextElementSibling : best.el;
+/* Step the dragged card past whichever card the pointer is on. Each card acts once per visit, so
+   cards of different heights don't swap back and forth under a still pointer. */
+let lastOver=null;
+function dragTo(container,x,y){
+  const t=document.elementFromPoint(x,y)?.closest(".card");
+  if(!t||t===dragEl||t.parentNode!==container){lastOver=null;return;}
+  if(t===lastOver)return;
+  lastOver=t;
+  const before=dragEl.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_PRECEDING;
+  container.insertBefore(dragEl,before?t:t.nextElementSibling);
+}
+const defOrder={};
+const arranging=()=>document.body.classList.contains("arranging");
+function dropCard(container,sel){
+  dragEl.classList.remove("dragging"); dragEl=lastOver=null;
+  justDragged=Date.now(); saveOrder(container, sel);
 }
 function enableDnD(container, sel){
   if(container.dataset.dnd) return;            // bind once per container
   container.dataset.dnd="1";
+  // mouse, any time: drag a whole card
   container.addEventListener("dragstart",e=>{
     const card=e.target.closest(".card"); if(!card) return;
+    if(arranging()){e.preventDefault();return;}   // the pointer code below handles this mode
     dragEl=card; card.classList.add("dragging");
     e.dataTransfer.effectAllowed="move";
     try{e.dataTransfer.setData("text/plain", card.dataset.name);}catch(_){}
   });
   container.addEventListener("dragover",e=>{
     if(!dragEl) return; e.preventDefault(); e.dataTransfer.dropEffect="move";
-    const ref=cardAfter(container, e.clientX, e.clientY);
-    if(ref===dragEl) return;
-    if(ref==null) container.appendChild(dragEl);
-    else if(ref!==dragEl.nextElementSibling) container.insertBefore(dragEl, ref);
+    dragTo(container, e.clientX, e.clientY);
   });
   container.addEventListener("drop",e=>e.preventDefault());
-  container.addEventListener("dragend",()=>{
-    if(!dragEl) return;
-    dragEl.classList.remove("dragging"); dragEl=null;
-    justDragged=Date.now(); saveOrder(container, sel);
+  container.addEventListener("dragend",()=>{ if(dragEl) dropCard(container, sel); });
+  // "Move tiles" mode: grip with a finger, or anywhere on the tile with a mouse
+  container.addEventListener("pointerdown",e=>{
+    if(!arranging()||e.button>0||dragEl) return;
+    const card=e.target.closest(".card");
+    if(!card||e.target.closest("[data-mv]")||(e.pointerType!=="mouse"&&!e.target.closest(".gr"))) return;
+    e.preventDefault();
+    let x=e.clientX,y=e.clientY,raf=0;
+    const id=e.pointerId;
+    dragEl=card; card.classList.add("dragging");
+    const move=m=>{ if(m.pointerId!==id) return; x=m.clientX; y=m.clientY; dragTo(container,x,y); };
+    const edge=()=>{ const v=y<80?-9:y>innerHeight-130?9:0; if(v){scrollBy(0,v);dragTo(container,x,y);} raf=requestAnimationFrame(edge); };
+    const up=m=>{ if(m.pointerId!==id) return; cancelAnimationFrame(raf);
+      removeEventListener("pointermove",move); removeEventListener("pointerup",up); removeEventListener("pointercancel",up);
+      dropCard(container, sel); };
+    addEventListener("pointermove",move); addEventListener("pointerup",up); addEventListener("pointercancel",up);
+    raf=requestAnimationFrame(edge);
   });
   // a real drag ends in a click on the anchor — swallow it so we don't navigate
   container.addEventListener("click",e=>{
-    if(Date.now()-justDragged<250){e.preventDefault(); e.stopPropagation();}
+    if(arranging()){
+      e.preventDefault(); e.stopPropagation();
+      const b=e.target.closest("[data-mv]"), card=b&&b.closest(".card"); if(!card) return;
+      const other=b.dataset.mv<0?card.previousElementSibling:card.nextElementSibling; if(!other) return;
+      container.insertBefore(card, b.dataset.mv<0?other:other.nextElementSibling);
+      b.focus({preventScroll:true}); card.scrollIntoView({block:"nearest"}); saveOrder(container, sel);
+    }else if(Date.now()-justDragged<250){e.preventDefault(); e.stopPropagation();}
   }, true);
 }
-function resetLayout(){
-  try{localStorage.removeItem(orderKey("#sites"));
-      localStorage.removeItem(orderKey("#repos"));}catch(e){}
-  toast("Card order reset.");
-  setTimeout(()=>location.reload(), 400);
+function arrange(on){
+  document.body.classList.toggle("arranging",on);
+  if(on) document.getElementById("sites").scrollIntoView({block:"center"});
+}
+/* one-tap sorts; "default" forgets the saved order */
+function sortTiles(how){
+  for(const sel of ["#sites","#repos"]){
+    const box=document.querySelector(sel); if(!box||!defOrder[sel]) continue;
+    const name=c=>c.querySelector("h3").textContent, age=c=>dataInfo[c.dataset.name]?.ageH??1e9, def=c=>defOrder[sel].indexOf(c.dataset.name);
+    [...box.querySelectorAll(".card")]
+      .sort(how==="name"?(a,b)=>name(a).localeCompare(name(b)):how==="new"?(a,b)=>age(a)-age(b)||def(a)-def(b):(a,b)=>def(a)-def(b))
+      .forEach(c=>box.appendChild(c));
+    if(how==="default"){try{localStorage.removeItem(orderKey(sel));}catch(e){}} else saveOrder(box,sel);
+  }
 }
 
 function paintPreview(name,m,res){
