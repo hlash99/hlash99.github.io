@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-16T14:13-08:00",
+ "updated": "2026-12-16T18:30-08:00",
  "date": "2026-12-16",
  "date_line": "Wednesday · December 16 2026",
  "weather": {
-  "high": 62,
+  "high": 61,
   "low": 42,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "327.00",
-   "change_pct": "+0.13%",
+   "price": "326.91",
+   "change_pct": "+0.10%",
    "dir": "up"
   }
  },
@@ -29,7 +29,7 @@
    "car": "1999 Acura NSX-T 6-Speed",
    "color": "—",
    "miles": "—",
-   "price": "$66,666 bid, ends Dec 21",
+   "price": "$75,000 bid, ends Dec 21",
    "seller": "BaT auction",
    "location": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
@@ -62,7 +62,7 @@
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
-   "stat": "$67k bid",
+   "stat": "$75k bid",
    "alert": true
   },
   {
@@ -77,45 +77,45 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Toxic Gases and Diesel Leaks: Under Trump, Polluters Are Going Unpunished",
-   "href": "https://www.nytimes.com/2026/12/16/climate/trump-environmental-enforcement-pollution.html",
+   "title": "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/lutnick-republicans-senate.html",
    "source": "NYT"
-  },
-  {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Google says it will let schools turn off its AI features following a $1B settlement",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
-   "source": "NPR",
-   "stat": "$1"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "New BBC licence fee plan for every household set out by culture secretary",
-   "href": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "A Trump order led to an English-only federal voter registration form and a lawsuit",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6080202/federal-voter-registration-form-multilingual-support",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Burnham to unveil 10-year plan to 'put power back into people's hands'",
+   "href": "https://www.bbc.co.uk/news/articles/cwjd7m7kyke9o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "10"
   }
  ],
  "news": [
   {
-   "title": "Toxic Gases and Diesel Leaks: Under Trump, Polluters Are Going Unpunished",
-   "href": "https://www.nytimes.com/2026/12/16/climate/trump-environmental-enforcement-pollution.html",
+   "title": "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/lutnick-republicans-senate.html",
    "source": "NYT"
   },
   {
-   "title": "Google says it will let schools turn off its AI features following a $1B settlement",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement",
+   "title": "A Trump order led to an English-only federal voter registration form and a lawsuit",
+   "href": "https://www.npr.org/2026/12/16/nx-s1-6080202/federal-voter-registration-form-multilingual-support",
    "source": "NPR"
   },
   {
-   "title": "New BBC licence fee plan for every household set out by culture secretary",
-   "href": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko?at_medium=RSS&at_campaign=rss",
+   "title": "Burnham to unveil 10-year plan to 'put power back into people's hands'",
+   "href": "https://www.bbc.co.uk/news/articles/cwjd7m7kyke9o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
-   "href": "https://www.nytimes.com/2026/12/16/us/politics/lutnick-republicans-senate.html",
+   "title": "Letitia James, NY Attorney General, Opens Nvidia Investigation",
+   "href": "https://www.nytimes.com/2026/12/16/nyregion/nvidia-investigation-jensen-huang-ai-attorney-general.html",
    "source": "NYT"
   }
  ],
@@ -123,7 +123,7 @@
   "car:https://bringatrailer.com/listing/1999-acura-nsx-t-14/": {
    "kind": "car",
    "label": "New listing",
-   "stat": "$67k bid",
+   "stat": "$75k bid",
    "source": "BaT",
    "title": "New listing: 1999 Acura NSX-T 6-Speed",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
