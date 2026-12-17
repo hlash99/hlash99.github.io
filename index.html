@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hlash99 · projects</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🛰️</text></svg>'>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="Personal dashboards: news brief, cars, lotto, dental reviews, research papers and more.">
 <style>
   /* dark-navy glass system shared with the trackers (sc-dentist-tracker is the reference);
      the hub's own accent is violet + cyan, with a multi-colour aurora since it's home to all of them */
@@ -97,12 +101,14 @@
   .pv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
   .pstats{display:flex;flex-direction:column;gap:8px}
   .pstats.cols2{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;flex:1}
+  .pv-top:has(.cols2):has(.spark){flex-wrap:wrap}
+  .pv-top:has(.spark) .cols2{flex:1 1 100%}
   .pstat{display:flex;flex-direction:column;line-height:1.25;min-width:0}
   .pstat.wide{grid-column:1/-1}
   .pstat .v{font-size:15.5px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
     text-shadow:0 0 18px color-mix(in srgb,var(--ac,var(--accent)) 45%,transparent)}
   .pstat.wide .v{font-size:19px}
-  .pstat .l{font-size:11px;color:var(--muted)}
+  .pstat .l{font-size:12px;color:var(--muted)}
   .spark{flex:none;opacity:.98}
   .spark svg{overflow:visible;filter:drop-shadow(0 0 5px var(--sc,var(--accent)))}
   .spark .ln{stroke-dasharray:var(--len);stroke-dashoffset:0}
@@ -113,7 +119,7 @@
   .spark .pp{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
   @keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(4.2);opacity:0}}
   .bullets{margin:11px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-  .bullets li{font-size:12px;color:var(--muted);line-height:1.45;padding-left:14px;position:relative}
+  .bullets li{font-size:13px;color:var(--muted);line-height:1.45;padding-left:14px;position:relative}
   .bullets li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--ac,var(--accent));
     box-shadow:0 0 8px var(--ac,var(--accent))}
   .meta{margin-top:13px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
@@ -251,6 +257,8 @@
   .ha .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#f8b84e;font-weight:700}
   .ha .t{font-size:14px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
   .ha .m{font-size:12px;color:var(--muted)}
+  .ha .x{flex:none;width:36px;height:36px;margin:-4px -6px -4px 0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;font-size:20px;line-height:1;cursor:pointer;position:relative;z-index:1}
+  .ha .x:hover{background:rgba(255,255,255,.1);color:var(--ink)}
 
   /* ---- password gate (courtesy screen — this is a static public site, so it deters
      casual visitors only; the underlying repos and sub-pages remain reachable) ---- */
@@ -461,9 +469,10 @@ function hubJSON(src){
    staleH = hours after which that data is clearly overdue (the site's own refresh schedule
    plus generous slack, since GitHub runs cron hours late here): the badge turns into a
    "⚠ stale" flag. Finished/static sites have no staleH and are never flagged. */
+const MY_997_MILES=40000;   // same mileage as the asset tracker's personal card
 const META={
   "worldcup-tracker":{
-    icon:"🏆", color:"#3ad29f", data:"data.json",
+    title:"World Cup", icon:"🏆", color:"#3ad29f", data:"data.json",
     demote:true,   // 2026 World Cup is over — sinks the card to the last spot; remove for the next Cup
     blurb:"Live World Cup tracker — title favorite, today's matches with win odds, knockout bracket. Auto-targets whichever World Cup is live or next.",
     preview:d=>{
@@ -490,7 +499,7 @@ const META={
     }
   },
   "substack-brief":{
-    icon:"📬", color:"#f2b544", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
+    title:"Substack Brief", icon:"📬", color:"#f2b544", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
     blurb:"Rolling brief of my Substack newsletters — cross-newsletter themes plus per-email bullets, pulled from Yahoo Mail and AI-summarized twice daily.",
     preview:d=>{
       const items=d.items||[];
@@ -504,7 +513,7 @@ const META={
     }
   },
   "asset-tracker":{
-    icon:"📈", color:"#E24B4A", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
+    title:"Assets", icon:"📈", color:"#E24B4A", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
     blurb:"My collector assets — Rolex & Patek watches, four Ferraris and my Porsche 997.2 Turbo S — real scrape history, auto-published each run.",
     preview:d=>{
       const a=d.assets||[];
@@ -512,28 +521,34 @@ const META={
       const chg=x=>x&&x.change&&x.change.all!=null?" · "+(x.change.all>=0?"+":"")+Math.round(x.change.all)+"%":"";
       const stats=[];
       const pv=d.summary&&d.summary.portfolio_value;
-      if(pv)stats.push({v:"$"+(pv/1e6).toFixed(2)+"M", l:(d.summary.n_assets||a.length)+" assets · portfolio", wide:true});
+      if(pv)stats.push({v:"$"+(pv/1e6).toFixed(2)+"M", l:"one of each · "+(d.summary.n_assets||a.length)+" tracked", wide:true});
       [find(/rolex/i),find(/patek/i),find(/997/),find(/458/)].forEach(x=>{
-        if(x&&x.latest!=null)stats.push({v:"$"+Math.round(x.latest).toLocaleString(), l:(x.short||x.name||"")+chg(x)});
+        const v=x&&(x.value??x.latest);   // headline value, the figure the site itself shows
+        if(v!=null)stats.push({v:"$"+Math.round(v).toLocaleString(), l:(x.short||x.name||"")+(/^asking/.test(x.value_note||"")?" · asking":"")+chg(x)});
       });
       return {stats, cols:2, updated:d.updated};
     }
   },
   "car-value-tracker":{
-    icon:"🏎️", color:"#E24B4A", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
+    title:"Car Values", icon:"🏎️", color:"#E24B4A", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
     blurb:"Median values for five collector cars vs the S&P 500, Apple & inflation — auto-refreshed twice daily.",
     preview:d=>{
       const stats=["Porsche 997.2 Turbo S","Ferrari 458 Italia","Ferrari F12 Berlinetta","Ferrari 812 Superfast"].map(n=>{
         const c=(d.cars||{})[n]; if(!c||!c.hist||!c.hist.length)return null;
         const h=c.hist, cur=h[h.length-1], g=Math.round((cur/h[0]-1)*100);
+        /* My car: the tracker's own sold-price model at my mileage (its "Price one car" formula). */
+        if(/997/.test(n)&&c.est&&d.valuation){
+          const off=d.valuation.offset||5000, v=c.est.value*Math.pow((MY_997_MILES+off)/(c.est.miles+off),c.est.gamma);
+          if(isFinite(v))return {v:"$"+Math.round(v)+"k", l:"my 997.2 at "+MY_997_MILES/1000+"k mi · from sales"};
+        }
         return {v:"$"+Math.round(cur)+"k",
-                l:n.replace(/^(Porsche|Ferrari)\s+/,"")+(/997/.test(n)?" · my car":"")+" · "+(g>=0?"+":"")+g+"% 6-yr"};
+                l:n.replace(/^(Porsche|Ferrari)\s+/,"")+" · "+(g>=0?"+":"")+g+"% since "+((d.years||[])[0]||2020)};
       }).filter(Boolean);
       return {stats, cols:2, updated:d.updated};
     }
   },
   "property-tracker":{
-    icon:"🏠", color:"#2a78d6", refresh:"refresh.yml", data:"data.json", staleH:150,   // Mon + Thu
+    title:"Properties", icon:"🏠", color:"#2a78d6", refresh:"refresh.yml", data:"data.json", staleH:150,   // Mon + Thu
     blurb:"My three properties valued from real sold comps (local price model, not Zestimate/Redfin) — Menlo Park, SF and Lisbon, since each purchase, inflation-adjusted. Refreshed twice a week.",
     preview:d=>{
       const P=d.properties||[], R=d.ref||{};
@@ -551,14 +566,14 @@ const META={
         const cagr=(Math.pow(real,1/yrs)-1)*100;
         const sym=p.ccy==="EUR"?"€":"$";
         stats.push({v:v>=1e6?sym+(v/1e6).toFixed(2)+"M":sym+Math.round(v/1e3)+"k",
-                    l:p.name.replace(/ (home|condo|flat)$/,"")+" · "+(cagr>=0?"+":"")+cagr.toFixed(1)+"%/yr real"});
+                    l:p.name.replace(/ (home|condo|flat)$/,"")+" · "+(cagr>=0?"+":"")+cagr.toFixed(1)+"%/yr real"+(p.ccy==="EUR"?" in €":"")});
       });
       stats.unshift({v:"$"+(tot/1e6).toFixed(2)+"M", l:P.length+" properties · comp-based value", wide:true});
       return {stats, cols:2, updated:d.updated};
     }
   },
   "gas-tracker":{
-    icon:"⛽", color:"#2a78d6", refresh:"refresh.yml", data:"data.json", staleH:240,   // weekly (Tue)
+    title:"Gas", icon:"⛽", color:"#2a78d6", refresh:"refresh.yml", data:"data.json", staleH:240,   // weekly (Tue)
     blurb:"Did the Volvo V60 cut gas use vs the Mini? Monarch fill-ups converted to gallons with EIA's weekly SF premium price, so the 2026 price spike doesn't distort it.",
     preview:d=>{
       const s=d.summary, pc=v=>(v>0?"+":"")+Math.round(v*100)+"%", r=v=>"$"+Math.round(v);
@@ -573,7 +588,7 @@ const META={
     }
   },
   "sc-dentist-tracker":{
-    icon:"🦷", color:"#3ad29f", refresh:"update.yml", data:"data.json", staleH:60,   // twice daily, date-only stamp
+    title:"Dentist Reviews", icon:"🦷", color:"#3ad29f", refresh:"update.yml", data:"data.json", staleH:60,   // twice daily, date-only stamp
     blurb:"San Carlos dentist review & ranking tracker — auto-scrapes Google review counts daily and discovers new practices on its own.",
     preview:d=>{
       // our practice = data.json's ourPractice (first word, e.g. "Edgewood"), so a Google rename only needs updating there
@@ -587,15 +602,20 @@ const META={
       // 30-day pace: compare against the snapshot closest to 30 days before the latest
       const cutoff=new Date(new Date(snap.date+"T12:00")-30*864e5).toISOString().slice(0,10);
       const base=snaps.slice().reverse().find(s=>s.date<=cutoff)||first;
-      const days=Math.max(1,(new Date(snap.date)-new Date(base.date))/864e5);
       const gain=x=>{const o=x&&base.dentists.find(y=>y.name===x.name);return o?x.reviews-o.reviews:0;};
       const nm=n=>n.replace(/,.*$/,"").replace(/\s+[–-]\s.*$/,"").replace(/^Dr\.?\s+|\s+(DDS|DMD)\b.*$/gi,"").split(" ").slice(0,3).join(" ");
       const g=gain(ours), md=s=>new Date(s+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
       const bullets=[];
       if(ahead){
-        const gap=ahead.reviews-ours.reviews, close=(g-gain(ahead))/days;   // reviews/day we're closing
-        const eta=close>0?Math.ceil(gap/close/7):null;
-        bullets.push(`${gap} behind #${rank-1} ${nm(ahead.name)} — `+(eta?`~${eta<=52?eta+" wk":Math.round(eta/52)+" yr"} at 30-day pace`:"gap not closing lately"));
+        /* Same projection as the tracker: least-squares pace over the last 14 days, and the
+           reviews needed to pass (one more than the gap). */
+        const pace=x=>{const t=s=>new Date(s.date+"T00:00:00")/864e5, end=t(snap);
+          const P=snaps.map(s=>{const y=s.dentists.find(z=>z.name===x.name);return y?[t(s)-end,y.reviews]:null;}).filter(p=>p&&p[0]>=-14);
+          const mx=P.reduce((a,p)=>a+p[0],0)/P.length, my=P.reduce((a,p)=>a+p[1],0)/P.length;
+          const den=P.reduce((a,p)=>a+(p[0]-mx)**2,0);
+          return den?P.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/den:0;};
+        const need=ahead.reviews-ours.reviews+1, close=pace(ours)-pace(ahead), eta=close>.01?Math.ceil(need/close):null;
+        bullets.push(`${need} to pass #${rank-1} ${nm(ahead.name)} — `+(eta?(eta<=365?`~${eta} days`:"over a year")+" at 14-day pace":"gap not closing lately"));
       }
       if(behind)bullets.push(`${ours.reviews-behind.reviews} ahead of #${rank+1} ${nm(behind.name)} (+${gain(behind)} in 30d)`);
       const ourF=first.dentists.find(isUs);
@@ -608,7 +628,7 @@ const META={
     }
   },
   "stanford-giving-tracker":{
-    icon:"🌲", color:"#8C1515", refresh:"update.yml",
+    title:"Team Jen", icon:"🌲", color:"#8C1515", refresh:"update.yml",
     blurb:"Team Jen's race to #1 — Stanford Day of Giving leaderboard.",
     dataUrl:"https://raw.githubusercontent.com/hlash99/stanford-giving-tracker/data/data.json",
     preview:d=>{
@@ -616,19 +636,24 @@ const META={
       const jen=lb.find(x=>/jen|varela/i.test(x.name))||{};
       const rival=lb.slice().sort((a,b)=>(b.gifts||0)-(a.gifts||0)).find(x=>x!==jen);
       const bullets=rival?[`${shorten(rival.name)}: ${rival.gifts} gifts vs Jen's ${jen.gifts||0} — Jen out-raised $${Math.round(jen.raised||0).toLocaleString()} to $${Math.round(rival.raised||0).toLocaleString()}`]:[];
+      /* 2026 was declared a tie by Stanford, which the raw counts can't show. Any later year
+         reads its rank from the leaderboard, and says "live" while updates are coming in. */
+      const last=(d.history||[]).slice(-1)[0]||{}, yr=+String(last.ts||"").slice(0,4), live=Date.now()-new Date(last.ts)<36e5*2;
+      const place=yr===2026?"#1 (tied)":"#"+(jen.rank||"?");
       return {stats:[
-        {v:"#1 (tied)", l:"final result · Day of Giving"},
+        {v:place, l:(live?"live now":"final result")+" · Day of Giving "+(yr||"")},
         {v:"$"+Math.round(jen.raised||0).toLocaleString(), l:"Team Jen raised · "+(jen.gifts||0)+" gifts"}
-      ], bullets, spark:(d.history||[]).map(h=>h.target_gifts).filter(v=>v!=null), color:"#8C1515"};
+      ], bullets, spark:(d.history||[]).filter(h=>String(h.ts||"").slice(0,4)===String(yr)).map(h=>h.target_gifts).filter(v=>v!=null), color:"#e0565f"};
     }
   },
   "ctcl-papers":{
-    icon:"📚", color:"#8B5CF6", refresh:"refresh.yml", data:"data.json", staleH:240,   // weekly (Mon)
+    title:"CTCL Papers", icon:"📚", color:"#8B5CF6", refresh:"refresh.yml", data:"data.json", staleH:240,   // weekly (Mon)
     blurb:"Latest scientific papers on CTCL (cutaneous T-cell lymphoma) — auto-collected from Europe PMC and summarized, refreshed weekly.",
     preview:d=>{
-      const ps=d.papers||[], p=ps[0]||{};
+      const ps=d.papers||[];
       const newest=ps.reduce((m,y)=>y.first_seen>m?y.first_seen:m,"");
-      const fresh=ps.filter(y=>y.first_seen===newest).length;
+      const batch=ps.filter(y=>y.first_seen===newest), fresh=batch.length;
+      const p=batch.find(y=>y.match!=="mention")||ps[0]||{};   // prefer one that is about CTCL, not a passing mention
       // only surface "N new" for a genuine recent batch — not the initial bulk import
       // (where every paper shares one first_seen), and only within the last ~2 weeks.
       const recent=newest&&(Date.now()-new Date(newest))/864e5<=14;
@@ -637,12 +662,12 @@ const META={
       if(p.title)bullets.push(trunc("Newest: "+p.title.replace(/\.$/,"")+" ("+shorten(p.journal||"")+")",110));
       return {stats:[
         {v:(d.stats&&d.stats.total)||ps.length, l:"papers tracked"+(showNew?(" · "+fresh+" new"):"")},
-        {v:(p.date?p.date.slice(0,7):"—"), l:"latest paper"}
+        {v:newest?new Date(newest.slice(0,10)+"T12:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}):"—", l:"newest papers found"}
       ], bullets, cols:2, updated:d.updated};
     }
   },
   "lotto-tracker":{
-    icon:"🎱", color:"#E24B4A", refresh:"update.yml", data:"data.json", staleH:36,   // twice daily
+    title:"Lotto", icon:"🎱", color:"#E24B4A", refresh:"update.yml", data:"data.json", staleH:36,   // twice daily
     link:"https://hlash99.github.io/lotto-tracker/#w=30&d=0.98&order=cluster%2Cpb%2Cslp%2Corder&coll=",
     blurb:"Powerball & SuperLotto Plus — official results with true drawn order, order-dependence stats and split-resistant picks, refreshed twice daily.",
     preview:d=>{
@@ -655,7 +680,7 @@ const META={
          card no longer promotes a method the tracker itself isn't recommending yet.
          Older data without `recommended` falls back to the previous cluster / picks lines. */
       const how={crowd:"least-crowded",cluster:"pairwise",pixels:"hot/dead pixels"};
-      const rec=(g,tag)=>{const r=g.recommended, t=r&&r.tickets&&r.tickets[0];
+      const rec=(g,tag)=>{const r=g.recommended, t=r&&r.tickets&&r.tickets.length?r.tickets.reduce((a,b)=>(b.crowd??Infinity)<(a.crowd??Infinity)?b:a):null;
         if(!t||!t.whites)return false;
         bullets.push(tag+" pick: "+f(t)+" ("+(how[r.source]||"screened random")+")");return true;};
       const cl=pb.cluster;
@@ -676,9 +701,9 @@ const META={
       ], bullets, updated:d.updated};
     }
   },
-  "ctcl-gene-explorer":{icon:"🧬", blurb:"Single-cell RNA-seq dashboard distinguishing CTCL from benign dermatoses."},
+  "ctcl-gene-explorer":{title:"CTCL Gene Explorer", icon:"🧬", blurb:"Single-cell RNA-seq dashboard distinguishing CTCL from benign dermatoses."},
   "collatz-lab":{
-    icon:"🌀", color:"#7f77dd", data:"data.json",
+    title:"Collatz Lab", icon:"🌀", color:"#7f77dd", data:"data.json",
     blurb:"Interactive 3n+1 sandbox — orbit explorer at any size (BigInt), an exact carry theorem, programmable division patterns, and the 5n+1 razor that kills naive proof strategies.",
     preview:d=>({stats:d.stats, bullets:(d.bullets||[]).map(b=>trunc(b,125)), cols:d.cols, updated:d.updated})
   },
@@ -754,10 +779,10 @@ function render(sel,list,live){
     const blurb=esc(m.blurb||r.description||"");
     const rfr=m.refresh?`<button class="rfr" title="Trigger refresh routine" onclick="onRefresh(event,'${r.name}','${m.refresh}')">↻</button>`:"";
     el.insertAdjacentHTML("beforeend",
-      `<a class="card" href="${url}" draggable="true" data-name="${r.name}" title="${blurb}" style="--ac:${color}">
+      `<a class="card" href="${url}" draggable="true" data-name="${r.name}" title="${esc(r.name)} — ${blurb}" style="--ac:${color}">
          <span class="accent" style="background:${color}"></span>
          <div class="corner">${rfr}<span class="arrow">↗</span></div>
-         <div class="head"><div class="ic" style="background:${color}22">${m.icon||"📦"}</div><h3>${esc(r.name)}</h3></div>
+         <div class="head"><div class="ic" style="background:${color}22">${m.icon||"📦"}</div><h3>${esc(m.title||r.name)}</h3></div>
          ${m.preview?`<div class="preview" id="pv-${r.name}"><span class="empty" style="font-size:12px">loading preview…</span></div>`:`<p>${blurb||"—"}</p>`}
          <div class="meta"><span class="badge" id="up-${r.name}">updated</span></div>
        </a>`);
@@ -976,7 +1001,8 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
     /* Car alerts ("New listing", "Price cut") no longer get a tile of their own: the car is
        already in the car panel below, so the alert becomes a badge on its row. */
     const carAlert={};
-    (b.items||[]).forEach(o=>{if(o.kind==="car"){if(o.href)carAlert[o.href]=o;}else add(o,(o.kind==="you"||o.alert)?"me":"");});
+    const pinned=new Set((b.papers_new||[]).map(p=>p.href));   // already a banner at the top of the page
+    (b.items||[]).forEach(o=>{if(o.href&&pinned.has(o.href))return;if(o.kind==="car"){if(o.href)carAlert[o.href]=o;}else add(o,(o.kind==="you"||o.alert)?"me":"");});
     if(tiles.children.length)box.append(tiles);
     /* Car watch: its own panel, one column per model, one compact row per listing. All three
        watches always show, so an empty one reads as "on, nothing fits" instead of vanishing. */
@@ -1035,7 +1061,7 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
   /* Repeat visits: draw the last PUBLIC brief at once so the page doesn't jump when the
      files arrive. Only the fields draw() uses, taken before the private items are merged —
      decrypted items are never written to storage. */
-  const CK="hub_brief",FIELDS=["updated","date","date_line","weather","stock","cars","items","z06_watch"];
+  const CK="hub_brief",FIELDS=["updated","date","date_line","weather","stock","cars","items","z06_watch","papers_new"];
   const ms=x=>{const t=x&&x.updated?new Date(x.updated).getTime():NaN;return isNaN(t)?0:t;};
   const last=lsGet(CK);
   if(last&&typeof last==="object"){try{draw(last);}catch(e){}}
@@ -1043,6 +1069,14 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
   Promise.all([load("brief.json"),live,key?load("private.enc.json"):null]).then(async([b,l,p])=>{
     if(!b&&!l)return;
     let d=Object.assign({},b||{},l||{});
+    if(b&&l&&Array.isArray(b.cars)&&Array.isArray(l.cars)){
+      const known=new Map(b.cars.filter(c=>c.href).map(c=>[c.href,c])), blank=v=>v==null||v===""||/^—/.test(v);
+      d.cars=l.cars.map(c=>{const k=c.href&&known.get(c.href);if(!k)return c;
+        const o=Object.assign({},c);["color","miles","location","vin"].forEach(f=>{if(blank(o[f])&&!blank(k[f]))o[f]=k[f];});
+        if(/^clean/i.test(k.title||"")&&!/^clean/i.test(o.title||"")){o.title=k.title;
+          o.flag=String(o.flag||"").split(",").map(x=>x.trim()).filter(x=>x&&!/^(history|title) unconfirmed$/i.test(x)).join(", ");}
+        return o;});
+    }
     /* live.json failed to load this time: don't fall back to an older brief.json over a newer
        remembered copy. */
     if(!l&&last&&ms(last)>ms(d))d=Object.assign({},last);
@@ -1068,10 +1102,15 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
   const load=u=>fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const days=iso=>(Date.now()-new Date(String(iso).slice(0,10)+"T12:00:00").getTime())/864e5;
   const md=iso=>{const d=new Date(String(iso).slice(0,10)+"T12:00:00");return isNaN(d)?String(iso||""):d.toLocaleDateString([], {month:"short",day:"numeric"});};
+  const HK="hub_dismissed";let gone=lsGet(HK);gone=Array.isArray(gone)?gone:[];
   const add=(icon,kind,title,meta,href)=>{
+    const id=title+"|"+(href||"");if(gone.includes(id))return;
     const a=el(href?"a":"div","ha");if(href){a.href=href;a.target="_blank";a.rel="noopener";}
     const b=el("div","b");b.append(el("div","k",kind),el("div","t",title));if(meta)b.append(el("div","m",meta));
-    a.append(el("div","i",icon),b);box.append(a);box.hidden=false;};
+    a.append(el("div","i",icon),b);
+    const x=el("button","x","×");x.type="button";x.setAttribute("aria-label","Dismiss: "+title);
+    x.onclick=e=>{e.preventDefault();e.stopPropagation();gone=gone.concat(id).slice(-60);lsSet(HK,gone);a.remove();box.hidden=!box.children.length;};
+    a.append(x);box.append(a);box.hidden=false;};
   /* Alerts are rebuilt from the two sources on every load. The last set is remembered (public
      text only) and shown at once so the page doesn't jump when a pinned alert arrives; a
      source that fails to load keeps its remembered alerts instead of silently dropping them. */
@@ -1100,7 +1139,7 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
     }
     if(!live)out.push(...prev.filter(a=>a.src==="paper"));
     else for(const p of (Array.isArray(live.papers_new)?live.papers_new:[]).filter(p=>p&&days(p.date)<=30))
-      out.push({src:"paper",icon:"🔬",kind:"New Khodadoust paper · "+md(p.date),title:p.title||"New paper on PubMed",
+      out.push({src:"paper",icon:"🔬",kind:(days(p.date)<=7?"New ":"")+"Khodadoust paper · "+md(p.date),title:p.title||"New paper on PubMed",
           meta:"PubMed — via the morning brief",href:p.href});
     /* live.json → parcels: a watched parcel that was delivered (3 days) or needs a look. */
     if(!live)out.push(...prev.filter(a=>a.src==="parcel"));

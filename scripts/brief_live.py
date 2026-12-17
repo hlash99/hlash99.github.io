@@ -789,7 +789,7 @@ KINDS = (("politics", r"election|midterm|senate|house|congress|governor|vote|bal
          ("tech", r"\bai\b|apple|google|tech|software|chip|openai|meta|amazon|microsoft"),
          ("sports", r"game|season|nfl|nba|mlb|world series|cup|marathon|coach|playoff"),
          ("local", r"california|bay area|san francisco|oakland|san jose|palo alto|menlo park"))
-NUMBER = re.compile(r"(\$?\d[\d,.]*\s?(?:%|percent|billion|million|trillion|bn|m\b|k\b)?)(\s+(?:dead|killed|injured|jobs|years|days|seats|points|people|homes))?", re.I)
+NUMBER = re.compile(r"(\$?\d[\d,.]*(?:\s?(?:%|percent|billion|million|trillion|bn|m\b|k\b))?)(\s+(?:dead|killed|injured|jobs|years|days|seats|points|people|homes))?", re.I)
 
 
 def tile(title, href, source, kind=None, label=None, stat=None, direction=None):
@@ -797,9 +797,12 @@ def tile(title, href, source, kind=None, label=None, stat=None, direction=None):
     if not kind:
         kind = next((k for k, rx in KINDS if re.search(rf"\b(?:{rx})", title, re.I)), "world")
     if stat is None:
-        m = NUMBER.search(title)
-        if m and not re.fullmatch(r"(19|20)\d\d", m.group(1).strip()):
-            stat = (m.group(1) + (m.group(2) or "")).strip()
+        # Only a figure that reads on its own: "$5 billion", "40%", "12 dead". A bare number
+        # ("10-year plan", "Week 99") made a big meaningless "10" on the tile.
+        for m in NUMBER.finditer(title):
+            if m.group(2) or re.search(r"[$%]|percent|illion|bn", m.group(1), re.I):
+                stat = (m.group(1) + (m.group(2) or "")).strip()
+                break
     t = {"kind": kind, "label": (label or kind).upper()[:18], "title": title[:110], "href": href, "source": source}
     if stat:
         t["stat"] = stat[:14]
