@@ -1928,7 +1928,7 @@
       if (!alive(tok)) return;
       if (BG.turnLength(S.startPos, 0, d.dice) === 0) return nextDrill();
       S.phase = 'drill'; refreshMarks();
-      status('Drill ' + (S.drillI + 1) + '/' + S.drillQ.length + ' — find the best play for <b>' + d.dice[0] + '-' + d.dice[1] + '</b>' + (coach() && coach().scoreText && coach().scoreText(d.at) ? ' · ' + esc(coach().scoreText(d.at)) : ''));
+      status('Drill ' + (S.drillI + 1) + '/' + S.drillQ.length + ' — best play for <b>' + d.dice[0] + '-' + d.dice[1] + '</b>' + (d.at && d.at.matchLen > 0 ? ' · you ' + d.at.score[0] + '–' + d.at.score[1] + ' to ' + d.at.matchLen + (d.at.cube > 1 ? ', cube ' + d.at.cube : '') : ''));
     });
   }
   async function drillCheck() {
