@@ -1028,8 +1028,8 @@
     const c = coach();
     if (!c || !c.gradeMove || !S.settings.verdicts || bgPending > 2) return;
     if (BG.legalTurns(t.posBefore, 0, t.dice).length < 2) return;
-    const tok = S.epoch; bgPending++;
-    bgChain = bgChain.then(() => withTimeout(c.gradeMove(t.posBefore, t.dice, t.moves, aiBG()), 15000, null)).then(gr => { bgPending--; if (gr && alive(tok)) showVerdict(gr, t.n); }, () => { bgPending--; });
+    const tok = S.epoch, game = Object.assign(cloneGame(), { cube: t.cube, cubeOwner: t.cubeOwner }); bgPending++;
+    bgChain = bgChain.then(() => withTimeout(c.gradeMove(t.posBefore, t.dice, t.moves, aiBG(), { game }), 15000, null)).then(gr => { bgPending--; if (gr && alive(tok)) showVerdict(gr, t.n); }, () => { bgPending--; });
   }
   function addLog(e) {
     S.log.push(e);
@@ -1330,7 +1330,7 @@
     const g = S.game, p = g.turn;
     const posAfter = BG.applyMoves(S.startPos, p, moves);
     const t = { n: S.rec.turns.length + 1, type: 'move', player: p, posBefore: S.startPos, dice: g.dice.slice(), moves: moves.map(m => ({ from: m.from, to: m.to, die: m.die, hit: !!m.hit })),
-      posAfter, cube: g.cube, cubeOwner: g.cubeOwner, couldDouble: !!S.meta.couldDouble, hintUsed: !!S.meta.hintUsed, tutorWarned: !!S.meta.tutorWarned };
+      posAfter, cube: g.cube, cubeOwner: g.cubeOwner, couldDouble: !!S.meta.couldDouble, hintUsed: !!S.meta.hintUsed, cubeHint: !!S.meta.cubeHint, tutorWarned: !!S.meta.tutorWarned };
     S.rec.turns.push(t);
     addLog({ n: t.n, p, dice: t.dice, text: fmtMoves(p, moves) });
     g.pos = posAfter;
@@ -1377,7 +1377,7 @@
     let grade = null;
     if (S.settings.tutor && c && c.gradeMove && BG.legalTurns(S.startPos, 0, S.game.dice).length > 1) {
       setPhase('h-wait'); status('Coach is checking your move…');
-      grade = await withTimeout(c.gradeMove(S.startPos, S.game.dice, moves, ai()), 9000, null);
+      grade = await withTimeout(c.gradeMove(S.startPos, S.game.dice, moves, ai(), { game: cloneGame() }), 9000, null);
       if (!alive(tok)) return;
       if (grade && (grade.severity === 'mistake' || grade.severity === 'blunder') && !S.meta.tutorWarned) {
         S.meta.tutorWarned = true; snd('bad');
@@ -1423,12 +1423,12 @@
         undoAll(); S.meta.hintUsed = true;
         let bestMoves = null, gg = null;
         if (c && c.hint) {
-          const hh = await withTimeout(c.hint(S.startPos, g.dice, ai()), 30000, null);
+          const hh = await withTimeout(c.hint(S.startPos, g.dice, ai(), { game: cloneGame() }), 30000, null);
           if (!alive(tok) || S.phase !== 'h-move') return;
           if (hh && hh.best) { bestMoves = hh.best.moves; gg = { severity: null, explanation: hh.text, candidates: hh.candidates }; }
         }
         if (!bestMoves) {
-          const ranked = (c && c.hint) ? null : await withTimeout(ai().rankTurns(BG.clone(S.startPos), 0, g.dice.slice()), 30000, null);
+          const ranked = (c && c.hint) ? null : await withTimeout(ai().rankTurns(BG.clone(S.startPos), 0, g.dice.slice(), { game: cloneGame() }), 30000, null);
           if (!alive(tok) || S.phase !== 'h-move') return;
           if (!ranked || !ranked.length) { Board.toast('The coach is not responding — try again in a moment', 2000); S.meta.hintUsed = false; return; }
           bestMoves = ranked[0].moves; gg = { severity: null, candidates: ranked.slice(0, 4) };
@@ -1441,7 +1441,7 @@
       try {
         const a = await aiCall('analyzeCube', [cloneGame(), 0], 8000);
         if (!alive(tok) || S.phase !== 'h-pre') return;
-        S.meta.hintUsed = true; S.meta.cubeWarned = true;
+        if (a) { S.meta.cubeHint = true; S.meta.cubeWarned = true; }   // the roll that follows is still the player's own
         if (!a) { await sheet({ kicker: 'Coach · cube', title: 'No cube analysis available', html: '<p>The analysis engine is not loaded.</p>' }); return; }
         const title = a.best === 'no-double' ? (a.tooGood ? 'Too good to double — play on for the gammon' : 'Not yet — keep rolling') : a.best === 'double-take' ? 'Double — the computer should take' : 'Double — the computer should pass';
         const cell = (k, lbl, v) => '<div class="' + (a.best === k ? 'best' : '') + '"><small>' + lbl + '</small><b>' + (typeof v === 'number' ? fmtEq(v) : '–') + '</b></div>';
@@ -1476,7 +1476,7 @@
     const t0 = Date.now();
     const take = await aiCall('shouldTake', [cloneGame(), 1, S.sess.level], 8000); if (!alive(tok)) return;
     await sleep(Math.max(0, 1000 - (Date.now() - t0))); if (!alive(tok)) return;
-    const t = { n: S.rec.turns.length + 1, type: 'double', player: 0, posBefore: BG.clone(g.pos), cube: g.cube, cubeOwner: g.cubeOwner, response: take ? 'take' : 'pass' };
+    const t = { n: S.rec.turns.length + 1, type: 'double', player: 0, posBefore: BG.clone(g.pos), cube: g.cube, cubeOwner: g.cubeOwner, response: take ? 'take' : 'pass', cubeHint: !!S.meta.cubeHint };
     S.rec.turns.push(t);
     addLog({ n: t.n, p: 0, cube: true, text: 'Doubles to ' + g.cube * 2 + ' — ' + (take ? 'take' : 'pass') });
     if (!take) { Board.toast('Computer passes — you win ' + g.cube + (g.cube === 1 ? ' point' : ' points'), 1500); await sleep(900); if (!alive(tok)) return; return endGame(0, 1, true); }
@@ -1832,7 +1832,7 @@
     if (g.turn < 0) return openingRoll(tok);
     if (g.dice) { Board.rollDice(g.turn, g.dice, false); return afterRoll(tok); }
     if (s.pendingDouble === 1 && g.turn === 1) return computerTurn(tok, true);
-    const meta = S.meta; beginTurn(g.turn); if (meta && meta.cubeWarned) S.meta.cubeWarned = true;
+    const meta = S.meta; beginTurn(g.turn); if (meta && meta.cubeWarned) S.meta.cubeWarned = true; if (meta && meta.cubeHint) S.meta.cubeHint = true;
   }
   function openMenu() {
     const inGame = S.game && !S.drill && S.phase !== 'home' && S.phase !== 'over';
@@ -1928,7 +1928,7 @@
       if (!alive(tok)) return;
       if (BG.turnLength(S.startPos, 0, d.dice) === 0) return nextDrill();
       S.phase = 'drill'; refreshMarks();
-      status('Drill ' + (S.drillI + 1) + '/' + S.drillQ.length + ' — find the best play for <b>' + d.dice[0] + '-' + d.dice[1] + '</b>');
+      status('Drill ' + (S.drillI + 1) + '/' + S.drillQ.length + ' — find the best play for <b>' + d.dice[0] + '-' + d.dice[1] + '</b>' + (coach() && coach().scoreText && coach().scoreText(d.at) ? ' · ' + esc(coach().scoreText(d.at)) : ''));
     });
   }
   async function drillCheck() {
@@ -1936,14 +1936,13 @@
     const tok = S.epoch, d = S.drill, c = coach(), moves = S.prefix.slice();
     setPhase('h-wait'); status('Coach is checking…');
     let grade = null;
-    if (c && c.gradeMove) grade = await withTimeout(c.gradeMove(S.startPos, d.dice, moves, ai()), 12000, null);
+    if (c && c.gradeMove) grade = await withTimeout(c.gradeMove(S.startPos, d.dice, moves, ai(), { game: d.at }), 12000, null);
     if (!alive(tok)) return;
     const playedKey = BG.key(BG.applyMoves(S.startPos, 0, moves));
     let bestMoves = (grade && grade.best && grade.best.moves) || d.bestMoves || null;
-    let correct;
-    if (grade) correct = grade.severity === 'ok';
-    if (!correct && Array.isArray(d.accept)) correct = d.accept.some(ms => { try { return BG.key(BG.applyMoves(S.startPos, 0, ms)) === playedKey; } catch (e) { return false; } });
-    else { try { correct = !!bestMoves && BG.key(BG.applyMoves(S.startPos, 0, bestMoves)) === playedKey; } catch (e) { correct = false; } }
+    // right = the coach grades it fine, or it is one of the drill's accepted plays, or the best play itself
+    const same = ms => { try { return !!ms && BG.key(BG.applyMoves(S.startPos, 0, ms)) === playedKey; } catch (e) { return false; } };
+    const correct = (grade ? grade.severity === 'ok' : false) || (d.accept || []).some(same) || same(bestMoves);
     try { const st = store(); if (st && st.gradeDrill) st.gradeDrill(d.id, correct); } catch (e) { console.warn('[bg] gradeDrill failed', e); }
     if (correct) S.drillRight++;
     snd(correct ? 'good' : 'bad');

@@ -1025,12 +1025,15 @@
    *  SAME dice: trial t starts with ordered roll number (offset+t) mod 36 and continues with a PRNG
    *  keyed by (seed, offset+t). Both sides play their best 1-ply move; after `plies` half-moves
    *  (0 = to the end) the position is scored statically. Returns sums — the caller divides by trials.
-   *  opts: { trials: 36, plies: 10, seed: 1, offset: 0 } */
+   *  opts: { trials: 36, plies: 10, seed: 1, offset: 0, game } — `game` scores results at that match
+   *  score and cube (both sides also play to it); without it, money. */
   function rolloutBatch(positions, onRoll, opts) {
     opts = opts || {};
     const trials = opts.trials > 0 ? opts.trials | 0 : 36, plies = opts.plies >= 0 ? opts.plies | 0 : 10;
     const seed = opts.seed | 0, offset = opts.offset | 0, n = positions.length, t0 = now();
     const sum = new Array(n).fill(0), sumSq = new Array(n).fill(0), diffSum = new Array(n).fill(0), diffSumSq = new Array(n).fill(0);
+    const W = opts.game ? [outcomeWeights(opts.game, 0), outcomeWeights(opts.game, 1)] : [null, null];
+    const worth = (e, who) => W[who] ? valueOf(e, W[who]) : e.equity;
     const probs = positions.map(() => ({ pWin: 0, pGammonWin: 0, pBgWin: 0, pGammonLoss: 0, pBgLoss: 0 }));
     const eq = new Array(n);
     for (let t = 0; t < trials; t++) {
@@ -1049,7 +1052,7 @@
           else if (turns.length > 1) {
             let best = null, bv = Infinity;       // minimise the opponent's on-roll equity
             for (let j = 0; j < turns.length; j++) {
-              const v = roEval(turns[j].pos, 1 - turn, turns[j].key).equity;
+              const v = worth(roEval(turns[j].pos, 1 - turn, turns[j].key), 1 - turn);
               if (v < bv) { bv = v; best = turns[j]; }
             }
             pos = best.pos;
@@ -1058,7 +1061,7 @@
           if (ply > 2000) { e = roEval(pos, turn); break; }
         }
         const mine = turn === onRoll;
-        const v = mine ? e.equity : -e.equity, pr = probs[i];
+        const v = mine ? worth(e, turn) : -worth(e, turn), pr = probs[i];
         pr.pWin += mine ? e.pWin : 1 - e.pWin;
         pr.pGammonWin += mine ? e.pGammonWin : e.pGammonLoss; pr.pGammonLoss += mine ? e.pGammonLoss : e.pGammonWin;
         pr.pBgWin += (mine ? e.pBgWin : e.pBgLoss) || 0; pr.pBgLoss += (mine ? e.pBgLoss : e.pBgWin) || 0;

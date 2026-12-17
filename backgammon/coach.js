@@ -517,7 +517,7 @@
   /** Grade one checker play. opts: { player (default 0), moveNo (the mover's nth move, for the phase tag),
    *  detail (default true: add win/gammon % to the candidate table), rank: opts passed to ai.rankTurns } */
   async function gradeMove(posBefore, dice, moves, ai, opts) {
-    const o = opts || {}, player = o.player || 0, opp = 1 - player;
+    const o = withScore(opts), player = o.player || 0, opp = 1 - player;
     moves = moves || [];
     const legal = BG.legalTurns(posBefore, player, dice);
     const nLegal = legal.length;
@@ -606,9 +606,29 @@
     return out;
   }
 
+  /** The part of a game that changes what a result is worth (match score, cube, Crawford, Jacoby), or
+   *  null for plain money play. `src`: an engine game, or a record turn with its `record`. */
+  function scoreCtx(src, record) {
+    if (!src) return null;
+    const g = cubeGame(src, record);
+    if (!(g.matchLen > 0) && !g.jacoby) return null;
+    return { matchLen: g.matchLen, score: g.score, cube: g.cube, cubeOwner: g.cubeOwner, crawford: g.crawford, crawfordDone: g.crawfordDone, jacoby: g.jacoby };
+  }
+  /** opts.game (engine game or scoreCtx) → ranked at that score, the same way the computer plays it. */
+  function withScore(opts) {
+    const o = Object.assign({}, opts), game = scoreCtx(o.game);
+    if (game) o.rank = Object.assign({}, o.rank, { game });
+    return o;
+  }
+  /** "Match to 5, you 4, opponent 4" — needed to solve a drill whose answer depends on the score. */
+  function scoreText(g) {
+    if (!g || !(g.matchLen > 0)) return '';
+    return 'Match to ' + g.matchLen + ', you ' + g.score[0] + ', opponent ' + g.score[1] + (g.crawford ? ' (Crawford game)' : '') + (g.cube > 1 ? ', cube on ' + g.cube : '');
+  }
+
   /** Hint: best play + what it does. → { best:{moves,equity,notation}, candidates, text, book } */
   async function hint(pos, dice, ai, opts) {
-    const o = opts || {}, player = o.player || 0;
+    const o = withScore(opts), player = o.player || 0;
     const ranked = (await wrapAI(ai).rankTurns(pos, player, dice, Object.assign({ plies3: true }, o.rank))) || [];
     if (!ranked.length) return { best: null, candidates: [], text: 'No legal play with this roll.', book: false };
     const book = bookFor(pos, player, dice);
@@ -780,7 +800,7 @@
     let lastWp = 0.5, moveNo = 0;
     for (let i = 0; i < turns.length; i++) {
       const t = turns[i];
-      const ctx = { i, n: t.n != null ? t.n : i + 1, cube: t.cube || 1, cubeOwner: t.cubeOwner == null ? -1 : t.cubeOwner, posBefore: t.posBefore };
+      const ctx = { i, n: t.n != null ? t.n : i + 1, cube: t.cube || 1, cubeOwner: t.cubeOwner == null ? -1 : t.cubeOwner, posBefore: t.posBefore, at: scoreCtx(t, record) };
       if (t.type === 'move') {
         const ds = diceStats[t.player];
         ds.rolls++; if (t.dice[0] === t.dice[1]) ds.doubles++;
@@ -790,9 +810,9 @@
           moveNo++;
           if (t.couldDouble) {
             const g = await gradeCube(t, 'no-double', A, { record });
-            if (g.loss >= SEVERITY.ok || g.close) decisions.push(Object.assign({}, ctx, g, { counted: true, hintUsed: false, tutorWarned: false }));
+            if (g.loss >= SEVERITY.ok || g.close) decisions.push(Object.assign({}, ctx, g, { counted: !t.cubeHint, hintUsed: !!t.cubeHint, tutorWarned: false }));
           }
-          const g = await gradeMove(t.posBefore, t.dice, t.moves, A, { player: 0, moveNo, detail: o.detail });
+          const g = await gradeMove(t.posBefore, t.dice, t.moves, A, { player: 0, moveNo, detail: o.detail, game: ctx.at });
           decisions.push(Object.assign({}, ctx, { kind: 'move', posAfter: t.posAfter, hintUsed: !!t.hintUsed, tutorWarned: !!t.tutorWarned }, g,
             { counted: !g.forced && !t.hintUsed }));
         }
@@ -803,7 +823,7 @@
         const action = t.player === 0 ? 'double' : t.response;
         if (action === 'double' || action === 'take' || action === 'pass') {
           const g = await gradeCube(t, action, A, { record });
-          decisions.push(Object.assign({}, ctx, g, { counted: true, response: t.response, hintUsed: false, tutorWarned: false }));
+          decisions.push(Object.assign({}, ctx, g, { counted: !t.cubeHint, response: t.response, hintUsed: !!t.cubeHint, tutorWarned: false }));
         }
         if (t.response === 'pass') lastWp = t.player === 0 ? 1 : 0;
         timeline.push({ i, n: ctx.n, player: t.player, type: 'double', response: t.response, pWin: lastWp });
@@ -1026,7 +1046,7 @@
     let st = meanSE(raw.n, raw.ds, raw.dss);
     for (;;) {
       if (o.isCancelled && o.isCancelled()) break;
-      const r = await A.rolloutBatch(positions, opp, { trials: Math.min(batch, maxTrials - raw.n), plies, seed: raw.seed, offset: raw.n });
+      const r = await A.rolloutBatch(positions, opp, { trials: Math.min(batch, maxTrials - raw.n), plies, seed: raw.seed, offset: raw.n, game: d.at || undefined });
       // equities are for the opponent (on roll); the mover's loss played − best is +(eq_played − eq_best)
       raw.n += r.trials; raw.ds += r.diffSum[1]; raw.dss += r.diffSumSq[1];
       if (alt) { raw.as += r.diffSum[2]; raw.ass += r.diffSumSq[2]; }
@@ -1422,13 +1442,13 @@
       bestMoves: m.best.moves, bestNotation: m.best.notation, playedMoves: m.played.moves, playedNotation: m.played.notation,
       loss: m.loss, severity: m.severity, themes: m.themes || [], phase: m.phase, headline: m.headline, explanation: m.explanation, tip: m.tip,
       choices: (m.candidates || []).slice(0, 5).map(c => ({ moves: c.moves, notation: c.notation, equity: c.equity })),
-      cube: m.cube, gnuId: m.gnuId, due: t, streak: 0, seen: 0, created: t };
+      cube: m.cube, at: m.at || null, gnuId: m.gnuId, due: t, streak: 0, seen: 0, created: t };
   }
 
   const api = {
     VERSION, SEVERITY, THEMES, PHASES, PR_BANDS, severityOf, ratingFor,
     features, shotCount, keithCount, positionId, positionText, fmtMoves, chains, describePlay, phaseOf,
-    openingBook, bookFor, gradeMove, gradeCube, hint, analyzeGame, compareFacts,
+    openingBook, bookFor, scoreCtx, scoreText, gradeMove, gradeCube, hint, analyzeGame, compareFacts,
     verifyMove, verifyCube, verifyReport, verifyTargets, applyRollout, recomputeReport, rolloutVerdict, unconfirmedOf, VERDICT_LABEL,
     makeStore, memoryStorage, store: makeStore(), ui: null, _internals: { wrapAI, drillFrom, meanSE, INTERVALS, RETRY_MS, DAY },
   };
@@ -1911,7 +1931,7 @@
       async function choicesFor(d) {
         const accept = (d.accept || [d.bestMoves]).map(m => BG.key(BG.applyMoves(d.pos, 0, m)));
         let pool = [];
-        if (ai) { try { pool = (await ai.rankTurns(d.pos, 0, d.dice, { deep: false })).map(c => ({ moves: c.moves, equity: c.equity })); } catch (e) { pool = []; } }
+        if (ai) { try { pool = (await ai.rankTurns(d.pos, 0, d.dice, { deep: false, game: d.at || undefined })).map(c => ({ moves: c.moves, equity: c.equity })); } catch (e) { pool = []; } }
         if (!pool.length) pool = (d.choices && d.choices.length ? d.choices : BG.legalTurns(d.pos, 0, d.dice).map(t => ({ moves: t.moves, equity: null })));
         const keyOf = c => BG.key(BG.applyMoves(d.pos, 0, c.moves));
         const out = [{ moves: d.bestMoves, correct: true, equity: (pool.find(c => keyOf(c) === accept[0]) || {}).equity }];
@@ -1944,7 +1964,7 @@
         } });
         choices.forEach(c => list.appendChild(el('button', { class: 'bgc-choice', onclick: e => { if (done) return; sel = c; Array.from(list.children).forEach(x => x.classList.remove('sel')); e.currentTarget.classList.add('sel'); check.disabled = false; drawBoard(); } }, [el('span', { text: c.notation })])));
         add(sh.body, [el('div', { class: 'bgc-fc-head' }, [el('span', { class: 'bgc-meta', text: 'Position ' + (at + 1) + ' of ' + queue.length + (d.source === 'opening' ? ' · opening roll' : d.themes && d.themes[0] && THEMES[d.themes[0]] ? ' · ' + THEMES[d.themes[0]].name : '') }), el('span', { class: 'bgc-meta', text: right + ' correct' })]),
-          el('div', { class: 'bgc-mgrid' }, [el('div', { class: 'bgc-boardcol' }, boardBox), el('div', { class: 'bgc-info' }, [el('h4', { class: 'bgc-headline', text: 'You rolled ' + d.dice[0] + '-' + d.dice[1] + '. What is the best play?' }), list, check, out])])]);
+          el('div', { class: 'bgc-mgrid' }, [el('div', { class: 'bgc-boardcol' }, boardBox), el('div', { class: 'bgc-info' }, [el('h4', { class: 'bgc-headline', text: (scoreText(d.at) ? scoreText(d.at) + '. ' : '') + 'You rolled ' + d.dice[0] + '-' + d.dice[1] + '. What is the best play?' }), list, check, out])])]);
         drawBoard();
       }
       show();
