@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-17T07:41-08:00",
+ "updated": "2026-12-17T11:03-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
   "high": 61,
-  "low": 42,
-  "summary": "Patchy Fog then Sunny",
-  "icon": "fog"
+  "low": 43,
+  "summary": "Sunny",
+  "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "327.00",
-  "change_pct": "+0.13%",
+  "price": "328.86",
+  "change_pct": "+0.70%",
   "dir": "up"
  },
  "cars": [
@@ -68,47 +68,47 @@
    "alert": true
   },
   {
-   "kind": "markets",
-   "label": "MARKETS",
-   "title": "U.S. Population Grows at Slowest Rate in History, Census Numbers Show",
-   "href": "https://www.nytimes.com/2026/12/17/us/census-us-population.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Lutnick Says Indictment Coming for Alice Huang Over Nvidia Scandal",
+   "href": "https://www.nytimes.com/2026/12/17/technology/alice-huang-kang-wei-indictments-nvidia-lutnick.html",
    "source": "NYT"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
-   "href": "https://www.npr.org/2026/12/17/g-s1-159899/up-first-newsletter-jeffrey-epstein-transparency-bill-trump-e-jean-carroll-howard-lutnick",
-   "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Watch: Key measures in Burnham's 10-year plan",
-   "href": "https://www.bbc.co.uk/news/videos/cm4gnnk650xgo?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: Will PM's 10-year plan build more council homes in England?",
+   "href": "https://www.bbc.co.uk/news/videos/c6z0kkn8e8kmo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
+   "href": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "U.S. Population Grows at Slowest Rate in History, Census Numbers Show",
-   "href": "https://www.nytimes.com/2026/12/17/us/census-us-population.html",
+   "title": "Lutnick Says Indictment Coming for Alice Huang Over Nvidia Scandal",
+   "href": "https://www.nytimes.com/2026/12/17/technology/alice-huang-kang-wei-indictments-nvidia-lutnick.html",
    "source": "NYT"
   },
   {
-   "title": "Trump vetoes Epstein bill. And, SCOTUS to hear DOJ's appeal of E. Jean Carroll's case",
-   "href": "https://www.npr.org/2026/12/17/g-s1-159899/up-first-newsletter-jeffrey-epstein-transparency-bill-trump-e-jean-carroll-howard-lutnick",
-   "source": "NPR"
-  },
-  {
-   "title": "Watch: Key measures in Burnham's 10-year plan",
-   "href": "https://www.bbc.co.uk/news/videos/cm4gnnk650xgo?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: Will PM's 10-year plan build more council homes in England?",
+   "href": "https://www.bbc.co.uk/news/videos/c6z0kkn8e8kmo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "How Nvidia’s Secretive, High-Pressure Influence Campaign Reshaped A.I. Rules",
-   "href": "https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html",
-   "source": "NYT"
+   "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
+   "href": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
+   "source": "NPR"
+  },
+  {
+   "title": "Housing, health and welfare: BBC reporters on what PM's plan means for you",
+   "href": "https://www.bbc.co.uk/news/articles/cmp866zy9ydjo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "alerts": {
@@ -132,10 +132,10 @@
   }
  },
  "z06_watch": {
-  "checked": 83,
+  "checked": 82,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 62,
+   "CorvetteForum": 61,
    "BaT": 3
   },
   "label": "Red Mist Z06 · <$100k · lift",
