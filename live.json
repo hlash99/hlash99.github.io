@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:03-08:00",
+ "updated": "2026-12-17T13:26-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "328.86",
-  "change_pct": "+0.70%",
-  "dir": "up"
+  "price": "328.73",
+  "change_pct": "+0.66%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "327.36",
+   "change_pct": "-0.42%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -68,47 +75,47 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Lutnick Says Indictment Coming for Alice Huang Over Nvidia Scandal",
-   "href": "https://www.nytimes.com/2026/12/17/technology/alice-huang-kang-wei-indictments-nvidia-lutnick.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Watch: Will PM's 10-year plan build more council homes in England?",
-   "href": "https://www.bbc.co.uk/news/videos/c6z0kkn8e8kmo?at_medium=RSS&at_campaign=rss",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+   "href": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
-   "href": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
-   "source": "NPR"
+   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
+   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Lutnick Says Indictment Coming for Alice Huang Over Nvidia Scandal",
-   "href": "https://www.nytimes.com/2026/12/17/technology/alice-huang-kang-wei-indictments-nvidia-lutnick.html",
+   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
    "source": "NYT"
   },
   {
-   "title": "Watch: Will PM's 10-year plan build more council homes in England?",
-   "href": "https://www.bbc.co.uk/news/videos/c6z0kkn8e8kmo?at_medium=RSS&at_campaign=rss",
+   "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
+   "href": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
-   "href": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
+   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
+   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
+   "source": "NYT"
+  },
+  {
+   "title": "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
+   "href": "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia",
    "source": "NPR"
-  },
-  {
-   "title": "Housing, health and welfare: BBC reporters on what PM's plan means for you",
-   "href": "https://www.bbc.co.uk/news/articles/cmp866zy9ydjo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
   }
  ],
  "alerts": {
