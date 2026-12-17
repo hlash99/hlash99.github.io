@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-16T19:25-08:00",
- "date": "2026-12-16",
- "date_line": "Wednesday · December 16 2026",
+ "updated": "2026-12-17T01:57-08:00",
+ "date": "2026-12-17",
+ "date_line": "Thursday · December 17 2026",
  "weather": {
   "high": 61,
   "low": 42,
-  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "summary": "Tomorrow · Patchy Fog then Sunny",
   "icon": "fog"
  },
  "stock": {
@@ -15,9 +15,9 @@
   "dir": "down",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "326.91",
-   "change_pct": "+0.10%",
+   "label": "Pre-market",
+   "price": "328.53",
+   "change_pct": "+0.60%",
    "dir": "up"
   }
  },
@@ -35,7 +35,7 @@
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
    "title": "Title not stated",
-   "flag": "New, History unconfirmed"
+   "flag": "History unconfirmed"
   },
   {
    "group": "Chevrolet Corvette Z06"
@@ -77,46 +77,45 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
-   "href": "https://www.nytimes.com/2026/12/16/us/politics/lutnick-republicans-senate.html",
+   "title": "Trump Announces Veto of Epstein Files Bill Minutes Before It Was to Become Law",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/trump-epstein-bill.html",
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "A Trump order led to an English-only federal voter registration form and a lawsuit",
-   "href": "https://www.npr.org/2026/12/16/nx-s1-6080202/federal-voter-registration-form-multilingual-support",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Morning news brief",
+   "href": "https://www.npr.org/2026/12/17/nx-s1-6075971/morning-news-brief",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Burnham to unveil 10-year plan to 'put power back into people's hands'",
-   "href": "https://www.bbc.co.uk/news/articles/cwjd7m7kyke9o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "10"
+   "title": "Poundland saved in last-minute rescue deal",
+   "href": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
-   "href": "https://www.nytimes.com/2026/12/16/us/politics/lutnick-republicans-senate.html",
+   "title": "Trump Announces Veto of Epstein Files Bill Minutes Before It Was to Become Law",
+   "href": "https://www.nytimes.com/2026/12/16/us/politics/trump-epstein-bill.html",
    "source": "NYT"
+  },
+  {
+   "title": "Morning news brief",
+   "href": "https://www.npr.org/2026/12/17/nx-s1-6075971/morning-news-brief",
+   "source": "NPR"
+  },
+  {
+   "title": "Poundland saved in last-minute rescue deal",
+   "href": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "title": "A Trump order led to an English-only federal voter registration form and a lawsuit",
    "href": "https://www.npr.org/2026/12/16/nx-s1-6080202/federal-voter-registration-form-multilingual-support",
    "source": "NPR"
-  },
-  {
-   "title": "Burnham to unveil 10-year plan to 'put power back into people's hands'",
-   "href": "https://www.bbc.co.uk/news/articles/cwjd7m7kyke9o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "title": "Letitia James, NY Attorney General, Opens Nvidia Investigation",
-   "href": "https://www.nytimes.com/2026/12/16/nyregion/nvidia-investigation-jensen-huang-ai-attorney-general.html",
-   "source": "NYT"
   }
  ],
  "alerts": {
