@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:26-08:00",
+ "updated": "2026-12-17T14:50-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "327.36",
-   "change_pct": "-0.42%",
-   "dir": "down"
+   "price": "329.57",
+   "change_pct": "+0.26%",
+   "dir": "up"
   }
  },
  "cars": [
@@ -77,9 +77,17 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
-   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
+   "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+   "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "The EU fines TikTok $2 billion over its 'addictive' design",
+   "href": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
+   "source": "NPR",
+   "stat": "$2 billion"
   },
   {
    "kind": "politics",
@@ -87,20 +95,18 @@
    "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
    "href": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
-   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
-   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
-   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
+   "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+   "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
+  },
+  {
+   "title": "The EU fines TikTok $2 billion over its 'addictive' design",
+   "href": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
+   "source": "NPR"
   },
   {
    "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
@@ -108,13 +114,8 @@
    "source": "BBC"
   },
   {
-   "title": "The Big Questions About Jeffrey Epstein: What The Times Has Learned",
-   "href": "https://www.nytimes.com/article/jeffrey-epstein-sex-abuse-times-investigations.html",
-   "source": "NYT"
-  },
-  {
-   "title": "In combative Senate Banking Committee hearing, Lutnick defends his approach to Nvidia",
-   "href": "https://www.npr.org/2026/12/17/nx-s1-6078568/takeaways-lutnick-commerce-senate-nvidia",
+   "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
+   "href": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
    "source": "NPR"
   }
  ],
@@ -177,7 +178,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
