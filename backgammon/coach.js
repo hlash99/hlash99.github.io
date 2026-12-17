@@ -694,6 +694,7 @@
     else { best = takeRight ? 'take' : 'pass'; loss = action === 'take' ? Math.max(0, dt - dp) : Math.max(0, dp - dt); }
     // The engine's cube equities shift by roughly 0.05 from one ply to the next, so a smaller gap is a
     // close call, not an error: it is not counted against the player.
+    const rawLoss = loss, closeCall = loss >= SEVERITY.ok && loss < CUBE_TOLERANCE;
     if (loss < CUBE_TOLERANCE) loss = 0;
     const severity = severityOf(loss);
     const race = BG.isRace(game.pos), rn = race ? raceNotes(game.pos, roller, redouble) : null;
@@ -706,7 +707,14 @@
     const themes = [];
     let headline, explanation, tip = '';
     const sevWord = SEVERITY.label[severity];
-    if (byRoller) {
+    // In a match the 25% take point does not apply: compare the chance of winning the match each way.
+    const one = v => (v * 100).toFixed(1) + '%';
+    const mt = a.match ? ' At this score the usual 25% take point does not apply: passing leaves you ' + one(a.match.pass) + ' to win the match, taking ' + one(a.match.take) + '.' : '';
+    if (closeCall) {
+      const word = { double: D, 'no-double': 'not doubling', take: 'a take', pass: 'a pass' }[best];
+      headline = 'Close decision — ' + word + ' is slightly better';
+      explanation = nums + (byRoller ? '' : mt) + ' The engine prefers ' + (best === 'double' ? 'a ' + D : word) + ' by only ' + rawLoss.toFixed(3) + ', which is inside its margin of error, so this is not counted as a mistake.';
+    } else if (byRoller) {
       if (action === 'no-double') {
         if (loss < SEVERITY.ok) {
           headline = tooGood ? 'Right to play on — too good to double' : 'Correct: no ' + D;
@@ -734,21 +742,21 @@
         }
       }
     } else if (action === 'take') {
-      if (loss < SEVERITY.ok) { headline = 'Correct take'; explanation = nums + (1 - W >= 0.25 ? ' That clears the roughly 25% you need to take.' : ' That is near the 25% line; with the cube on your side the engine takes.'); }
+      if (loss < SEVERITY.ok) { headline = 'Correct take'; explanation = nums + (mt ? mt : 1 - W >= 0.25 ? ' That clears the roughly 25% you need to take.' : ' That is near the 25% line; with the cube on your side the engine takes.'); }
       else {
         themes.push('wrong-take');
         headline = sevWord + ' — should have passed';
-        explanation = nums + (1 - W >= 0.25
+        explanation = nums + (mt ? mt : 1 - W >= 0.25 && G >= 0.03
           ? ' On wins alone that would be enough (a take needs about 25%), but the gammons count double: each one costs 4 points on the doubled cube, and that pushes this to a pass.'
           : ' A take needs about 25% wins, because passing loses 1 point for certain while taking risks 2' + (G >= 0.08 ? ' — and every gammon you lose costs 4' : '') + '.') +
           ' Taking cost about ' + loss.toFixed(3) + ' (in units of the cube before the double).';
       }
     } else {
-      if (loss < SEVERITY.ok) { headline = 'Correct pass'; explanation = nums + (1 - W >= 0.25 ? ' The wins alone would allow a take, but the gammon losses (4 points each on the doubled cube) make passing right.' : ' That is below the roughly 25% needed to take' + (G >= 0.08 ? ', and the gammon risk makes it worse' : '') + '.'); }
+      if (loss < SEVERITY.ok) { headline = 'Correct pass'; explanation = nums + (mt ? mt : 1 - W >= 0.25 && G >= 0.03 ? ' The wins alone would allow a take, but the gammon losses (4 points each on the doubled cube) make passing right.' : ' That is below the roughly 25% needed to take' + (G >= 0.08 ? ', and the gammon risk makes it worse' : '') + '.'); }
       else {
         themes.push('wrong-pass');
         headline = sevWord + ' — should have taken';
-        explanation = nums + (1 - W >= 0.25
+        explanation = nums + (mt ? mt : 1 - W >= 0.25
           ? ' That is more than the roughly 25% break-even: passing loses 1 point every time, while taking (0.25 × +2 and 0.75 × −2 already averages −1) does better whenever you win more than a quarter of the games — and you would own the cube.'
           : ' That is a little under the textbook 25%, but owning the cube (only you can redouble) is worth a few percent, so the engine still takes.') + ' Passing cost about ' + loss.toFixed(3) + '.';
       }
@@ -1013,7 +1021,7 @@
     if (mean < -2 * se) return 'overturned';
     // "cannot separate the plays" only counts against the engine when the rollout was precise enough
     // to have seen an error of the size the engine claimed; otherwise it is simply inconclusive
-    if (Math.abs(mean) < 2 * se && mean < SEVERITY.ok) return engineLoss > mean + 2 * se ? 'not-confirmed' : 'info';
+    if (Math.abs(mean) < 2 * se) return engineLoss > mean + 2 * se ? 'not-confirmed' : 'info';
     const rs = sevRank(severityOf(Math.max(0, mean))), es = sevRank(severityOf(engineLoss));
     if (rs === es || Math.abs(mean - engineLoss) <= 2 * se) return 'confirmed';
     return rs < es ? 'smaller' : 'larger';
@@ -1362,7 +1370,7 @@
         const minLoss = (opts && opts.minLoss) || SEVERITY.inaccuracy;
         const deck = api._deck(); let added = 0;
         (report.mistakes || []).forEach(m => {
-          if (m.kind !== 'move' || m.hintUsed || m.loss < minLoss || isUnconfirmed(m)) return;
+          if ((m.kind !== 'move' && m.kind !== 'cube') || m.hintUsed || m.loss < minLoss || isUnconfirmed(m)) return;
           const d = drillFrom(report, m, now());
           if (deck.some(x => x.id === d.id)) return;
           deck.push(d); added++;
@@ -1370,8 +1378,8 @@
         // rollout verification: drop drills the rollout did not uphold, refresh the rest
         let touched = false;
         (report.decisions || report.mistakes || []).forEach(m => {
-          if (!m.rollout || m.kind !== 'move') return;
-          const id = (report.id || 'g') + ':' + m.i, k = deck.findIndex(x => x.id === id);
+          if (!m.rollout) return;
+          const id = drillId(report, m), k = deck.findIndex(x => x.id === id);
           if (k < 0) return;
           if (isUnconfirmed(m) || m.loss < SEVERITY.ok) { deck.splice(k, 1); touched = true; }
           else if (deck[k].loss !== m.loss) { deck[k].loss = m.loss; deck[k].severity = m.severity; deck[k].verified = m.rollout.verdict; touched = true; }
@@ -1437,9 +1445,24 @@
     };
     return api;
   }
+  // a turn can hold both a cube decision and a checker play, so cube drills carry their own suffix
+  const drillId = (report, m) => (report.id || 'g') + ':' + m.i + (m.kind === 'cube' ? ':cube' : '');
+  const CUBE_WORD = { double: 'Double', 'no-double': 'No double', take: 'Take', pass: 'Pass' };
+  /** The two answers of a cube drill, as [{ value, label }]. */
+  function cubeChoices(d) { return (d.side === 'take' ? ['take', 'pass'] : ['double', 'no-double']).map(v => ({ value: v, label: CUBE_WORD[v] })); }
+  function cubeQuestion(d) {
+    const c = d.cube || 1, own = d.cubeOwner === -1 || d.cubeOwner == null ? 'in the middle' : d.cubeOwner === 0 ? 'yours' : 'the opponent\'s';
+    return (scoreText(d.at) ? scoreText(d.at) + '. ' : '') + (d.side === 'take' ? 'The opponent doubles to ' + c * 2 + '. Take or pass?' : 'You are on roll, cube on ' + c + ' (' + own + '). Double or roll on?');
+  }
   function drillFrom(report, m, t) {
-    return { id: (report.id || 'g') + ':' + m.i, source: 'game', gameId: report.id, turn: m.n, pos: m.posBefore, dice: m.dice, player: 0,
-      bestMoves: m.best.moves, bestNotation: m.best.notation, playedMoves: m.played.moves, playedNotation: m.played.notation,
+    if (m.kind === 'cube') {
+      return { id: drillId(report, m), kind: 'cube', source: 'game', gameId: report.id, turn: m.n, pos: m.posBefore, player: 0,
+        side: m.action === 'take' || m.action === 'pass' ? 'take' : 'roll', best: m.best, played: m.action, loss: m.loss, severity: m.severity,
+        themes: m.themes || [], phase: 'cube', headline: m.headline, explanation: m.explanation, tip: m.tip,
+        cube: m.cube || 1, cubeOwner: m.cubeOwner == null ? -1 : m.cubeOwner, at: m.at || null, gnuId: m.gnuId, due: t, streak: 0, seen: 0, created: t };
+    }
+    return { id: drillId(report, m), source: 'game', gameId: report.id, turn: m.n, pos: m.posBefore, dice: m.dice, player: 0,
+      bestMoves: m.best.moves, bestNotation: m.best.notation, cubeOwner: m.cubeOwner, playedMoves: m.played.moves, playedNotation: m.played.notation,
       loss: m.loss, severity: m.severity, themes: m.themes || [], phase: m.phase, headline: m.headline, explanation: m.explanation, tip: m.tip,
       choices: (m.candidates || []).slice(0, 5).map(c => ({ moves: c.moves, notation: c.notation, equity: c.equity })),
       cube: m.cube, at: m.at || null, gnuId: m.gnuId, due: t, streak: 0, seen: 0, created: t };
@@ -1448,7 +1471,7 @@
   const api = {
     VERSION, SEVERITY, THEMES, PHASES, PR_BANDS, severityOf, ratingFor,
     features, shotCount, keithCount, positionId, positionText, fmtMoves, chains, describePlay, phaseOf,
-    openingBook, bookFor, scoreCtx, scoreText, gradeMove, gradeCube, hint, analyzeGame, compareFacts,
+    openingBook, bookFor, scoreCtx, scoreText, cubeChoices, cubeQuestion, CUBE_WORD, gradeMove, gradeCube, hint, analyzeGame, compareFacts,
     verifyMove, verifyCube, verifyReport, verifyTargets, applyRollout, recomputeReport, rolloutVerdict, unconfirmedOf, VERDICT_LABEL,
     makeStore, memoryStorage, store: makeStore(), ui: null, _internals: { wrapAI, drillFrom, meanSE, INTERVALS, RETRY_MS, DAY },
   };
@@ -1677,7 +1700,7 @@
         el('div', { class: 'bgc-tablewrap' }, el('table', { class: 'bgc-table' }, [el('thead', null, el('tr', null, ['No double', 'Double / take', 'Double / pass', 'Roller wins', 'Gammons'].map(t => el('th', { class: 'n', text: t })))),
           el('tbody', null, el('tr', null, [eq(a.noDouble), eq(a.doubleTake), eq(a.doublePass), pct(a.pWin), pct(a.pGammonWin)].map(t => el('td', { class: 'n', text: t }))))]))]);
       }
-      const drillBtn = d.kind === 'move' ? el('button', { class: 'bgc-btn primary', text: 'Drill this', onclick: () => ctx.drill(d) }) : null;
+      const drillBtn = d.kind === 'move' || d.kind === 'cube' ? el('button', { class: 'bgc-btn primary', text: 'Drill this', onclick: () => ctx.drill(d) }) : null;
       const actions = el('div', { class: 'bgc-actions' }, [
         drillBtn,
         ctx.replay ? el('button', { class: 'bgc-btn', text: 'See in replay', onclick: () => ctx.replay(d.i) }) : null,
@@ -1770,7 +1793,7 @@
       const my = token, ai = getAI(o), canRoll = !!(ai && ai.rolloutBatch);
       const drill = d => {
         let dr = null;
-        try { api.store.addDrills({ id: report.id, mistakes: [d] }, { minLoss: 0 }); dr = api.store.getDrill((report.id || 'g') + ':' + d.i); } catch (e) { /* ignore */ }
+        try { api.store.addDrills({ id: report.id, mistakes: [d] }, { minLoss: 0 }); dr = api.store.getDrill(drillId(report, d)); } catch (e) { /* ignore */ }
         startDrill(dr || drillFrom(report, d, Date.now()), o);
       };
       // ---- rollout verification state (runs in the background, never blocks the tabs) ----
@@ -1865,7 +1888,7 @@
       add(b, card('', [h3('Dice'), el('div', { class: 'bgc-tablewrap' }, el('table', { class: 'bgc-table' }, [el('thead', null, el('tr', null, [el('th'), el('th', { class: 'n', text: 'You' }), el('th', { class: 'n', text: 'Computer' })])),
         el('tbody', null, [row('Rolls', d => d.rolls), row('Doubles', d => d.doubles + (d.rolls ? ' (' + pct(d.doubles / d.rolls) + ')' : '')), row('Average pips per roll', d => d.avgPips.toFixed(2)), row('Rolls with no play', d => d.noPlay),
           report.luck ? el('tr', null, [el('td', { text: 'Luck (equity gained from dice)' }), el('td', { class: 'n', text: eq(report.luck.you) }), el('td', { class: 'n', text: eq(report.luck.opp) })]) : null])])),
-        el('div', { class: 'bgc-note', text: (report.luck ? report.luck.verdict + ' ' : '') + 'Expected: 16.7% doubles, 8.17 pips per roll. Both sides use the same fair dice.' })]));
+        el('div', { class: 'bgc-note', text: (report.luck ? report.luck.verdict + ' ' : '') + 'Expected: 16.7% doubles and 8.17 pips per roll, a touch less in a short game because the opening roll can\'t be a double. Both sides use the same fair dice.' })]));
       add(b, card('', [el('details', { class: 'bgc-details' }, [el('summary', { text: 'What the PR number means' }),
         el('p', { class: 'bgc-note', text: 'PR (performance rating) is the average equity you gave up per unforced decision × 500 — the convention used by eXtreme Gammon. This is an estimate: the analysis engine (wildbg, 2-ply) is weaker than XG, so treat the band as a guide and watch the trend.' }), bandTable(report.pr)])]));
       add(b, el('div', { class: 'bgc-actions end' }, [el('button', { class: 'bgc-btn', text: 'Copy for Claude', title: 'Copies the transcript and your mistakes as text you can paste into Claude for deeper coaching', onclick: e => copyText(report.claudeExport, e.currentTarget) })]));
@@ -1929,6 +1952,7 @@
       let at = 0, right = 0;
       const sameMoves = (a, c, pos) => BG.key(BG.applyMoves(pos, 0, a || [])) === BG.key(BG.applyMoves(pos, 0, c || []));
       async function choicesFor(d) {
+        if (d.kind === 'cube') return cubeChoices(d).map(c => ({ notation: c.label, correct: c.value === d.best, yours: c.value === d.played, moves: null }));
         const accept = (d.accept || [d.bestMoves]).map(m => BG.key(BG.applyMoves(d.pos, 0, m)));
         let pool = [];
         if (ai) { try { pool = (await ai.rankTurns(d.pos, 0, d.dice, { deep: false, game: d.at || undefined })).map(c => ({ moves: c.moves, equity: c.equity })); } catch (e) { pool = []; } }
@@ -1951,20 +1975,21 @@
         if (my !== token) return;
         let sel = null, done = false;
         const boardBox = el('div', { class: 'bgc-boardbox' }), list = el('div', { class: 'bgc-choices' }), out = el('div', { class: 'bgc-fc-out' });
-        const drawBoard = () => { boardBox.textContent = ''; const arrows = []; if (done) { arrows.push({ moves: d.bestMoves, color: COL.best }); if (sel && !sel.correct) arrows.push({ moves: sel.moves, color: COL.you }); } else if (sel) arrows.push({ moves: sel.moves, color: COL.pick }); boardBox.appendChild(miniBoard(d.pos, { arrows, dice: d.dice, cube: d.cube ? { value: d.cube, owner: -1 } : null })); };
+        const cubeD = d.kind === 'cube';
+        const drawBoard = () => { boardBox.textContent = ''; const arrows = []; if (cubeD) { /* nothing to point at */ } else if (done) { arrows.push({ moves: d.bestMoves, color: COL.best }); if (sel && !sel.correct) arrows.push({ moves: sel.moves, color: COL.you }); } else if (sel) arrows.push({ moves: sel.moves, color: COL.pick }); boardBox.appendChild(miniBoard(d.pos, { arrows, dice: d.dice, cube: d.cube ? { value: d.cube, owner: d.cubeOwner == null ? -1 : d.cubeOwner } : null })); };
         const check = el('button', { class: 'bgc-btn primary', text: 'Check', disabled: true, onclick: () => {
           if (!sel || done) return; done = true;
-          const okk = !!sel.correct || (d.accept || []).some(m => sameMoves(m, sel.moves, d.pos));
+          const okk = !!sel.correct || d.kind !== 'cube' && (d.accept || []).some(m => sameMoves(m, sel.moves, d.pos));
           if (okk) right++;
           try { S.gradeDrill(d.id, okk); } catch (e) { /* ignore */ }
           Array.from(list.children).forEach((bn, i) => { bn.disabled = true; bn.classList.toggle('right', !!choices[i].correct); bn.classList.toggle('wrong', choices[i] === sel && !okk); if (choices[i].equity != null) bn.appendChild(el('span', { class: 'bgc-ch-eq', text: eq(choices[i].equity) })); });
-          add(out, [el('div', { class: 'bgc-verdict ' + (okk ? 'good' : 'bad'), text: okk ? 'Correct.' : 'Not this time — the best play is ' + (d.bestNotation || fmtMoves(0, d.bestMoves)) + '.' }), el('p', { class: 'bgc-explain', text: d.explanation || '' }), d.tip ? el('div', { class: 'bgc-tip' }, [el('b', { text: 'Remember' }), el('span', { text: d.tip })]) : null,
+          add(out, [el('div', { class: 'bgc-verdict ' + (okk ? 'good' : 'bad'), text: okk ? 'Correct.' : 'Not this time — the best ' + (cubeD ? 'call is ' + CUBE_WORD[d.best].toLowerCase() : 'play is ' + (d.bestNotation || fmtMoves(0, d.bestMoves))) + '.' }), el('p', { class: 'bgc-explain', text: d.explanation || '' }), d.tip ? el('div', { class: 'bgc-tip' }, [el('b', { text: 'Remember' }), el('span', { text: d.tip })]) : null,
             el('div', { class: 'bgc-actions' }, [el('button', { class: 'bgc-btn primary', text: at + 1 < queue.length ? 'Next' : 'Finish', onclick: () => { at++; show(); } }), o.onDrill ? el('button', { class: 'bgc-btn', text: 'Play it on the board', onclick: () => { close(); o.onDrill(d); } }) : null])]);
           check.remove(); drawBoard();
         } });
         choices.forEach(c => list.appendChild(el('button', { class: 'bgc-choice', onclick: e => { if (done) return; sel = c; Array.from(list.children).forEach(x => x.classList.remove('sel')); e.currentTarget.classList.add('sel'); check.disabled = false; drawBoard(); } }, [el('span', { text: c.notation })])));
         add(sh.body, [el('div', { class: 'bgc-fc-head' }, [el('span', { class: 'bgc-meta', text: 'Position ' + (at + 1) + ' of ' + queue.length + (d.source === 'opening' ? ' · opening roll' : d.themes && d.themes[0] && THEMES[d.themes[0]] ? ' · ' + THEMES[d.themes[0]].name : '') }), el('span', { class: 'bgc-meta', text: right + ' correct' })]),
-          el('div', { class: 'bgc-mgrid' }, [el('div', { class: 'bgc-boardcol' }, boardBox), el('div', { class: 'bgc-info' }, [el('h4', { class: 'bgc-headline', text: (scoreText(d.at) ? scoreText(d.at) + '. ' : '') + 'You rolled ' + d.dice[0] + '-' + d.dice[1] + '. What is the best play?' }), list, check, out])])]);
+          el('div', { class: 'bgc-mgrid' }, [el('div', { class: 'bgc-boardcol' }, boardBox), el('div', { class: 'bgc-info' }, [el('h4', { class: 'bgc-headline', text: cubeD ? cubeQuestion(d) : (scoreText(d.at) ? scoreText(d.at) + '. ' : '') + 'You rolled ' + d.dice[0] + '-' + d.dice[1] + '. What is the best play?' }), list, check, out])])]);
         drawBoard();
       }
       show();

@@ -1139,12 +1139,14 @@
     const dt = 2 * janowski(p, Wv, Lv, x, 1);
     return { nd, dt, dp: 1 };
   }
-  function matchCube(p, gwr, glr, x, game, player) {
+  /** gwr / glr: share of wins / losses that are gammons or better; bwr / blr: backgammons only. */
+  function matchCube(p, gwr, glr, x, game, player, bwr, blr) {
+    bwr = bwr || 0; blr = blr || 0;
     const L = game.matchLen, opp = 1 - player;
     const nMe = L - game.score[player], nOpp = L - game.score[opp];
     const M = (dMe, dOpp) => metAfter(game, player, dMe, dOpp);
-    const winVal = C => (1 - gwr) * M(C, 0) + gwr * M(2 * C, 0);
-    const loseVal = C => (1 - glr) * M(0, C) + glr * M(0, 2 * C);
+    const winVal = C => (1 - gwr) * M(C, 0) + (gwr - bwr) * M(2 * C, 0) + bwr * M(3 * C, 0);
+    const loseVal = C => (1 - glr) * M(0, C) + (glr - blr) * M(0, 2 * C) + blr * M(0, 3 * C);
     const can = (who, C) => !game.crawford && C < 64 && (who === 0 ? nMe : nOpp) > C;
     function ends(C, owner, noFreeMe) {
       let meAcc = owner !== 1 && can(0, C), oppAcc = owner !== 0 && can(1, C);
@@ -1229,7 +1231,8 @@
     const x = race ? clamp(0.55 + 0.00125 * race.pips[0], 0.6, 0.7) : 0.68;
     const isMatch = game.matchLen > 0;
     const r = isMatch
-      ? matchCube(p, p > 1e-9 ? gw0 / p : 0, 1 - p > 1e-9 ? gl0 / (1 - p) : 0, x, game, player)
+      ? matchCube(p, p > 1e-9 ? gw0 / p : 0, 1 - p > 1e-9 ? gl0 / (1 - p) : 0, x, game, player,
+        p > 1e-9 ? Math.min(gw0, pr.pBgWin || 0) / p : 0, 1 - p > 1e-9 ? Math.min(gl0, pr.pBgLoss || 0) / (1 - p) : 0)
       : moneyCube(p, gw, gl, x, game, player);
     let nd = r.nd, dt = r.dt;
     const dp = r.dp;
@@ -1243,6 +1246,10 @@
     if (race) {
       out.race = race;
       if (!plain) { raceNudge(out, isMatch); nd = out.noDouble; dt = out.doubleTake; }
+    }
+    if (isMatch) {      // the side being doubled: chance to win the match after a pass and after a take
+      const C = game.cube || 1, hi = metAfter(game, player, C, 0), lo = metAfter(game, player, 0, C);
+      out.match = { pass: 1 - hi, take: 1 - (lo + (dt + 1) / 2 * (hi - lo)) };
     }
     return verdict(out, nd, dt, dp, can);
   }

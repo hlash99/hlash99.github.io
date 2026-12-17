@@ -615,11 +615,12 @@ const META={
            reviews needed to pass (one more than the gap). */
         const pace=x=>{const t=s=>new Date(s.date+"T00:00:00")/864e5, end=t(snap);
           const P=snaps.map(s=>{const y=s.dentists.find(z=>z.name===x.name);return y?[t(s)-end,y.reviews]:null;}).filter(p=>p&&p[0]>=-14);
+          if(P.length<2) return null;               // too new to have a pace: unknown, not zero
           const mx=P.reduce((a,p)=>a+p[0],0)/P.length, my=P.reduce((a,p)=>a+p[1],0)/P.length;
           const den=P.reduce((a,p)=>a+(p[0]-mx)**2,0);
           return den?P.reduce((a,p)=>a+(p[0]-mx)*(p[1]-my),0)/den:0;};
-        const need=ahead.reviews-ours.reviews+1, close=pace(ours)-pace(ahead), eta=close>.01?Math.ceil(need/close):null;
-        bullets.push(`${need} to pass #${rank-1} ${nm(ahead.name)} — `+(eta?(eta<=365?`~${eta} days`:"over a year")+" at 14-day pace":"gap not closing lately"));
+        const need=ahead.reviews-ours.reviews+1, pO=pace(ours), pA=pace(ahead), known=pO!=null&&pA!=null, close=known?pO-pA:0, eta=close>.01?Math.ceil(need/close):null;
+        bullets.push(`${need} to pass #${rank-1} ${nm(ahead.name)} — `+(eta?(eta<=365?`~${eta} days`:"over a year")+" at 14-day pace":known?"gap not closing lately":"not enough history for a date yet"));
       }
       if(behind)bullets.push(`${ours.reviews-behind.reviews} ahead of #${rank+1} ${nm(behind.name)} (+${gain(behind)} in 30d)`);
       const ourF=first.dentists.find(isUs);

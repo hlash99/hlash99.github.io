@@ -229,7 +229,7 @@ let f0; let n = 0; const ok = (name) => { n++; if (process.env.V) console.log(' 
   const full = S.getGame(rec.id); assert.equal(full.report.mistakes.length, rep.mistakes.length); assert.equal(full.record.turns.length, rec.turns.length);
   if (rep.mistakes.length) assert.equal(full.report.mistakes[0].loss, rep.mistakes[0].loss);
   S.saveGame(rec, null); assert.ok(S.getGame(rec.id).report, 'report kept when re-saved without one');
-  const nDr = rep.mistakes.filter(m => m.kind === 'move' && m.loss >= 0.06).length;
+  const nDr = rep.mistakes.filter(m => m.loss >= 0.06).length;
   assert.equal(S.getDrills({ source: 'game' }).length, nDr); assert.equal(S.addDrills(rep), 0);
   assert.equal(S.getTrend().length, 1);
   if (rep.themes.length) { const w = S.getWeaknesses(); assert.equal(w[0].id, rep.themes[0].id); assert.ok(w[0].share > 0); assert.ok(S.getPhaseLosses().length >= 1); }
@@ -365,7 +365,7 @@ let f0; let n = 0; const ok = (name) => { n++; if (process.env.V) console.log(' 
   SV.saveGame(rec, repV); const after = drillIds();
   [tg[0], tg[1]].forEach(d => { if (d.kind === 'move') { assert.ok(before.drills.includes(rec.id + ':' + d.i)); assert.ok(!after.includes(rec.id + ':' + d.i), 'drill removed'); } });
   tg.slice(2).forEach(d => { if (d.kind === 'move' && !d.hintUsed) assert.ok(after.includes(rec.id + ':' + d.i)); });
-  assert.equal(after.length, before.drills.length - [tg[0], tg[1]].filter(d => d.kind === 'move').length);
+  assert.equal(after.length, before.drills.length - [tg[0], tg[1]].filter(d => !d.hintUsed).length);
   const back = SV.getGame(rec.id).report; assert.equal(back.verified.unconfirmed, 2); assert.equal(back.decisions.find(d => d.i === tg[0].i && d.kind === tg[0].kind).rollout.verdict, 'overturned'); assert.equal(back.mistakes.length, repV.mistakes.length);
   assert.ok(Math.abs(SV.getHistory()[0].pr - repV.pr) < 1e-9);
   // budget: a tiny total budget stops early and says so

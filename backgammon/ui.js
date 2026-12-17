@@ -1638,19 +1638,27 @@
   // POINTER INPUT — tap-tap and drag
   // =====================================================================================
   let drag = null;
+  /** Where a finger landed. Points are only ~25px wide on a phone, so a touch just beside a legal
+   *  point counts as that point, provided the one on its other side is not legal too. */
+  function touchLoc(e, dy, legal) {
+    const loc = Board.locAt(e.clientX, e.clientY - dy);
+    if (e.pointerType !== 'touch' || loc == null || legal.indexOf(loc) >= 0) return loc;
+    const near = [-0.6, 0.6].map(k => Board.locAt(e.clientX + k * Board.geo.u, e.clientY - dy)).filter(l => l != null && l !== loc && legal.indexOf(l) >= 0);
+    return near.length === 1 ? near[0] : loc;
+  }
   Board.root.addEventListener('pointerdown', e => {
     if (e.button || drag) return;
     if (S.phase === 'h-pre') { const g = Board.geo, xy = Board.localXY(e.clientX, e.clientY); if (Math.abs(xy[0] - g.cxR) < g.u * 2.2 && Math.abs(xy[1] - g.cy) < g.d * 1.2) humanRoll(); return; }
     if (!moving()) return;
     if (turnComplete() && Board.diceHit(e.clientX, e.clientY)) { humanConfirm(); return; }
-    const loc = Board.locAt(e.clientX, e.clientY);
+    const from = BG.nextMoves(S.startPos, 0, S.game.dice, S.prefix).map(m => m.from);
+    const loc = touchLoc(e, 0, S.sel != null ? S.dests.map(d => d.to).concat(from) : from);
     if (loc == null) return;
     if (S.sel != null && loc !== S.sel) {
       const dst = S.dests.find(d => d.to === loc);
       if (dst) { e.preventDefault(); playPath(dst.path); return; }
     }
-    const sources = BG.nextMoves(S.startPos, 0, S.game.dice, S.prefix).map(m => m.from);
-    if (sources.indexOf(loc) < 0) {
+    if (from.indexOf(loc) < 0) {
       if (S.sel != null) refreshMarks(); else if (loc !== BG.OFF && Board.topOf(0, loc)) { snd('bad'); if (S.phase === 'h-move') Board.toast(whyStuck(loc), 2200); }
       return;
     }
@@ -1678,7 +1686,7 @@
     try { Board.root.releasePointerCapture(d.id); } catch (err) { /* ignore */ }
     d.c.el.classList.remove('drag');
     if (!d.moved) { if (d.was) refreshMarks(); return; }
-    const loc = cancel || !e ? null : Board.locAt(e.clientX, e.clientY - (e.pointerType === 'touch' ? Board.geo.d * 0.55 : 0));
+    const loc = cancel || !e ? null : touchLoc(e, e.pointerType === 'touch' ? Board.geo.d * 0.55 : 0, S.dests.map(x => x.to));
     const dst = loc != null && moving() ? S.dests.find(x => x.to === loc) : null;
     if (dst && S.sel === d.loc) { playPath(dst.path); return; }
     const c = d.c;
@@ -1758,7 +1766,7 @@
   function drillCounts() {
     let all = []; const st = store();
     try { all = (st && st.getDrills && st.getDrills()) || []; } catch (e) { all = []; }
-    all = all.filter(d => d && d.pos && Array.isArray(d.pos.pts) && Array.isArray(d.dice));
+    all = all.filter(d => d && d.pos && Array.isArray(d.pos.pts) && (Array.isArray(d.dice) || d.kind === 'cube'));
     const now = Date.now();
     const due = all.filter(d => { if (d.due == null) return true; const t = typeof d.due === 'number' ? d.due : Date.parse(d.due); return !isFinite(t) || t <= now; });
     return { all, due };
@@ -1907,7 +1915,8 @@
     const c = coach();
     try { if (c && c.ui && c.ui.close) c.ui.close(); } catch (e) { /* ignore */ }
     let q;
-    if (d && d.pos && d.dice) { q = [d]; if (extra && Array.isArray(extra.queue)) extra.queue.forEach(x => { if (x && x.pos && x.dice && x.id !== d.id && q.length < 12) q.push(x); }); }
+    const ok = x => x && x.pos && (x.dice || x.kind === 'cube');
+    if (ok(d)) { q = [d]; if (extra && Array.isArray(extra.queue)) extra.queue.forEach(x => { if (ok(x) && x.id !== d.id && q.length < 12) q.push(x); }); }
     else { const dc = drillCounts(); q = (dc.due.length ? dc.due : dc.all).slice(0, 12); }
     if (!q.length) { modal({ title: 'No drills yet', sub: 'Finish a game and review it — every mistake the coach finds becomes a drill that returns until you solve it.', buttons: [{ label: 'OK', value: true, cls: 'primary' }] }); return; }
     S.auto = false;
@@ -1917,6 +1926,7 @@
   function runDrill() {
     const tok = ++S.epoch, d = S.drillQ[S.drillI];
     S.drill = d; S.rec = null;
+    if (d.kind === 'cube') return runCubeDrill(tok, d);
     S.game = BG.newGame(); S.game.pos = BG.clone(d.pos); S.game.turn = 0; S.game.dice = d.dice.slice();
     S.startPos = BG.clone(d.pos); S.prefix = []; S.meta = {};
     if (!S.sess) S.sess = { mode: 'single', level: S.settings.level, games: 0 };
@@ -1930,6 +1940,33 @@
       S.phase = 'drill'; refreshMarks();
       status('Drill ' + (S.drillI + 1) + '/' + S.drillQ.length + ' — best play for <b>' + d.dice[0] + '-' + d.dice[1] + '</b>' + (d.at && d.at.matchLen > 0 ? ' · you ' + d.at.score[0] + '–' + d.at.score[1] + ' to ' + d.at.matchLen + (d.at.cube > 1 ? ', cube ' + d.at.cube : '') : ''));
     });
+  }
+  /** A cube drill: the position as it stood, then double / roll on, or take / pass. */
+  async function runCubeDrill(tok, d) {
+    const c = coach(), take = d.side === 'take';
+    S.game = BG.newGame(); S.game.pos = BG.clone(d.pos); S.game.turn = take ? 1 : 0; S.game.dice = null;
+    S.game.cube = d.cube || 1; S.game.cubeOwner = d.cubeOwner == null ? -1 : d.cubeOwner;
+    S.startPos = BG.clone(d.pos); S.prefix = []; S.meta = {};
+    if (!S.sess) S.sess = { mode: 'single', level: S.settings.level, games: 0 };
+    enterTable(); $('#log').innerHTML = ''; S.log = [];
+    Board.clearDice(); Board.setPosition(d.pos, false); cubeView(true); Board.clearMarks();
+    S.phase = 'h-wait'; refreshUI();
+    status('Drill ' + (S.drillI + 1) + '/' + S.drillQ.length + ' — ' + (take ? 'take or pass?' : 'double or roll on?'));
+    const kicker = 'Cube drill ' + (S.drillI + 1) + ' of ' + S.drillQ.length;
+    const ans = await sheet({ kicker, title: take ? 'Take or pass?' : 'Double or roll on?',
+      html: '<p>' + esc(c.cubeQuestion(d).replace(/ (Take or pass|Double or roll on)\?$/, '')) + '</p><p class="fine">Pip count — you <b>' + BG.pip(d.pos, 0) + '</b>, opponent <b>' + BG.pip(d.pos, 1) + '</b></p>',
+      buttons: c.cubeChoices(d).map(x => ({ label: x.label, value: x.value })).concat([{ label: 'Exit', value: 'exit' }]) });
+    if (!alive(tok)) return;
+    if (ans === 'exit' || ans == null) return showHome();
+    const correct = ans === d.best, last = S.drillI >= S.drillQ.length - 1;
+    try { const st = store(); if (st && st.gradeDrill) st.gradeDrill(d.id, correct); } catch (e) { console.warn('[bg] gradeDrill failed', e); }
+    if (correct) S.drillRight++;
+    snd(correct ? 'good' : 'bad'); S.phase = 'drill-done';
+    const ch = await sheet({ kicker, sev: correct ? 'ok' : d.severity, title: correct ? 'Correct — ' + c.CUBE_WORD[d.best].toLowerCase() : 'Not quite — the right call is ' + c.CUBE_WORD[d.best].toLowerCase(),
+      html: '<p class="fine">What the coach said about your choice in the game (' + esc(c.CUBE_WORD[d.played].toLowerCase()) + '):</p><p>' + esc(d.explanation || '') + '</p>' + (d.tip ? '<p class="tip">' + esc(d.tip) + '</p>' : ''),
+      buttons: [{ label: last ? 'Finish' : 'Next drill', value: 'next', cls: 'primary' }, { label: 'Exit', value: 'exit' }] });
+    if (!alive(tok)) return;
+    if (ch === 'exit') showHome(); else nextDrill();
   }
   async function drillCheck() {
     if (S.phase !== 'drill' || !turnComplete()) return;
