@@ -323,28 +323,7 @@
     <div class="err" id="gateErr"></div>
   </form>
 </div>
-<script>
-/* Courtesy gate: SHA-256 of the password is compared client-side and remembered per
-   device (localStorage). Not real security — the site and its data files are public. */
-(()=>{
-const HASH="315e930e5a0f3eea986133d26c1144cf502e572704d977cb53e5804e3974a6ce", KEY="hub_gate";
-const gate=document.getElementById("gate");
-const sha=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))]
-  .map(b=>b.toString(16).padStart(2,"0")).join("");
-/* storage can THROW (Safari "Block All Cookies", strict private modes) — treat as
-   "not remembered" so the gate still works; those visitors just get asked every time */
-let stored=null; try{stored=localStorage.getItem(KEY);}catch(e){}
-if(stored===HASH){gate.remove();return;}
-document.getElementById("gateForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const pw=document.getElementById("gatePw").value;
-  if(await sha(pw)===HASH){try{localStorage.setItem(KEY,HASH);}catch(e){} gate.remove();}
-  else{gate.classList.remove("deny");void gate.offsetWidth;gate.classList.add("deny");
-       document.getElementById("gateErr").textContent="wrong password";
-       document.getElementById("gatePw").select();}
-});
-})();
-</script>
+<script src="/gate.js"></script>
 <script>
 /* Motion helpers (look only: no data, no storage, no network). The brief mirror calls
    hubMotion.afterDraw(el) after each draw; render() calls hubMotion.reveal(grid). Every
@@ -447,7 +426,7 @@ const rel=iso=>{const t=new Date(iso);if(isNaN(t))return null;const s=(Date.now(
   if(s<-86400)return null;if(s<90)return"just now";if(s<5400)return Math.round(s/60)+"m ago";
   if(s<129600)return Math.round(s/3600)+"h ago";return Math.round(s/86400)+"d ago";};
 /* localStorage can THROW (Safari "Block All Cookies", strict private modes): every hub cache
-   goes through these, so a blocked store just means "nothing remembered". Public data only. */
+   goes through these, so a blocked store just means "nothing remembered". */
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 /* One request per data file per page load, shared by the cards and the pinned alerts
@@ -455,7 +434,8 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const jsonCache=new Map();
 function hubJSON(src){
   if(!jsonCache.has(src)){
-    const p=fetch(src,{cache:"default"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
+    const p=src.endsWith(".enc.json")?dash.json(src)   // private trackers: decrypted once the page is unlocked
+      :fetch(src,{cache:"default"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
     p.catch(()=>jsonCache.delete(src));          // a failed load may be retried
     jsonCache.set(src,p);
   }
@@ -513,7 +493,7 @@ const META={
     }
   },
   "asset-tracker":{
-    title:"Assets", icon:"📈", color:"#E24B4A", refresh:"refresh.yml", data:"data.json", staleH:36,   // twice daily
+    title:"Assets", icon:"📈", color:"#E24B4A", refresh:"refresh.yml", data:"data.enc.json", staleH:36,   // twice daily
     blurb:"My collector assets — Rolex & Patek watches, four Ferraris and my Porsche 997.2 Turbo S — real scrape history, auto-published each run.",
     preview:d=>{
       const a=d.assets||[];
@@ -548,7 +528,7 @@ const META={
     }
   },
   "property-tracker":{
-    title:"Properties", icon:"🏠", color:"#2a78d6", refresh:"refresh.yml", data:"data.json", staleH:150,   // Mon + Thu
+    title:"Properties", icon:"🏠", color:"#2a78d6", refresh:"refresh.yml", data:"data.enc.json", staleH:150,   // Mon + Thu
     blurb:"My three properties valued from real sold comps (local price model, not Zestimate/Redfin) — Menlo Park, SF and Lisbon, since each purchase, inflation-adjusted. Refreshed twice a week.",
     preview:d=>{
       const P=d.properties||[], R=d.ref||{};
@@ -573,7 +553,7 @@ const META={
     }
   },
   "gas-tracker":{
-    title:"Gas", icon:"⛽", color:"#2a78d6", refresh:"refresh.yml", data:"data.json", staleH:240,   // weekly (Tue)
+    title:"Gas", icon:"⛽", color:"#2a78d6", refresh:"refresh.yml", data:"data.enc.json", staleH:240,   // weekly (Tue)
     blurb:"Did the Volvo V60 cut gas use vs the Mini? Monarch fill-ups converted to gallons with EIA's weekly SF premium price, so the 2026 price spike doesn't distort it.",
     preview:d=>{
       const s=d.summary, pc=v=>(v>0?"+":"")+Math.round(v*100)+"%", r=v=>"$"+Math.round(v);
@@ -588,7 +568,7 @@ const META={
     }
   },
   "sc-dentist-tracker":{
-    title:"Dentist Reviews", icon:"🦷", color:"#3ad29f", refresh:"update.yml", data:"data.json", staleH:60,   // twice daily, date-only stamp
+    title:"Dentist Reviews", icon:"🦷", color:"#3ad29f", refresh:"update.yml", data:"data.enc.json", staleH:60,   // twice daily, date-only stamp
     blurb:"San Carlos dentist review & ranking tracker — auto-scrapes Google review counts daily and discovers new practices on its own.",
     preview:d=>{
       // our practice = data.json's ourPractice (first word, e.g. "Edgewood"), so a Google rename only needs updating there
@@ -876,11 +856,12 @@ function loadPreview(name,m,attempt=0){
   // preview. Pages serves fresh data within ~10 min, which is plenty for an at-a-glance stat.
   // Retry twice as a safety net so any transient hiccup still self-heals.
   const src=m.dataUrl||`https://${USER}.github.io/${name}/${m.data}`, PV="hub_pv:"+name;
-  /* The last computed preview (a few hundred bytes of public figures) is remembered, so a
+  /* The last computed preview (a few hundred bytes of headline figures) is remembered, so a
      repeat visit paints every card at once at its final height instead of waiting on ~2 MB of
      data files; the fresh data then replaces it in place. If the network fails, the
      remembered preview stays up and its badge keeps showing how old that data is. */
-  if(attempt===0){ const c=lsGet(PV); if(c&&c.res){ try{paintPreview(name,m,c.res);}catch(e){} } }
+  const locked=document.getElementById("gate")&&src.endsWith(".enc.json");   // nothing private is drawn before the unlock
+  if(attempt===0&&!locked){ const c=lsGet(PV); if(c&&c.res){ try{paintPreview(name,m,c.res);}catch(e){} } }
   const fail=()=>{
     const b=document.getElementById("pv-"+name);
     if(b&&!b._html) b.innerHTML='<span class="empty" style="font-size:12px">preview unavailable — reload to retry</span>';
