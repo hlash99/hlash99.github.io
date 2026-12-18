@@ -2,5 +2,9 @@
  "_about": "One-line insight per listed car, shown under its row on the hub. Keyed by VIN, or by the listing URL (no query string) when the row has no VIN. Written by Claude after a VIN lookup (Carfax, the listing's own write-up); leave a car out when there is nothing worth saying.",
  "ZHWUF5ZF8MLA16238": "Dealer says clean Carfax, but no free report to check it: owners and states unknown · on duPont since Dec 15",
  "https://bringatrailer.com/listing/1999-acura-nsx-t-14/": "Same owner since 2015 · Carfax damage entry Jul 2001, front bumper repainted · modified (coilovers, big brakes, body kit) · timing belt Mar 2022 · NY title",
- "1G1YF3D32R5603290": "Sold new in Missouri ($146k sticker) · Illinois title · clean Carfax per BaT · dealer bought it in 2026"
+ "1G1YF3D32R5603290": "Sold new in Missouri ($146k sticker) · Illinois title · clean Carfax per BaT · dealer bought it in 2026",
+ "ZHWUF5ZF9LLA15324": "CarGurus counts 6 owners and no accidents · no Carfax page for this VIN, so states unknown",
+ "ZHWUT5ZF3NLA19235": "California only · first owner leased it in Newbury Park Mar 2022 to Feb 2026 · 2 owners · no accidents on Carfax",
+ "ZHWUT5ZF4LLA15143": "3 owners · California 2020–2024, then California and Indiana · lease titled via Greenwich CT · no accidents on Carfax",
+ "ZHWUT5ZF6MLA16389": "Carfax accident Jun 19 2026, very minor damage · records in California, Nevada, New Jersey and Texas · no Florida"
 }
