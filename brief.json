@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:25-08:00",
+ "updated": "2026-12-17T19:25-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "328.86",
-  "change_pct": "+0.70%",
-  "dir": "up"
+  "price": "328.73",
+  "change_pct": "+0.66%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "329.80",
+   "change_pct": "+0.33%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -22,7 +29,7 @@
    "car": "1999 NSX-T 6-speed, modified",
    "color": "Formula Red / Onyx",
    "miles": "59k",
-   "price": "$75,000 bid, ends Dec 21",
+   "price": "$76,000 bid, ends Dec 21",
    "title": "Clean (New York)",
    "seller": "BaT auction (Local Partner)",
    "location": "New Jersey",
@@ -30,6 +37,35 @@
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
    "vin": "JH4NA2161XT000095"
+  },
+  {
+   "group": "Lamborghini Huracán EVO RWD"
+  },
+  {
+   "car": "2021 Huracán EVO RWD coupe",
+   "color": "Yellow / —",
+   "miles": "26k",
+   "price": "$259,995",
+   "title": "Title not stated",
+   "seller": "Motor Cars of Chicago",
+   "location": "Joliet, IL",
+   "flag": "New, history unconfirmed",
+   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF4MLA16057/642952",
+   "source": "duPont Registry",
+   "vin": "ZHWUF5ZF4MLA16057"
+  },
+  {
+   "car": "2021 Huracán EVO RWD coupe",
+   "color": "Blue / —",
+   "miles": "33k",
+   "price": "$249,991",
+   "title": "Title not stated",
+   "seller": "ABZ Motors",
+   "location": "Houston, TX",
+   "flag": "New, history unconfirmed",
+   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
+   "source": "duPont Registry",
+   "vin": "ZHWUF5ZF8MLA16238"
   },
   {
    "group": "Chevrolet Corvette Z06"
