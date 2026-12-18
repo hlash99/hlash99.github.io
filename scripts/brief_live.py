@@ -2,8 +2,8 @@
 """Server-side data for the hub's Morning Brief panel. Runs in GitHub Actions; no Claude.
 
 Writes live.json: date, weather (NWS), AAPL (stockanalysis.com), car listings (Cavallino
-Drift + duPont Registry + Bring a Trailer: black 458 Spider, NSX-T, Red Mist C8 Corvette Z06; the Z06 also
-from CorvetteForum's C8 classifieds) and news (NYT, NPR, BBC feeds). A source that fails keeps
+duPont Registry + Bring a Trailer: NSX-T, Lamborghini Huracán EVO RWD, Red Mist C8 Corvette Z06; the
+Z06 also from CorvetteForum's C8 classifieds) and news (NYT, NPR, BBC feeds). A source that fails keeps
 its previous value, so one bad fetch never blanks the panel.
 """
 import html
@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "live.json")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 LAT_LON = "37.4636,-122.1983"  # Menlo Park
-EXCLUDED_URLS = {"https://bringatrailer.com/listing/2014-ferrari-458-spider-40/"}  # about 7 years in Florida
+EXCLUDED_URLS = set()  # BaT auctions never to show
 # Listings that are not the car their title says. 463983602: CarGurus titled an E-Ray 2LZ convertible
 # (VIN 1G1YL3D42R5501246, 6.2L LT2) as a Z06; 461133627 is an E-Ray 3LZ coupe (1G1YM2D43R5200055)
 # titled the same way. Matched on the URL without its query string.
@@ -28,7 +28,16 @@ NOT_AS_TITLED_URLS = {"https://www.cargurus.com/details/463983602", "https://www
 # Bill Black Chevrolet's car is a Z06 2LZ coupe per GM's window sticker (2026-11-25).
 KNOWN_VINS = {"https://www.billblackauto.com/used/Chevrolet/2024-Chevrolet-Corvette-Z06-ecbe9037ac18317c333ce9bdb9fcf7e4.htm":
               "1G1YE2D3XR5604443"}
-MAX_458, MAX_NSX, MIN_MILES = 300000, 160000, 30000  # 458 and NSX
+MAX_NSX, MIN_MILES = 160000, 30000  # NSX-T: at or under the cap, more than this many miles
+# Huracán EVO RWD (coupe or Spyder, MY2020-2024): MORE than EVO_MIN_MILES, ask or bid UNDER MAX_EVO,
+# clean title, not in Florida (Hassan, 2026-12-17; this watch took the Ferrari's place).
+MAX_EVO, EVO_MIN_MILES = 260000, 25000
+EVO_TITLE = re.compile(r"Hurac[aá]n EVO (?:RWD|Rear[- ]Wheel[- ]Drive)", re.I)
+RWD_TEXT = re.compile(r"\bRWD\b|rear[- ]wheel[- ]drive|\bLP ?610-2\b", re.I)
+# Title brands: out on positive evidence only ("no salvage history", "clean title" don't trip it).
+TITLE_BRAND = re.compile(r"\b(?:salvage|rebuilt|branded|flood|lemon|buyback|junk)(?:[- ](?:law|damage))? (?:title|history|brand|buyback)\b"
+                         r"|\btitle (?:is |was )?(?:branded|salvage|rebuilt)\b|\bstructural damage\b", re.I)
+NO_BRAND = re.compile(r"\b(?:no|not|never|without|free of|non)\b[\w ,/-]{0,30}?\b(?:salvage|rebuilt|branded|flood|lemon|buyback|structural)\b[\w ,/-]{0,20}", re.I)
 BRIEF_DAYS = 3  # how long a CarGurus row from brief.json stays on the hub without a fresh brief
 Z06_MAX_PRICE = 100000  # Z06: ask (or current bid) under this; any mileage; anywhere in the US but Florida
 # Trim and body from the VIN (5th and 6th characters), checked against 47 CarGurus listings on
@@ -76,9 +85,6 @@ CF_SKIP = re.compile(r"\b(?:WTB|WTT|ISO|wanted|looking for|ready to buy|sold|clo
 FLORIDA = re.compile(r"\bFlorida\b|\bFL\b|\b(?:Miami|Tampa|Orlando|Jacksonville|Sarasota|Naples|Fort Lauderdale|"
                      r"Ft\.? Lauderdale|Boca Raton|West Palm|Palm Beach|Lakeland|Tallahassee|Fort Myers|Clearwater|"
                      r"St\.? Petersburg|Gainesville|Pensacola|Daytona|Destin)\b|\b(?i:located in) 3[234]\d{3}\b")
-# 458 Spider: black exterior only. The colour must START with Nero / Black (Nero Daytona, Nero DS,
-# Nero Stellato, Nero Noctis...), so "Grigio w/ black roof" or "White / Nero" (interior) don't pass.
-BLACK = re.compile(r"^\s*(?:(?:gloss|metallic|matte|satin)\s+)?(?:nero|black)\b", re.I)
 # C8 Z06: Red Mist exterior only (GM's Red Mist Metallic Tintcoat). Unknown colour is out too.
 # Page text only counts when it names Red Mist as the paint, so a "similar cars" strip can't pass a car.
 RED_MIST = re.compile(r"\bred[\s-]*mist\b", re.I)
@@ -155,10 +161,6 @@ def exterior(color):
     return (color or "").split(" / ")[0].strip()
 
 
-def is_black(color):
-    return bool(BLACK.search(exterior(color)))
-
-
 def is_red_mist(color):
     return bool(RED_MIST.search(exterior(color)))
 
@@ -176,32 +178,6 @@ def z06_paint(color, text=""):
 
 def money(n):
     return f"${n:,.0f}"
-
-
-def cavallino_458():
-    page = get("https://cavallinodrift.com/458spider/")
-    dealer = {v: html.unescape(h) for h, v in
-              re.findall(r'href="(https://[^"]+)"[^>]*aria-label="Dealer&#39;s listing for (\w+)', page)}
-    dealer.update({v: html.unescape(h) for h, v in
-                   re.findall(r'href="(https://[^"]+)"[^>]*aria-label="Dealer\'s listing for (\w+)', page)})
-    start = page.index(">Active listings")
-    body = page[start:page.index("<h2", start)]
-    rows = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
-        c = [html.unescape(re.sub(r"<[^>]+>", "", td)).strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
-        if len(c) < 8 or not c[7].startswith("ZFF"):
-            continue
-        miles, ask = int(re.sub(r"\D", "", c[2]) or 0), int(re.sub(r"\D", "", c[3]) or 0)
-        if miles <= MIN_MILES or not 0 < ask <= MAX_458:
-            continue
-        if not is_black(c[1]):
-            continue  # black 458s only; unknown ("— / —") is out too
-        seller, _, st = c[6].rpartition(",")
-        rows.append({"vin": c[7], "car": f"{c[0]} 458 Spider", "color": c[1], "miles": f"{round(miles / 1000)}k",
-                     "price": money(ask), "seller": seller.strip(), "location": st.strip(),
-                     "href": dealer.get(c[7]) or f"https://cavallinodrift.com/vin/?v={c[7]}",
-                     "source": "Cavallino Drift"})
-    return rows
 
 
 def dupont(path):
@@ -235,6 +211,80 @@ def dupont_nsx():
                      "miles": f"{round(miles / 1000)}k", "price": money(price),
                      "seller": (offer.get("seller") or {}).get("name", ""), "location": city,
                      "href": i["url"], "source": "duPont Registry"})
+    return rows
+
+
+def evo_drive(vin):
+    """"RWD" / "AWD" from a Huracán EVO VIN, or "" when it doesn't say. Sixth character: 5 is the
+    rear-drive EVO, 4 the AWD (ZHWUF5 / ZHWUT5 against ZHWUF4 / ZHWUT4; checked against duPont's
+    own "Drive Train" line on 2026-12-17). Fifth: F coupe, T Spyder."""
+    vin = (vin or "").upper()
+    if len(vin) != 17 or not vin.startswith("ZHW") or vin[4] not in "FT":
+        return ""
+    return {"5": "RWD", "4": "AWD"}.get(vin[5], "")
+
+
+def evo_name(year, vin, text=""):
+    spyder = (vin or "")[4:5].upper() == "T" or (not evo_drive(vin) and re.search(r"\bSpyder\b", text, re.I))
+    return f"{year} Huracán EVO RWD" + (" Spyder" if spyder else "")
+
+
+def title_brand(text):
+    m = TITLE_BRAND.search(NO_BRAND.sub(" ", text or ""))
+    return m.group(0) if m else None
+
+
+def dupont_evo():
+    """Used Huracán EVO RWD (MY2020-2024, coupe or Spyder): more than EVO_MIN_MILES, ask under
+    MAX_EVO, a US dealer outside Florida, no title brand. duPont files every EVO under one model,
+    so rear-drive comes from the VIN, else from the listing's own text. Each kept car's page is
+    read for a title brand and (when the VIN doesn't say) the drivetrain."""
+    base = "https://www.dupontregistry.com/used-lamborghini-huracan__evo-for-sale?year=2020-2024&sort=price_asc"
+    rows, seen = [], set()
+    for page_no in range(1, 9):
+        items = dupont_list(f"{base}&page={page_no}")
+        if not items:
+            if page_no == 1:
+                raise RuntimeError("duPont Huracán EVO results page lists no cars (URL or markup changed?)")
+            break
+        fresh = 0
+        for i in items:
+            vin = i.get("vehicleIdentificationNumber", "")
+            if vin in seen:
+                continue
+            seen.add(vin)
+            fresh += 1
+            year = int(i.get("vehicleModelDate") or 0)
+            miles = (i.get("mileageFromOdometer") or {}).get("value") or 0
+            offer = i.get("offers") or {}
+            price = offer.get("price") or 0
+            addr = (offer.get("seller") or {}).get("address") or {}
+            state = addr.get("addressRegion") or ""
+            state = STATES.get(state, state)
+            drive = evo_drive(vin)
+            tag = f"duPont EVO {year} {vin} {miles}mi ${price} {state}"
+            if not (2020 <= year <= 2024 and miles > EVO_MIN_MILES and 0 < price < MAX_EVO) or drive == "AWD":
+                continue  # the bulk: low miles, over the cap, no price, or an AWD car
+            if state == "FL" or state not in STATES.values():
+                print(f"{tag}: drop, {'Florida' if state == 'FL' else 'not in the US or location unknown'}", file=sys.stderr)
+                continue
+            text = visible_text(get(i["url"]))
+            if not drive and not RWD_TEXT.search(text):
+                print(f"{tag}: drop, rear-drive not shown by VIN or listing", file=sys.stderr)
+                continue
+            brand = title_brand(text)
+            if brand:
+                print(f"{tag}: drop, title ({brand})", file=sys.stderr)
+                continue
+            print(f"{tag}: keep", file=sys.stderr)
+            city = ", ".join(x for x in (addr.get("addressLocality"), state) if x)
+            rows.append({"vin": vin, "car": evo_name(year, vin, text), "color": i.get("color") or "—",
+                         "miles": f"{round(miles / 1000)}k", "price": money(price),
+                         "seller": (offer.get("seller") or {}).get("name", ""), "location": city,
+                         "href": i["url"], "source": "duPont Registry"})
+        if not fresh:
+            break
+    print(f"duPont EVO: {len(seen)} MY2020-2024 EVO listings read, {len(rows)} kept", file=sys.stderr)
     return rows
 
 
@@ -576,44 +626,54 @@ def brief_z06(today):
     return rows
 
 
-def bat_458(row, title):
-    """BaT 458s must be confirmed black: the Listing Details "... Paint" line, else the
-    write-up's "finished in ...". Fills colour and miles; None when it's out."""
+def bat_evo(row, title, blurb, miles):
+    """A BaT Huracán EVO RWD: odometer over EVO_MIN_MILES (from the title, else the Listing
+    Details), not in Florida, no title brand in the write-up. Fills miles, VIN, colour and
+    location; None when it's out or the mileage can't be read."""
     try:
         page = get(row["href"])
     except Exception as e:
-        print(f"BaT 458 {title}: drop, listing page failed ({e}), colour unknown", file=sys.stderr)
+        print(f"BaT EVO {title}: drop, listing page failed ({e})", file=sys.stderr)
         return None
     d = re.search(r"<strong>Listing Details</strong>(.*?)</ul>", page, re.S)
     items = [visible_text(li).strip() for li in re.findall(r"<li>(.*?)</li>", d.group(1), re.S)] if d else []
-    paint = next((m.group(1) for x in items for m in [re.match(r"(.+?)\s+Paint\b(?![- ]?Protection)", x)] if m), "")
-    if not paint:
-        ex = re.search(r'class="post-excerpt".*?</p>', page, re.S)
-        m = re.search(r"\bfinished in ([\w -]+?)(?: over\b|[,.])", visible_text(ex.group(0)) if ex else "", re.I)
-        paint = m.group(1).strip() if m else ""
-    if not is_black(paint):
-        print(f"BaT 458 {title}: drop, exterior {paint or 'unknown'}", file=sys.stderr)
+    ex = re.search(r'class="post-excerpt".*?</div>', page, re.S)
+    text = " ".join([title, blurb, visible_text(ex.group(0)) if ex else ""] + items)
+    if miles is None:
+        m = next((m for x in items for m in [re.match(r"~?([\d,]+)(k)? Miles", x)] if m), None)
+        miles = int(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1) if m else None
+    if miles is None or miles <= EVO_MIN_MILES:
+        print(f"BaT EVO {title}: drop, {miles if miles is not None else 'unknown'} miles", file=sys.stderr)
         return None
-    mi = next((x for x in items if re.search(r"\bMiles\b", x)), "")
-    m = re.match(r"~?([\d,]+)(k)? Miles", mi)
-    if m and row["miles"] == "—":
-        n = int(m.group(1).replace(",", "")) * (1000 if m.group(2) else 1)
-        if n <= MIN_MILES:
-            print(f"BaT 458 {title}: drop, {n} miles", file=sys.stderr)
-            return None
-        row["miles"] = f"{round(n / 1000)}k"
-    vin = re.search(r"\bZFF[A-Z0-9]{14}\b", " ".join(items))
+    brand = title_brand(text)
+    if brand:
+        print(f"BaT EVO {title}: drop, title ({brand})", file=sys.stderr)
+        return None
+    loc = re.search(r"<strong>Location</strong>:\s*<a[^>]*>(.*?)</a>", page, re.S)
+    place = re.sub(r"\s+\d{5}(-\d{4})?$", "", html.unescape(loc.group(1)).strip()) if loc else ""
+    st = re.search(r",\s*([A-Za-z ]+)$", place)
+    state = STATES.get(st.group(1).strip()) if st else None
+    if state == "FL":
+        print(f"BaT EVO {title}: drop, Florida ({place})", file=sys.stderr)
+        return None
+    vin = re.search(r"\bZHW[A-Z0-9]{14}\b", " ".join(items))
     if vin:
         row["vin"] = vin.group(0)
-    row["color"] = paint
-    print(f"BaT 458 {title}: keep, {paint}", file=sys.stderr)
+        if evo_drive(row["vin"]) == "AWD":
+            print(f"BaT EVO {title}: drop, VIN is an AWD car", file=sys.stderr)
+            return None
+    paint = next((m.group(1) for x in items for m in [re.match(r"(.+?)\s+Paint\b(?![- ]?Protection)", x)] if m), "")
+    year = re.search(r"\b20\d\d\b", title)
+    row.update(car=evo_name(year.group(0) if year else "", row.get("vin"), title), color=paint or "—",
+               miles=f"{round(miles / 1000)}k", location=(place[:st.start()] + ", " + state) if state else place)
+    print(f"BaT EVO {title}: keep, {miles} miles ({row['location']})", file=sys.stderr)
     return row
 
 
 def bat_live():
     page = get("https://bringatrailer.com/auctions/")
     data = json.loads(re.search(r"var auctionsCurrentInitialData = (\{.*?\});\s*\n", page, re.S).group(1))
-    spiders, nsx, z06, n_z06 = [], [], [], 0
+    evo, nsx, z06, n_z06 = [], [], [], 0
     for x in data.get("items", []):
         title, url, bid = html.unescape(x.get("title", "")), x.get("url", ""), x.get("current_bid") or 0
         if url in EXCLUDED_URLS or not x.get("active"):
@@ -626,10 +686,10 @@ def bat_live():
         row = {"car": title[:60], "color": "—", "miles": f"{miles // 1000}k" if miles else "—",
                "price": f"{money(bid)} bid, ends {end}", "seller": "BaT auction", "location": "",
                "href": url, "source": "BaT"}
-        if "458 Spider" in title and over and bid <= MAX_458:
-            row = bat_458(row, title)
+        if EVO_TITLE.search(title) and bid < MAX_EVO:
+            row = bat_evo(row, title, blurb, miles)
             if row:
-                spiders.append(row)
+                evo.append(row)
         elif re.search(r"(1997|1998|1999|2000|2001) Acura NSX-T 6-Speed", title) and over and bid <= MAX_NSX:
             nsx.append(row)
         elif re.search(r"\b20(2[3-9]|3\d) Chevrolet Corvette Z06\b", title) and bid < Z06_MAX_PRICE:
@@ -638,7 +698,7 @@ def bat_live():
             if row:
                 z06.append(row)
     Z06_CHECKED["BaT"] = n_z06
-    return spiders, nsx, z06
+    return evo, nsx, z06
 
 
 _STOP = set("""about after again against ahead amid among back been before being could does down
@@ -858,16 +918,17 @@ def main():
         if r.get("source"):
             prev_rows[r["source"]].append(r)
     keep = lambda *src: [r for x in src for r in prev_rows.get(x, [])]
-    spider = attempt("cavallino", cavallino_458, keep("Cavallino Drift"), stale)
     is_z06 = lambda r: "Z06" in r.get("car", "")
-    nsx = attempt("dupont", dupont_nsx, [r for r in keep("duPont Registry") if not is_z06(r)], stale)
+    is_evo = lambda r: "EVO RWD" in r.get("car", "")
+    evo = attempt("dupont_evo", dupont_evo, [r for r in keep("duPont Registry") if is_evo(r)], stale)
+    nsx = attempt("dupont", dupont_nsx, [r for r in keep("duPont Registry") if "NSX" in r.get("car", "")], stale)
     z06 = attempt("dupont_z06", dupont_z06, [r for r in keep("duPont Registry") if is_z06(r)], stale)
     cf = attempt("corvetteforum", corvetteforum_z06, keep("CorvetteForum"), stale)
     bat = attempt("bat", bat_live, None, stale)
-    bat_s, bat_n, bat_z = bat if bat else ([], [], [])
+    bat_e, bat_n, bat_z = bat if bat else ([], [], [])
     if bat is None:
         for r in keep("BaT"):
-            (bat_z if is_z06(r) else bat_n if "NSX" in r["car"] else bat_s).append(r)
+            (bat_z if is_z06(r) else bat_n if "NSX" in r["car"] else bat_e if is_evo(r) else []).append(r)
 
     def finish(rows):
         out = []
@@ -889,9 +950,9 @@ def main():
             out.append(r)
         return out
 
-    nsx_rows, spider_rows, z06_rows = finish(nsx + bat_n), finish(spider + bat_s), finish(z06 + cf + bat_z + brief_z06(today))
-    spider_rows = [r for r in spider_rows if is_black(r.get("color"))]  # also screens fallback rows
+    nsx_rows, evo_rows, z06_rows = finish(nsx + bat_n), finish(evo + bat_e), finish(z06 + cf + bat_z + brief_z06(today))
     first_amount = lambda r: int(re.sub(r"\D", "", str(r.get("price", "")).split(" ")[0]) or 0)
+    evo_rows = [r for r in evo_rows if is_evo(r) and first_amount(r) < MAX_EVO]  # also screens fallback rows
     # Red Mist, under the cap and not a 1LZ: also screens fallback rows kept from an older run.
     z06_rows = [r for r in z06_rows if is_red_mist(r.get("color")) and first_amount(r) < Z06_MAX_PRICE
                 and not re.search(r"\b1LZ\b", r.get("car", ""))]
@@ -906,8 +967,8 @@ def main():
     cars = []
     if nsx_rows:
         cars += [{"group": "Acura NSX-T"}] + nsx_rows
-    if spider_rows:
-        cars += [{"group": "Ferrari 458 Spider"}] + spider_rows
+    if evo_rows:
+        cars += [{"group": "Lamborghini Huracán EVO RWD"}] + evo_rows
     cars += [{"group": "Chevrolet Corvette Z06"}] + z06_rows  # header even when empty: the watch is on
 
     # Things that matter to Hassan go first; headlines only fill what's left.
@@ -942,7 +1003,7 @@ def main():
         return "No bids" if not n else f"${n / 1e6:.1f}M bid" if n >= 1e6 else f"${round(n / 1000)}k bid" if n >= 1000 else f"{money(n)} bid"
 
     prev_alerts = prev.get("alerts") or {}
-    for r in nsx_rows + spider_rows + z06_rows:
+    for r in nsx_rows + evo_rows + z06_rows:
         key = r.get("vin") or r["href"]
         old_row = was.get(key)
         label = r["car"].replace(" 6-speed", "")
@@ -957,8 +1018,8 @@ def main():
                           {"kind": "car", "label": "Price cut", "stat": price_stat(r), "dir": "down", "source": r.get("source", "")}))
     alerts = merge_alerts(prev, found, today)
     # A car alert lives only while its car is still on the list: a listing that is gone, or that
-    # a filter now rejects (non-black 458, Z06 over the price cap), stops surfacing at once.
-    shown = {r.get("vin") or r["href"] for r in nsx_rows + spider_rows + z06_rows}
+    # a filter now rejects (an EVO or Z06 over its price cap), stops surfacing at once.
+    shown = {r.get("vin") or r["href"] for r in nsx_rows + evo_rows + z06_rows}
     car_key = lambda k: k[4:] if k.startswith("car:") else k[5:].rsplit(":", 1)[0] if k.startswith("drop:") else None
     alerts = {k: v for k, v in alerts.items() if v.get("kind") != "car" or car_key(k) in shown}
     picks = [tile(v["title"], v["href"], v.get("source", ""), v.get("kind", "you"), v.get("label"), v.get("stat") or "New", v.get("dir"))

@@ -1048,7 +1048,7 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
        watches always show, so an empty one reads as "on, nothing fits" instead of vanishing. */
     const cars=(b.cars||[]).filter(c=>!c.group),zw=b.z06_watch;
     if((b.cars||[]).length){
-      const MODELS=[["NSX-T",/NSX/,"’97–’01 manual targa · under $160k"],["458 Spider",/458/,"Black · under $300k"],
+      const MODELS=[["NSX-T",/NSX/,"’97–’01 manual targa · under $160k"],["EVO RWD",/Hurac/,"Huracán · 25k+ mi · under $260k"],
                     ["Z06",/Z06/,"Red Mist · lift · under $100k"]];
       const panel=el("div","bf-cars"),head=el("div","bc-head");
       head.append(el("span","bc-h","🏎️ Car watch"),el("span","bc-n",cars.length+(cars.length===1?" listing":" listings")));
@@ -1064,7 +1064,7 @@ const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
           const r=el(c.href?"a":"div","bc-row");if(c.href){r.href=c.href;r.target="_blank";r.rel="noopener";}
           if(n&&cap)r.style.setProperty("--w",Math.min(100,n/1000/cap*100).toFixed(1)+"%");   // look only: price vs the watch's cap
           const p=el("div","bc-p",n?"$"+Math.round(n/1000)+"k":"—");if(bid)p.append(el("small",null,"bid"));
-          const spec=String(c.car).replace(/Acura |Chevrolet |Ferrari |Corvette |NSX-T ?|Z06 ?|458 Spider ?/gi,"").replace(/6-speed/i,"6-spd").trim();
+          const spec=String(c.car).replace(/Acura |Chevrolet |Lamborghini |Corvette |NSX-T ?|Z06 ?|Huracán EVO RWD ?/gi,"").replace(/6-speed/i,"6-spd").trim();
           const l1=el("div","bc-1",[spec,c.miles&&c.miles!=="—"?c.miles+" mi":""].filter(Boolean).join(" · "));
           const a=carAlert[c.href],isNew=/\bNew\b/.test(c.flag||"")||(a&&/new/i.test(a.label||""));
           if(isNew)l1.append(el("i","bc-new","New"));
