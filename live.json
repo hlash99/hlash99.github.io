@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-17T17:04-08:00",
+ "updated": "2026-12-17T18:24-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
-  "high": 61,
+  "high": 65,
   "low": 43,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "329.60",
-   "change_pct": "+0.26%",
+   "price": "329.68",
+   "change_pct": "+0.29%",
    "dir": "up"
   }
  },
@@ -62,7 +62,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$85,000 bid, ends Dec 19",
+   "price": "$86,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
