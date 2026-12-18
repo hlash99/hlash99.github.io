@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-18T08:07-08:00",
+ "updated": "2026-12-18T10:58-08:00",
  "date": "2026-12-18",
  "date_line": "Friday · December 18 2026",
  "weather": {
   "high": 65,
   "low": 42,
-  "summary": "Sunny",
-  "icon": "sun"
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "335.75",
-  "change_pct": "+2.13%",
+  "price": "337.90",
+  "change_pct": "+2.79%",
   "dir": "up"
  },
  "cars": [
@@ -80,7 +80,7 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Live Updates: Mamdani and Hochul Attend Liang Jiecai’s Funeral",
+   "title": "Live Updates: Family and Officials Proclaim ‘We Are Jacky’ at Liang’s Funeral",
    "href": "https://www.nytimes.com/live/2026/12/18/nyregion/jacky-liang-funeral",
    "source": "NYT"
   },
@@ -99,16 +99,16 @@
    "source": "BBC"
   },
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "How Arbitration Firms Are Setting Sky-High Prices for Medical Care",
-   "href": "https://www.nytimes.com/2026/12/18/us/medical-prices-arbitrators.html",
-   "source": "NYT"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Is cheaper gasoline on the way? Congress votes to make E15 legal year-round",
+   "href": "https://www.npr.org/2026/12/18/nx-s1-5823849/e15-cheaper-gasoline-ethanol-farm-bill",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Live Updates: Mamdani and Hochul Attend Liang Jiecai’s Funeral",
+   "title": "Live Updates: Family and Officials Proclaim ‘We Are Jacky’ at Liang’s Funeral",
    "href": "https://www.nytimes.com/live/2026/12/18/nyregion/jacky-liang-funeral",
    "source": "NYT"
   },
@@ -123,9 +123,9 @@
    "source": "BBC"
   },
   {
-   "title": "How Arbitration Firms Are Setting Sky-High Prices for Medical Care",
-   "href": "https://www.nytimes.com/2026/12/18/us/medical-prices-arbitrators.html",
-   "source": "NYT"
+   "title": "Is cheaper gasoline on the way? Congress votes to make E15 legal year-round",
+   "href": "https://www.npr.org/2026/12/18/nx-s1-5823849/e15-cheaper-gasoline-ethanol-farm-bill",
+   "source": "NPR"
   }
  ],
  "alerts": {
@@ -178,9 +178,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
