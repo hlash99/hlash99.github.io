@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:47-08:00",
+ "updated": "2026-12-17T17:04-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "329.80",
-   "change_pct": "+0.33%",
+   "price": "329.60",
+   "change_pct": "+0.26%",
    "dir": "up"
   }
  },
@@ -35,23 +35,11 @@
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
    "source": "BaT",
    "title": "Title not stated",
-   "flag": "History unconfirmed"
+   "flag": "History unconfirmed",
+   "note": "Same owner since 2015 · Carfax damage entry Jul 2001, front bumper repainted · modified (coilovers, big brakes, body kit) · timing belt Mar 2022 · NY title"
   },
   {
    "group": "Lamborghini Huracán EVO RWD"
-  },
-  {
-   "vin": "ZHWUF5ZF4MLA16057",
-   "car": "2021 Huracán EVO RWD",
-   "color": "Yellow",
-   "miles": "26k",
-   "price": "$259,995",
-   "seller": "Motor Cars of Chicago",
-   "location": "Joliet, IL",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF4MLA16057/642952",
-   "source": "duPont Registry",
-   "title": "Title not stated",
-   "flag": "New, History unconfirmed"
   },
   {
    "vin": "ZHWUF5ZF8MLA16238",
@@ -64,7 +52,8 @@
    "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
    "source": "duPont Registry",
    "title": "Title not stated",
-   "flag": "New, History unconfirmed"
+   "flag": "New, History unconfirmed",
+   "note": "Dealer says clean Carfax, but no free report to check it: owners and states unknown · on duPont since Dec 15"
   },
   {
    "group": "Chevrolet Corvette Z06"
@@ -81,19 +70,11 @@
    "vin": "1G1YF3D32R5603290",
    "flags": [],
    "title": "Title not stated",
-   "flag": "History unconfirmed"
+   "flag": "History unconfirmed",
+   "note": "Sold new in Missouri ($146k sticker) · Illinois title · clean Carfax per BaT · dealer bought it in 2026"
   }
  ],
  "items": [
-  {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 2021 Huracán EVO RWD, 26k mi, Joliet, IL",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF4MLA16057/642952",
-   "source": "duPont Registry",
-   "stat": "$259,995",
-   "alert": true
-  },
   {
    "kind": "car",
    "label": "NEW LISTING",
@@ -127,6 +108,14 @@
    "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
    "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "The EU fines TikTok $2 billion over its 'addictive' design",
+   "href": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
+   "source": "NPR",
+   "stat": "$2 billion"
   }
  ],
  "news": [
@@ -169,15 +158,6 @@
    "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consor",
    "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
    "date": "2026-12-14"
-  },
-  "car:ZHWUF5ZF4MLA16057": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$259,995",
-   "source": "duPont Registry",
-   "title": "New listing: 2021 Huracán EVO RWD, 26k mi, Joliet, IL",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF4MLA16057/642952",
-   "date": "2026-12-17"
   },
   "car:ZHWUF5ZF8MLA16238": {
    "kind": "car",

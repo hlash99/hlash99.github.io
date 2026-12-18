@@ -906,6 +906,10 @@ def main():
     seen = dict(prev.get("first_seen") or {})
     first_run = not seen
     history = json.load(open(os.path.join(ROOT, "data", "car_history.json")))
+    try:  # one-line insights from a VIN lookup, shown under the car's row
+        notes = json.load(open(os.path.join(ROOT, "data", "car_notes.json")))
+    except (OSError, ValueError):
+        notes = {}
     stale = []
     now = pacific_now()
     today = now.strftime("%Y-%m-%d")
@@ -947,6 +951,11 @@ def main():
             flags += r.get("flags") or []
             clean = r.get("vin") in history.get("_clean_title", [])
             r = dict(r, title="Clean (Carfax)" if clean else r.get("stated_title") or "Title not stated", flag=", ".join(flags))
+            note = notes.get(r.get("vin", "")) or notes.get(r["href"].split("?")[0])
+            if note:
+                r["note"] = note
+            else:
+                r.pop("note", None)
             out.append(r)
         return out
 
