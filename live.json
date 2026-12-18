@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-18T10:58-08:00",
+ "updated": "2026-12-18T14:50-08:00",
  "date": "2026-12-18",
  "date_line": "Friday · December 18 2026",
  "weather": {
   "high": 65,
   "low": 42,
-  "summary": "Mostly Sunny",
+  "summary": "Partly Sunny",
   "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "337.90",
-  "change_pct": "+2.79%",
-  "dir": "up"
+  "price": "337.76",
+  "change_pct": "+2.75%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "337.88",
+   "change_pct": "+0.04%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -80,8 +87,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Live Updates: Family and Officials Proclaim ‘We Are Jacky’ at Liang’s Funeral",
-   "href": "https://www.nytimes.com/live/2026/12/18/nyregion/jacky-liang-funeral",
+   "title": "Mourners Gather at Jacky Liang’s Funeral, Saying They See Themselves in Him",
+   "href": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html",
    "source": "NYT"
   },
   {
@@ -108,8 +115,8 @@
  ],
  "news": [
   {
-   "title": "Live Updates: Family and Officials Proclaim ‘We Are Jacky’ at Liang’s Funeral",
-   "href": "https://www.nytimes.com/live/2026/12/18/nyregion/jacky-liang-funeral",
+   "title": "Mourners Gather at Jacky Liang’s Funeral, Saying They See Themselves in Him",
+   "href": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html",
    "source": "NYT"
   },
   {
@@ -143,8 +150,8 @@
   "checked": 82,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 61,
-   "BaT": 3
+   "CorvetteForum": 62,
+   "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
