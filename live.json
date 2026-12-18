@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-17T19:26-08:00",
- "date": "2026-12-17",
- "date_line": "Thursday · December 17 2026",
+ "updated": "2026-12-18T01:42-08:00",
+ "date": "2026-12-18",
+ "date_line": "Friday · December 18 2026",
  "weather": {
   "high": 65,
   "low": 43,
-  "summary": "Tomorrow · Patchy Fog then Mostly ",
+  "summary": "Tomorrow · Patchy Fog then Sunny",
   "icon": "fog"
  },
  "stock": {
@@ -15,9 +15,9 @@
   "dir": "up",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "329.68",
-   "change_pct": "+0.29%",
+   "label": "Pre-market",
+   "price": "330.49",
+   "change_pct": "+0.53%",
    "dir": "up"
   }
  },
@@ -85,22 +85,25 @@
    "alert": true
   },
   {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 1999 Acura NSX-T 6-Speed",
-   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
-   "source": "BaT",
-   "stat": "$76k bid",
-   "alert": true
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
+   "source": "NYT"
   },
   {
-   "kind": "science",
-   "label": "KHODADOUST PAPER",
-   "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consor",
-   "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
-   "source": "PubMed",
-   "stat": "New",
-   "alert": true
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Morning news brief",
+   "href": "https://www.npr.org/2026/12/18/nx-s1-6075972/morning-news-brief",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Palace statement was 'reasonable', Burnham says",
+   "href": "https://www.bbc.co.uk/news/videos/cx9877qvz432o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "tech",
@@ -108,57 +111,31 @@
    "title": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
    "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "The EU fines TikTok $2 billion over its 'addictive' design",
-   "href": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
-   "source": "NPR",
-   "stat": "$2 billion"
   }
  ],
  "news": [
   {
-   "title": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
-   "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
+   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
    "source": "NYT"
   },
   {
-   "title": "The EU fines TikTok $2 billion over its 'addictive' design",
-   "href": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
+   "title": "Morning news brief",
+   "href": "https://www.npr.org/2026/12/18/nx-s1-6075972/morning-news-brief",
    "source": "NPR"
   },
   {
-   "title": "House of Lords to be scrapped in Burnham's 10-year plan as Palace seeks assurances on details",
-   "href": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o?at_medium=RSS&at_campaign=rss",
+   "title": "Palace statement was 'reasonable', Burnham says",
+   "href": "https://www.bbc.co.uk/news/videos/cx9877qvz432o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
-   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
+   "title": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
+   "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
   }
  ],
  "alerts": {
-  "car:https://bringatrailer.com/listing/1999-acura-nsx-t-14/": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$76k bid",
-   "source": "BaT",
-   "title": "New listing: 1999 Acura NSX-T 6-Speed",
-   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
-   "date": "2026-12-14"
-  },
-  "paper:43185216": {
-   "kind": "science",
-   "label": "Khodadoust paper",
-   "stat": "New",
-   "source": "PubMed",
-   "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consor",
-   "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
-   "date": "2026-12-14"
-  },
   "car:ZHWUF5ZF8MLA16238": {
    "kind": "car",
    "label": "New listing",
