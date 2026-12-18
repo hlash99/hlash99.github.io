@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:24-08:00",
+ "updated": "2026-12-17T19:26-08:00",
  "date": "2026-12-17",
  "date_line": "Thursday · December 17 2026",
  "weather": {
@@ -103,9 +103,9 @@
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
    "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
   },
@@ -120,7 +120,7 @@
  ],
  "news": [
   {
-   "title": "Howard Lutnick to Face Senate Grilling About Nvidia and Jensen Huang",
+   "title": "Senators Skewer Howard Lutnick on Nvidia, Chips and China",
    "href": "https://www.nytimes.com/2026/12/17/business/economy/lutnick-nvidia-testimony-congress.html",
    "source": "NYT"
   },
@@ -135,9 +135,9 @@
    "source": "BBC"
   },
   {
-   "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
-   "href": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
-   "source": "NPR"
+   "title": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+   "href": "https://www.nytimes.com/2026/12/17/us/politics/trump-republicans-epstein-veto-congress.html",
+   "source": "NYT"
   }
  ],
  "alerts": {
