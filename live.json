@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-19T00:06-08:00",
+ "updated": "2026-12-19T08:25-08:00",
  "date": "2026-12-19",
  "date_line": "Saturday · December 19 2026",
  "weather": {
   "high": 65,
-  "low": 42,
-  "summary": "Tomorrow · Mostly Sunny",
+  "low": 45,
+  "summary": "Mostly Sunny",
   "icon": "partly"
  },
  "stock": {
@@ -62,7 +62,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$92,500 bid, ends Dec 19",
+   "price": "$93,000 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -85,54 +85,54 @@
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Isn’t the Only President That Jensen Huang Pushed on China",
-   "href": "https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
+   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
    "source": "NYT"
   },
   {
-   "kind": "sports",
-   "label": "SPORTS",
-   "title": "MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed",
-   "href": "https://www.npr.org/2026/12/19/g-s1-160537/mlb-commissioner-rob-manfred-sends-memo-to-clubs-that-special-pride-night-uniforms-no-longer-allowed",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "As in-laws take their property, these widows have no time to mourn",
+   "href": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Cambridge chancellor denies misconduct towards students after university investigation",
-   "href": "https://www.bbc.co.uk/news/articles/c60747znxpkro?at_medium=RSS&at_campaign=rss",
+   "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+   "href": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "economy",
    "label": "ECONOMY",
-   "title": "U.S. Adds Dozens of Companies to Trade Blacklist",
-   "href": "https://www.nytimes.com/2026/12/18/business/economy/commerce-entity-list.html",
-   "source": "NYT"
+   "title": "High fuel costs are eating into city budgets, which has a domino effect",
+   "href": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Trump Isn’t the Only President That Jensen Huang Pushed on China",
-   "href": "https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html",
+   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
+   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
    "source": "NYT"
   },
   {
-   "title": "MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed",
-   "href": "https://www.npr.org/2026/12/19/g-s1-160537/mlb-commissioner-rob-manfred-sends-memo-to-clubs-that-special-pride-night-uniforms-no-longer-allowed",
+   "title": "As in-laws take their property, these widows have no time to mourn",
+   "href": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
    "source": "NPR"
   },
   {
-   "title": "Cambridge chancellor denies misconduct towards students after university investigation",
-   "href": "https://www.bbc.co.uk/news/articles/c60747znxpkro?at_medium=RSS&at_campaign=rss",
+   "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+   "href": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "U.S. Adds Dozens of Companies to Trade Blacklist",
-   "href": "https://www.nytimes.com/2026/12/18/business/economy/commerce-entity-list.html",
-   "source": "NYT"
+   "title": "High fuel costs are eating into city budgets, which has a domino effect",
+   "href": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
+   "source": "NPR"
   }
  ],
  "alerts": {
