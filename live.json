@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:49-08:00",
+ "updated": "2026-12-19T10:29-08:00",
  "date": "2026-12-19",
  "date_line": "Saturday · December 19 2026",
  "weather": {
@@ -57,21 +57,6 @@
   },
   {
    "group": "Chevrolet Corvette Z06"
-  },
-  {
-   "car": "2024 Corvette Z06 3LZ convertible",
-   "color": "Red Mist Metallic Tintcoat",
-   "miles": "8k",
-   "price": "$93,000 bid, ends Dec 19",
-   "seller": "BaT auction",
-   "location": "Baton Rouge, LA",
-   "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
-   "source": "BaT",
-   "vin": "1G1YF3D32R5603290",
-   "flags": [],
-   "title": "Title not stated",
-   "flag": "History unconfirmed",
-   "note": "Sold new in Missouri ($146k sticker) · Illinois title · clean Carfax per BaT · dealer bought it in 2026"
   }
  ],
  "items": [
@@ -87,8 +72,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
-   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
+   "title": "U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions",
+   "href": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
    "source": "NYT"
   },
   {
@@ -106,17 +91,17 @@
    "source": "BBC"
   },
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "High fuel costs are eating into city budgets, which has a domino effect",
-   "href": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
-   "source": "NPR"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti",
+   "href": "https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
-   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
+   "title": "U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions",
+   "href": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
    "source": "NYT"
   },
   {
@@ -130,9 +115,9 @@
    "source": "BBC"
   },
   {
-   "title": "High fuel costs are eating into city budgets, which has a domino effect",
-   "href": "https://www.npr.org/2026/12/19/nx-s1-6047805/diesel-fuel-gas-city-budgets-cities",
-   "source": "NPR"
+   "title": "Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti",
+   "href": "https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html",
+   "source": "NYT"
   }
  ],
  "alerts": {
@@ -147,11 +132,11 @@
   }
  },
  "z06_watch": {
-  "checked": 83,
+  "checked": 82,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 62,
-   "BaT": 3
+   "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
