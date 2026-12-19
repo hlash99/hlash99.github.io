@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T19:26-08:00",
- "date": "2026-12-18",
- "date_line": "Friday · December 18 2026",
+ "updated": "2026-12-19T00:06-08:00",
+ "date": "2026-12-19",
+ "date_line": "Saturday · December 19 2026",
  "weather": {
-  "high": 66,
+  "high": 65,
   "low": 42,
   "summary": "Tomorrow · Mostly Sunny",
   "icon": "partly"
@@ -92,10 +92,10 @@
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "House ethics panel refers Rep. Cory Mills for criminal investigation",
-   "href": "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
+   "kind": "sports",
+   "label": "SPORTS",
+   "title": "MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed",
+   "href": "https://www.npr.org/2026/12/19/g-s1-160537/mlb-commissioner-rob-manfred-sends-memo-to-clubs-that-special-pride-night-uniforms-no-longer-allowed",
    "source": "NPR"
   },
   {
@@ -120,8 +120,8 @@
    "source": "NYT"
   },
   {
-   "title": "House ethics panel refers Rep. Cory Mills for criminal investigation",
-   "href": "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
+   "title": "MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed",
+   "href": "https://www.npr.org/2026/12/19/g-s1-160537/mlb-commissioner-rob-manfred-sends-memo-to-clubs-that-special-pride-night-uniforms-no-longer-allowed",
    "source": "NPR"
   },
   {
