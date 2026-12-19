@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-18T19:25-08:00",
- "date": "2026-12-18",
- "date_line": "Friday · December 18 2026",
+ "updated": "2026-12-19T08:25-08:00",
+ "date": "2026-12-19",
+ "date_line": "Saturday · December 19 2026",
  "weather": {
-  "high": 65,
-  "low": 42,
+  "high": 63,
+  "low": 43,
   "icon": "partly",
-  "summary": "Partly sunny"
+  "summary": "Increasing clouds"
  },
  "stock": {
   "symbol": "AAPL",
   "price": "337.76",
   "change_pct": "+2.75%",
   "dir": "up",
-  "session": "Close",
+  "session": "Close Fri",
   "after": {
    "label": "After hours",
-   "price": "338.62",
+   "price": "338.63",
    "change_pct": "+0.26%",
    "dir": "up"
   }
@@ -49,7 +49,7 @@
    "title": "Clean (CarGurus)",
    "seller": "6677 Auto",
    "location": "Irvine, CA",
-   "flag": "New, history unconfirmed",
+   "flag": "History unconfirmed",
    "href": "https://www.cargurus.com/details/466907380",
    "source": "CarGurus",
    "vin": "ZHWUF5ZF9LLA15324"
@@ -62,7 +62,7 @@
    "title": "Title not stated",
    "seller": "ABZ Motors",
    "location": "Houston, TX",
-   "flag": "New, history unconfirmed",
+   "flag": "History unconfirmed",
    "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
    "source": "duPont Registry",
    "vin": "ZHWUF5ZF8MLA16238"
@@ -75,7 +75,7 @@
    "title": "Clean (Carfax)",
    "seller": "Motorenn Inc",
    "location": "Los Angeles, CA",
-   "flag": "New",
+   "flag": "",
    "href": "https://www.cargurus.com/details/466640771",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF3NLA19235"
@@ -88,7 +88,7 @@
    "title": "Clean (Carfax)",
    "seller": "Texas Autos Direct",
    "location": "Mesquite, TX",
-   "flag": "New",
+   "flag": "",
    "href": "https://www.cargurus.com/details/464960942",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF4LLA15143"
@@ -101,7 +101,7 @@
    "title": "Clean (CarGurus)",
    "seller": "Barrett Auto Gallery",
    "location": "San Juan, TX",
-   "flag": "New",
+   "flag": "",
    "href": "https://www.cargurus.com/details/453415565",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF6MLA16389"
