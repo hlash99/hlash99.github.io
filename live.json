@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:29-08:00",
+ "updated": "2026-12-19T13:26-08:00",
  "date": "2026-12-19",
  "date_line": "Saturday · December 19 2026",
  "weather": {
@@ -79,8 +79,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "As in-laws take their property, these widows have no time to mourn",
-   "href": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
+   "title": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
+   "href": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
    "source": "NPR"
   },
   {
@@ -105,8 +105,8 @@
    "source": "NYT"
   },
   {
-   "title": "As in-laws take their property, these widows have no time to mourn",
-   "href": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
+   "title": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
+   "href": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
    "source": "NPR"
   },
   {
@@ -132,10 +132,10 @@
   }
  },
  "z06_watch": {
-  "checked": 82,
+  "checked": 81,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 62,
+   "CorvetteForum": 61,
    "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
