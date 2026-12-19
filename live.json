@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-18T14:50-08:00",
+ "updated": "2026-12-18T18:16-08:00",
  "date": "2026-12-18",
  "date_line": "Friday · December 18 2026",
  "weather": {
-  "high": 65,
+  "high": 66,
   "low": 42,
-  "summary": "Partly Sunny",
+  "summary": "Tomorrow · Mostly Sunny",
   "icon": "partly"
  },
  "stock": {
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "337.88",
-   "change_pct": "+0.04%",
+   "price": "338.62",
+   "change_pct": "+0.26%",
    "dir": "up"
   }
  },
@@ -62,7 +62,7 @@
    "car": "2024 Corvette Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat",
    "miles": "8k",
-   "price": "$86,000 bid, ends Dec 19",
+   "price": "$92,500 bid, ends Dec 19",
    "seller": "BaT auction",
    "location": "Baton Rouge, LA",
    "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
@@ -87,8 +87,23 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Mourners Gather at Jacky Liang’s Funeral, Saying They See Themselves in Him",
-   "href": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html",
+   "title": "Luigi Mangione Sentenced to 35 Years in Killing of UnitedHealthcare CEO",
+   "href": "https://www.nytimes.com/2026/12/18/nyregion/luigi-mangione-sentence-prison.html",
+   "source": "NYT",
+   "stat": "35 Years"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Rep. Cory Mills referred to DOJ over cash payments, alleged misconduct",
+   "href": "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
+   "source": "NPR"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Isn’t the Only President That Jensen Huang Pushed on China",
+   "href": "https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html",
    "source": "NYT"
   },
   {
@@ -96,42 +111,28 @@
    "label": "POLITICS",
    "title": "Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts",
    "href": "https://www.npr.org/2026/12/18/nx-s1-6076328/farm-bill-snap-food-assistance-delay-cuts",
-   "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Britain can't be a 'museum state', says Burnham on Lords plans",
-   "href": "https://www.bbc.co.uk/news/articles/c9rkggkp74lpo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Is cheaper gasoline on the way? Congress votes to make E15 legal year-round",
-   "href": "https://www.npr.org/2026/12/18/nx-s1-5823849/e15-cheaper-gasoline-ethanol-farm-bill",
    "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Mourners Gather at Jacky Liang’s Funeral, Saying They See Themselves in Him",
-   "href": "https://www.nytimes.com/2026/12/18/nyregion/jacky-liang-funeral-service.html",
+   "title": "Luigi Mangione Sentenced to 35 Years in Killing of UnitedHealthcare CEO",
+   "href": "https://www.nytimes.com/2026/12/18/nyregion/luigi-mangione-sentence-prison.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Rep. Cory Mills referred to DOJ over cash payments, alleged misconduct",
+   "href": "https://www.npr.org/2026/12/18/nx-s1-6085720/cory-mills-investigation-doj-ethics-cash",
+   "source": "NPR"
+  },
+  {
+   "title": "Trump Isn’t the Only President That Jensen Huang Pushed on China",
+   "href": "https://www.nytimes.com/2026/12/18/us/politics/jensen-huang-trump-biden-china.html",
    "source": "NYT"
   },
   {
    "title": "Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts",
    "href": "https://www.npr.org/2026/12/18/nx-s1-6076328/farm-bill-snap-food-assistance-delay-cuts",
-   "source": "NPR"
-  },
-  {
-   "title": "Britain can't be a 'museum state', says Burnham on Lords plans",
-   "href": "https://www.bbc.co.uk/news/articles/c9rkggkp74lpo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "title": "Is cheaper gasoline on the way? Congress votes to make E15 legal year-round",
-   "href": "https://www.npr.org/2026/12/18/nx-s1-5823849/e15-cheaper-gasoline-ethanol-farm-bill",
    "source": "NPR"
   }
  ],
@@ -147,11 +148,11 @@
   }
  },
  "z06_watch": {
-  "checked": 82,
+  "checked": 83,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 62,
-   "BaT": 2
+   "BaT": 3
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
@@ -185,7 +186,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
