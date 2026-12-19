@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T08:25-08:00",
+ "updated": "2026-12-19T13:25-08:00",
  "date": "2026-12-19",
  "date_line": "Saturday · December 19 2026",
  "weather": {
-  "high": 63,
-  "low": 43,
-  "icon": "partly",
-  "summary": "Increasing clouds"
+  "high": 65,
+  "low": 45,
+  "icon": "sun",
+  "summary": "Mostly sunny"
  },
  "stock": {
   "symbol": "AAPL",
@@ -105,22 +105,6 @@
    "href": "https://www.cargurus.com/details/453415565",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF6MLA16389"
-  },
-  {
-   "group": "Chevrolet Corvette Z06"
-  },
-  {
-   "car": "2024 Z06 3LZ convertible",
-   "color": "Red Mist Metallic Tintcoat / Jet Black",
-   "miles": "8k",
-   "price": "$92,500 bid, ends Dec 19",
-   "title": "Clean (Carfax)",
-   "seller": "BaT auction (Beesley Motorcars)",
-   "location": "Baton Rouge, LA",
-   "flag": "",
-   "href": "https://bringatrailer.com/listing/2024-chevrolet-corvette-z06-182/",
-   "source": "BaT",
-   "vin": "1G1YF3D32R5603290"
   }
  ]
 }
