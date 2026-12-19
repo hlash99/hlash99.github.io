@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-18T08:05-08:00",
+ "updated": "2026-12-18T19:25-08:00",
  "date": "2026-12-18",
  "date_line": "Friday · December 18 2026",
  "weather": {
   "high": 65,
   "low": 42,
-  "icon": "fog",
-  "summary": "Fog, then sunny"
+  "icon": "partly",
+  "summary": "Partly sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "335.64",
-  "change_pct": "+2.10%",
-  "dir": "up"
+  "price": "337.76",
+  "change_pct": "+2.75%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "338.62",
+   "change_pct": "+0.26%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -106,7 +113,7 @@
    "car": "2024 Z06 3LZ convertible",
    "color": "Red Mist Metallic Tintcoat / Jet Black",
    "miles": "8k",
-   "price": "$86,000 bid, ends Dec 19",
+   "price": "$92,500 bid, ends Dec 19",
    "title": "Clean (Carfax)",
    "seller": "BaT auction (Beesley Motorcars)",
    "location": "Baton Rouge, LA",
