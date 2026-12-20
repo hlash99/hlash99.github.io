@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20T07:34-08:00",
+ "updated": "2026-12-20T10:29-08:00",
  "date": "2026-12-20",
  "date_line": "Sunday · December 20 2026",
  "weather": {
   "high": 61,
   "low": 40,
-  "summary": "Mostly Cloudy then Rain",
+  "summary": "Mostly Cloudy then Light Rain",
   "icon": "rain"
  },
  "stock": {
@@ -29,7 +29,7 @@
    "car": "1999 Acura NSX-T 6-Speed",
    "color": "—",
    "miles": "—",
-   "price": "$76,500 bid, ends Dec 21",
+   "price": "$78,888 bid, ends Dec 21",
    "seller": "BaT auction",
    "location": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
@@ -77,10 +77,10 @@
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Senate burns the midnight oil in last gasp of 119th Congress",
-   "href": "https://www.npr.org/2026/12/20/nx-s1-6086783/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Trying to reach a goal? Make a breakthrough this year with our newsletter",
+   "href": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
    "source": "NPR"
   },
   {
@@ -105,8 +105,8 @@
    "source": "NYT"
   },
   {
-   "title": "Senate burns the midnight oil in last gasp of 119th Congress",
-   "href": "https://www.npr.org/2026/12/20/nx-s1-6086783/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
+   "title": "Trying to reach a goal? Make a breakthrough this year with our newsletter",
+   "href": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
    "source": "NPR"
   },
   {
