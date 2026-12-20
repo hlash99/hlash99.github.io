@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20T10:29-08:00",
+ "updated": "2026-12-20T14:28-08:00",
  "date": "2026-12-20",
  "date_line": "Sunday · December 20 2026",
  "weather": {
   "high": 61,
   "low": 40,
-  "summary": "Mostly Cloudy then Light Rain",
+  "summary": "Light Rain",
   "icon": "rain"
  },
  "stock": {
@@ -72,14 +72,14 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Lost Grants, Changed Rules: Cancer Research Has Been Disrupted Under Trump",
+   "title": "Cancer Research Has Been Disrupted Under Trump",
    "href": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Trying to reach a goal? Make a breakthrough this year with our newsletter",
+   "title": "Struggling to restart an old habit? Sign up for Life Kit's Guide to Trying Again",
    "href": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
    "source": "NPR"
   },
@@ -100,12 +100,12 @@
  ],
  "news": [
   {
-   "title": "Lost Grants, Changed Rules: Cancer Research Has Been Disrupted Under Trump",
+   "title": "Cancer Research Has Been Disrupted Under Trump",
    "href": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
    "source": "NYT"
   },
   {
-   "title": "Trying to reach a goal? Make a breakthrough this year with our newsletter",
+   "title": "Struggling to restart an old habit? Sign up for Life Kit's Guide to Trying Again",
    "href": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
    "source": "NPR"
   },
@@ -132,11 +132,11 @@
   }
  },
  "z06_watch": {
-  "checked": 81,
+  "checked": 83,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 61,
-   "BaT": 2
+   "CorvetteForum": 62,
+   "BaT": 3
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
