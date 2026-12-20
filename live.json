@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-19T22:27-08:00",
- "date": "2026-12-19",
- "date_line": "Saturday · December 19 2026",
+ "updated": "2026-12-20T07:34-08:00",
+ "date": "2026-12-20",
+ "date_line": "Sunday · December 20 2026",
  "weather": {
   "high": 61,
-  "low": 45,
-  "summary": "Tomorrow · Patchy Fog then Rain",
+  "low": 40,
+  "summary": "Mostly Cloudy then Rain",
   "icon": "rain"
  },
  "stock": {
@@ -52,7 +52,7 @@
    "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
    "source": "duPont Registry",
    "title": "Title not stated",
-   "flag": "New, History unconfirmed",
+   "flag": "History unconfirmed",
    "note": "Dealer says clean Carfax, but no free report to check it: owners and states unknown · on duPont since Dec 15"
   },
   {
@@ -70,53 +70,53 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
-   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Lost Grants, Changed Rules: Cancer Research Has Been Disrupted Under Trump",
+   "href": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know",
-   "href": "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Senate burns the midnight oil in last gasp of 119th Congress",
+   "href": "https://www.npr.org/2026/12/20/nx-s1-6086783/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Briefings against King over Lords plan must stop, says No 10",
-   "href": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_medium=RSS&at_campaign=rss",
+   "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+   "href": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "JD Vance Is Jeered During Speech at Conservative Conference",
-   "href": "https://www.nytimes.com/2026/12/19/us/politics/vance-turning-point-speech-tensions-interruptions.html",
+   "title": "10 Ways Science Is Under Siege",
+   "href": "https://www.nytimes.com/2026/12/18/science/science-under-siege-takeaways-trump.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
-   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
+   "title": "Lost Grants, Changed Rules: Cancer Research Has Been Disrupted Under Trump",
+   "href": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
    "source": "NYT"
   },
   {
-   "title": "A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know",
-   "href": "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
+   "title": "Senate burns the midnight oil in last gasp of 119th Congress",
+   "href": "https://www.npr.org/2026/12/20/nx-s1-6086783/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
    "source": "NPR"
   },
   {
-   "title": "Briefings against King over Lords plan must stop, says No 10",
-   "href": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_medium=RSS&at_campaign=rss",
+   "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+   "href": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "JD Vance Is Jeered During Speech at Conservative Conference",
-   "href": "https://www.nytimes.com/2026/12/19/us/politics/vance-turning-point-speech-tensions-interruptions.html",
+   "title": "10 Ways Science Is Under Siege",
+   "href": "https://www.nytimes.com/2026/12/18/science/science-under-siege-takeaways-trump.html",
    "source": "NYT"
   }
  ],
