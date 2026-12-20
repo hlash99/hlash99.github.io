@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T17:04-08:00",
+ "updated": "2026-12-19T19:26-08:00",
  "date": "2026-12-19",
  "date_line": "Saturday · December 19 2026",
  "weather": {
-  "high": 65,
+  "high": 62,
   "low": 45,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Patchy Fog then Light R",
+  "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
