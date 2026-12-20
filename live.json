@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:13-08:00",
+ "updated": "2026-12-19T17:04-08:00",
  "date": "2026-12-19",
  "date_line": "Saturday · December 19 2026",
  "weather": {
@@ -29,7 +29,7 @@
    "car": "1999 Acura NSX-T 6-Speed",
    "color": "—",
    "miles": "—",
-   "price": "$76,000 bid, ends Dec 21",
+   "price": "$76,500 bid, ends Dec 21",
    "seller": "BaT auction",
    "location": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
@@ -72,51 +72,51 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions",
-   "href": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
+   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
+   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
-   "href": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
+   "title": "A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know",
+   "href": "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
-   "href": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+   "title": "Briefings against King over Lords plan must stop, says No 10",
+   "href": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti",
-   "href": "https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html",
+   "title": "JD Vance Is Jeered During Speech at Conservative Conference",
+   "href": "https://www.nytimes.com/2026/12/19/us/politics/vance-turning-point-speech-tensions-interruptions.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "U.S. Is Said to Blame Russian Spies for Deadly Serbian Factory Explosions",
-   "href": "https://www.nytimes.com/2026/12/19/world/europe/serbia-factory-explosion-russia-spies-us.html",
+   "title": "Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.",
+   "href": "https://www.nytimes.com/2026/12/19/us/politics/supreme-court-memo-dobbs-leak-doj.html",
    "source": "NYT"
   },
   {
-   "title": "Rubio says Somali refugees are a 'threat,' moves to deport thousands",
-   "href": "https://www.npr.org/2026/12/19/nx-s1-6086253/rubio-somali-refugees-threat",
+   "title": "A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know",
+   "href": "https://www.npr.org/2026/12/19/nx-s1-6086265/fraud-maduro-raid-bets-polymarket",
    "source": "NPR"
   },
   {
-   "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
-   "href": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+   "title": "Briefings against King over Lords plan must stop, says No 10",
+   "href": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti",
-   "href": "https://www.nytimes.com/2026/12/19/world/europe/poland-russia-ukraine-sabotage.html",
+   "title": "JD Vance Is Jeered During Speech at Conservative Conference",
+   "href": "https://www.nytimes.com/2026/12/19/us/politics/vance-turning-point-speech-tensions-interruptions.html",
    "source": "NYT"
   }
  ],
