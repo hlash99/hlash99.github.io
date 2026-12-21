@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20T14:28-08:00",
+ "updated": "2026-12-20T18:12-08:00",
  "date": "2026-12-20",
  "date_line": "Sunday · December 20 2026",
  "weather": {
-  "high": 61,
+  "high": 53,
   "low": 40,
-  "summary": "Light Rain",
+  "summary": "Tomorrow · Light Rain",
   "icon": "rain"
  },
  "stock": {
@@ -72,51 +72,51 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Cancer Research Has Been Disrupted Under Trump",
-   "href": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
+   "title": "Trump Officials Celebrate Immigrant Exodus With an Eye Toward Accelerating It",
+   "href": "https://www.nytimes.com/2026/12/20/us/trump-immigration-economy.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Struggling to restart an old habit? Sign up for Life Kit's Guide to Trying Again",
-   "href": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Many Americans balk at AI in a new poll; Timothée Chalamet is right there with them",
+   "href": "https://www.npr.org/2026/12/20/nx-s1-6087209/timothee-chalamet-snl-ai",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
-   "href": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+   "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
+   "href": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "10 Ways Science Is Under Siege",
-   "href": "https://www.nytimes.com/2026/12/18/science/science-under-siege-takeaways-trump.html",
+   "title": "Somali Refugees Feel Fresh Fear After Rubio Deportation Threat",
+   "href": "https://www.nytimes.com/2026/12/19/us/somali-refugees-fear-deportation.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Cancer Research Has Been Disrupted Under Trump",
-   "href": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
+   "title": "Trump Officials Celebrate Immigrant Exodus With an Eye Toward Accelerating It",
+   "href": "https://www.nytimes.com/2026/12/20/us/trump-immigration-economy.html",
    "source": "NYT"
   },
   {
-   "title": "Struggling to restart an old habit? Sign up for Life Kit's Guide to Trying Again",
-   "href": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
+   "title": "Many Americans balk at AI in a new poll; Timothée Chalamet is right there with them",
+   "href": "https://www.npr.org/2026/12/20/nx-s1-6087209/timothee-chalamet-snl-ai",
    "source": "NPR"
   },
   {
-   "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
-   "href": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+   "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
+   "href": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "10 Ways Science Is Under Siege",
-   "href": "https://www.nytimes.com/2026/12/18/science/science-under-siege-takeaways-trump.html",
+   "title": "Somali Refugees Feel Fresh Fear After Rubio Deportation Threat",
+   "href": "https://www.nytimes.com/2026/12/19/us/somali-refugees-fear-deportation.html",
    "source": "NYT"
   }
  ],
