@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:26-08:00",
+ "updated": "2026-12-21T14:06-08:00",
  "date": "2026-12-21",
  "date_line": "Monday · December 21 2026",
  "weather": {
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "341.99",
-   "change_pct": "-0.01%",
-   "dir": "down"
+   "price": "342.30",
+   "change_pct": "+0.08%",
+   "dir": "up"
   }
  },
  "cars": [
@@ -47,8 +47,8 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump Administration Proposes Paying Married Stay-at-Home Parents",
-   "href": "https://www.nytimes.com/2026/12/21/us/politics/trump-vance-child-care-stay-at-home-parents.html",
+   "title": "Congress Passes New Export Restrictions on A.I. Chips",
+   "href": "https://www.nytimes.com/2026/12/21/us/politics/ai-chips-exports-bill.html",
    "source": "NYT"
   },
   {
@@ -66,18 +66,17 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Elon Musk and SpaceX Donate $20 Billion to Trump Accounts for Children",
-   "href": "https://www.nytimes.com/2026/12/21/business/elon-musk-spacex-trump-accounts.html",
-   "source": "NYT",
-   "stat": "$20 Billion"
+   "kind": "tech",
+   "label": "TECH",
+   "title": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+   "href": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump Administration Proposes Paying Married Stay-at-Home Parents",
-   "href": "https://www.nytimes.com/2026/12/21/us/politics/trump-vance-child-care-stay-at-home-parents.html",
+   "title": "Congress Passes New Export Restrictions on A.I. Chips",
+   "href": "https://www.nytimes.com/2026/12/21/us/politics/ai-chips-exports-bill.html",
    "source": "NYT"
   },
   {
@@ -91,8 +90,8 @@
    "source": "BBC"
   },
   {
-   "title": "Elon Musk and SpaceX Donate $20 Billion to Trump Accounts for Children",
-   "href": "https://www.nytimes.com/2026/12/21/business/elon-musk-spacex-trump-accounts.html",
+   "title": "OpenAI Agents Held Virtual Wedding in an Experiment Gone Awry",
+   "href": "https://www.nytimes.com/2026/12/21/business/openai-agents-experiment-model-wedding-daughter.html",
    "source": "NYT"
   }
  ],
