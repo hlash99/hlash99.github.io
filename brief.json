@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-20T19:25-08:00",
- "date": "2026-12-20",
- "date_line": "Sunday · December 20 2026",
+ "updated": "2026-12-21T08:25-08:00",
+ "date": "2026-12-21",
+ "date_line": "Monday · December 21 2026",
  "weather": {
-  "high": 61,
-  "low": 40,
+  "high": 54,
+  "low": 37,
   "icon": "rain",
-  "summary": "Rain"
+  "summary": "Rain, then sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "337.76",
-  "change_pct": "+2.75%",
-  "dir": "up",
-  "session": "Close Fri",
-  "after": {
-   "label": "After hours",
-   "price": "338.63",
-   "change_pct": "+0.26%",
-   "dir": "up"
-  }
+  "price": "341.49",
+  "change_pct": "+1.10%",
+  "dir": "up"
  },
  "cars": [
   {
@@ -29,7 +22,7 @@
    "car": "1999 NSX-T 6-speed, modified",
    "color": "Formula Red / Onyx",
    "miles": "59k",
-   "price": "$78,888 bid, ends Dec 21",
+   "price": "$79,500 bid, ends Dec 21",
    "title": "Clean (New York)",
    "seller": "BaT auction (Local Partner)",
    "location": "New Jersey",
