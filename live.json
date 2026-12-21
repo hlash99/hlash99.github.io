@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T19:26-08:00",
- "date": "2026-12-20",
- "date_line": "Sunday · December 20 2026",
+ "updated": "2026-12-21T01:01-08:00",
+ "date": "2026-12-21",
+ "date_line": "Monday · December 21 2026",
  "weather": {
-  "high": 53,
+  "high": 54,
   "low": 40,
   "summary": "Tomorrow · Light Rain",
   "icon": "rain"
@@ -29,7 +29,7 @@
    "car": "1999 Acura NSX-T 6-Speed",
    "color": "—",
    "miles": "—",
-   "price": "$78,888 bid, ends Dec 21",
+   "price": "$79,500 bid, ends Dec 21",
    "seller": "BaT auction",
    "location": "",
    "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
@@ -61,15 +61,6 @@
  ],
  "items": [
   {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 2021 Huracán EVO RWD, 33k mi, Houston, TX",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
-   "source": "duPont Registry",
-   "stat": "$249,991",
-   "alert": true
-  },
-  {
    "kind": "politics",
    "label": "POLITICS",
    "title": "Trump Officials Celebrate Immigrant Exodus With an Eye Toward Accelerating It",
@@ -77,18 +68,19 @@
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Many Americans balk at AI in a new poll; Timothée Chalamet is right there with them",
-   "href": "https://www.npr.org/2026/12/20/nx-s1-6087209/timothee-chalamet-snl-ai",
+   "kind": "sports",
+   "label": "SPORTS",
+   "title": "Frankie Valli, frontman of Four Seasons and inspiration behind Jersey Boys musical, dies at 92",
+   "href": "https://www.npr.org/2026/12/21/847583087/frankie-valli-the-four-seasons-obituary",
    "source": "NPR"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
-   "href": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "kind": "health",
+   "label": "HEALTH",
+   "title": "Husband of Joanne Young to be sentenced for drugging and raping her over 13 years",
+   "href": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "13 years"
   },
   {
    "kind": "world",
@@ -105,13 +97,13 @@
    "source": "NYT"
   },
   {
-   "title": "Many Americans balk at AI in a new poll; Timothée Chalamet is right there with them",
-   "href": "https://www.npr.org/2026/12/20/nx-s1-6087209/timothee-chalamet-snl-ai",
+   "title": "Frankie Valli, frontman of Four Seasons and inspiration behind Jersey Boys musical, dies at 92",
+   "href": "https://www.npr.org/2026/12/21/847583087/frankie-valli-the-four-seasons-obituary",
    "source": "NPR"
   },
   {
-   "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
-   "href": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+   "title": "Husband of Joanne Young to be sentenced for drugging and raping her over 13 years",
+   "href": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
@@ -120,17 +112,7 @@
    "source": "NYT"
   }
  ],
- "alerts": {
-  "car:ZHWUF5ZF8MLA16238": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$249,991",
-   "source": "duPont Registry",
-   "title": "New listing: 2021 Huracán EVO RWD, 33k mi, Houston, TX",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
-   "date": "2026-12-17"
-  }
- },
+ "alerts": {},
  "z06_watch": {
   "checked": 83,
   "by_source": {
@@ -161,12 +143,6 @@
    "title": "Cell lineage informed MRD predicts relapse after autologous transplantation in PTCL: Results from PETAL consortium",
    "href": "https://pubmed.ncbi.nlm.nih.gov/43185216/",
    "date": "2026-12-14"
-  },
-  {
-   "id": "43061060",
-   "title": "Rosai-Dorfman disease: a 30-year institutional study of clinical features, treatment patterns, and outcomes",
-   "href": "https://pubmed.ncbi.nlm.nih.gov/43061060/",
-   "date": "2026-11-20"
   }
  ],
  "parcels": [],
