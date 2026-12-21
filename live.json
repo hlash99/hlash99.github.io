@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:02-08:00",
+ "updated": "2026-12-21T08:26-08:00",
  "date": "2026-12-21",
  "date_line": "Monday · December 21 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "341.65",
-  "change_pct": "+1.15%",
+  "price": "340.88",
+  "change_pct": "+0.92%",
   "dir": "up"
  },
  "cars": [
@@ -75,11 +75,11 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "GOP-led Congress tackles its last priorities. And, Israel's protests turn violent",
-   "href": "https://www.npr.org/2026/12/21/g-s1-160662/gop-led-congress-tackles-its-last-priorities-and-israels-protests-turn-violent",
-   "source": "NPR"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine",
+   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html",
+   "source": "NYT"
   }
  ],
  "news": [
@@ -99,9 +99,9 @@
    "source": "BBC"
   },
   {
-   "title": "GOP-led Congress tackles its last priorities. And, Israel's protests turn violent",
-   "href": "https://www.npr.org/2026/12/21/g-s1-160662/gop-led-congress-tackles-its-last-priorities-and-israels-protests-turn-violent",
-   "source": "NPR"
+   "title": "Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine",
+   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html",
+   "source": "NYT"
   }
  ],
  "alerts": {},
