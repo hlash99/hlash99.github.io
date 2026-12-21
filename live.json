@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-21T01:01-08:00",
+ "updated": "2026-12-21T08:02-08:00",
  "date": "2026-12-21",
  "date_line": "Monday · December 21 2026",
  "weather": {
   "high": 54,
-  "low": 40,
-  "summary": "Tomorrow · Light Rain",
+  "low": 37,
+  "summary": "Light Rain Likely",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "337.76",
-  "change_pct": "+2.75%",
-  "dir": "up",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "338.62",
-   "change_pct": "+0.26%",
-   "dir": "up"
-  }
+  "price": "341.65",
+  "change_pct": "+1.15%",
+  "dir": "up"
  },
  "cars": [
   {
@@ -63,53 +56,52 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump Officials Celebrate Immigrant Exodus With an Eye Toward Accelerating It",
-   "href": "https://www.nytimes.com/2026/12/20/us/trump-immigration-economy.html",
+   "title": "Trump’s Immigration Push Is ‘Crushing’ U.S. Attorneys’ Offices",
+   "href": "https://www.nytimes.com/2026/12/21/us/trump-immigration-doj-justice-department.html",
    "source": "NYT"
   },
   {
    "kind": "sports",
    "label": "SPORTS",
-   "title": "Frankie Valli, frontman of Four Seasons and inspiration behind Jersey Boys musical, dies at 92",
-   "href": "https://www.npr.org/2026/12/21/847583087/frankie-valli-the-four-seasons-obituary",
+   "title": "U.S. Soccer names Roberto Martínez as head coach of the men's national team",
+   "href": "https://www.npr.org/2026/12/21/nx-s1-6087174/usmnt-coach-roberto-martinez-us-soccer",
    "source": "NPR"
   },
   {
-   "kind": "health",
-   "label": "HEALTH",
-   "title": "Husband of Joanne Young to be sentenced for drugging and raping her over 13 years",
-   "href": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "13 years"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Watch: Moment Philip Young is sentenced for 'campaign of rape'",
+   "href": "https://www.bbc.co.uk/news/videos/cqkgg13ydzleo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Somali Refugees Feel Fresh Fear After Rubio Deportation Threat",
-   "href": "https://www.nytimes.com/2026/12/19/us/somali-refugees-fear-deportation.html",
-   "source": "NYT"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "GOP-led Congress tackles its last priorities. And, Israel's protests turn violent",
+   "href": "https://www.npr.org/2026/12/21/g-s1-160662/gop-led-congress-tackles-its-last-priorities-and-israels-protests-turn-violent",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Trump Officials Celebrate Immigrant Exodus With an Eye Toward Accelerating It",
-   "href": "https://www.nytimes.com/2026/12/20/us/trump-immigration-economy.html",
+   "title": "Trump’s Immigration Push Is ‘Crushing’ U.S. Attorneys’ Offices",
+   "href": "https://www.nytimes.com/2026/12/21/us/trump-immigration-doj-justice-department.html",
    "source": "NYT"
   },
   {
-   "title": "Frankie Valli, frontman of Four Seasons and inspiration behind Jersey Boys musical, dies at 92",
-   "href": "https://www.npr.org/2026/12/21/847583087/frankie-valli-the-four-seasons-obituary",
+   "title": "U.S. Soccer names Roberto Martínez as head coach of the men's national team",
+   "href": "https://www.npr.org/2026/12/21/nx-s1-6087174/usmnt-coach-roberto-martinez-us-soccer",
    "source": "NPR"
   },
   {
-   "title": "Husband of Joanne Young to be sentenced for drugging and raping her over 13 years",
-   "href": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: Moment Philip Young is sentenced for 'campaign of rape'",
+   "href": "https://www.bbc.co.uk/news/videos/cqkgg13ydzleo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Somali Refugees Feel Fresh Fear After Rubio Deportation Threat",
-   "href": "https://www.nytimes.com/2026/12/19/us/somali-refugees-fear-deportation.html",
-   "source": "NYT"
+   "title": "GOP-led Congress tackles its last priorities. And, Israel's protests turn violent",
+   "href": "https://www.npr.org/2026/12/21/g-s1-160662/gop-led-congress-tackles-its-last-priorities-and-israels-protests-turn-violent",
+   "source": "NPR"
   }
  ],
  "alerts": {},
