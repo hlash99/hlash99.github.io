@@ -1,36 +1,27 @@
 {
- "updated": "2026-12-21T08:26-08:00",
+ "updated": "2026-12-21T13:26-08:00",
  "date": "2026-12-21",
  "date_line": "Monday · December 21 2026",
  "weather": {
   "high": 54,
-  "low": 37,
-  "summary": "Light Rain Likely",
+  "low": 36,
+  "summary": "Slight Chance Light Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "340.88",
-  "change_pct": "+0.92%",
-  "dir": "up"
+  "price": "342.01",
+  "change_pct": "+1.26%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "341.99",
+   "change_pct": "-0.01%",
+   "dir": "down"
+  }
  },
  "cars": [
-  {
-   "group": "Acura NSX-T"
-  },
-  {
-   "car": "1999 Acura NSX-T 6-Speed",
-   "color": "—",
-   "miles": "—",
-   "price": "$79,500 bid, ends Dec 21",
-   "seller": "BaT auction",
-   "location": "",
-   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
-   "source": "BaT",
-   "title": "Title not stated",
-   "flag": "History unconfirmed",
-   "note": "Same owner since 2015 · Carfax damage entry Jul 2001, front bumper repainted · modified (coilovers, big brakes, body kit) · timing belt Mar 2022 · NY title"
-  },
   {
    "group": "Lamborghini Huracán EVO RWD"
   },
@@ -56,51 +47,52 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump’s Immigration Push Is ‘Crushing’ U.S. Attorneys’ Offices",
-   "href": "https://www.nytimes.com/2026/12/21/us/trump-immigration-doj-justice-department.html",
+   "title": "Trump Administration Proposes Paying Married Stay-at-Home Parents",
+   "href": "https://www.nytimes.com/2026/12/21/us/politics/trump-vance-child-care-stay-at-home-parents.html",
    "source": "NYT"
-  },
-  {
-   "kind": "sports",
-   "label": "SPORTS",
-   "title": "U.S. Soccer names Roberto Martínez as head coach of the men's national team",
-   "href": "https://www.npr.org/2026/12/21/nx-s1-6087174/usmnt-coach-roberto-martinez-us-soccer",
-   "source": "NPR"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Watch: Moment Philip Young is sentenced for 'campaign of rape'",
-   "href": "https://www.bbc.co.uk/news/videos/cqkgg13ydzleo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine",
-   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html",
-   "source": "NYT"
+   "title": "2026: The images that stayed with us",
+   "href": "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Joanne Young 'hero of our time,' says judge as ex-husband sentenced to life",
+   "href": "https://www.bbc.co.uk/news/articles/ck5yypl4ydgro?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Elon Musk and SpaceX Donate $20 Billion to Trump Accounts for Children",
+   "href": "https://www.nytimes.com/2026/12/21/business/elon-musk-spacex-trump-accounts.html",
+   "source": "NYT",
+   "stat": "$20 Billion"
   }
  ],
  "news": [
   {
-   "title": "Trump’s Immigration Push Is ‘Crushing’ U.S. Attorneys’ Offices",
-   "href": "https://www.nytimes.com/2026/12/21/us/trump-immigration-doj-justice-department.html",
+   "title": "Trump Administration Proposes Paying Married Stay-at-Home Parents",
+   "href": "https://www.nytimes.com/2026/12/21/us/politics/trump-vance-child-care-stay-at-home-parents.html",
    "source": "NYT"
   },
   {
-   "title": "U.S. Soccer names Roberto Martínez as head coach of the men's national team",
-   "href": "https://www.npr.org/2026/12/21/nx-s1-6087174/usmnt-coach-roberto-martinez-us-soccer",
+   "title": "2026: The images that stayed with us",
+   "href": "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us",
    "source": "NPR"
   },
   {
-   "title": "Watch: Moment Philip Young is sentenced for 'campaign of rape'",
-   "href": "https://www.bbc.co.uk/news/videos/cqkgg13ydzleo?at_medium=RSS&at_campaign=rss",
+   "title": "Joanne Young 'hero of our time,' says judge as ex-husband sentenced to life",
+   "href": "https://www.bbc.co.uk/news/articles/ck5yypl4ydgro?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Iran’s Military Has Seized the Country’s Oil Wealth to Fund a War Machine",
-   "href": "https://www.nytimes.com/2026/12/21/world/middleeast/iran-war-military-budget-oil.html",
+   "title": "Elon Musk and SpaceX Donate $20 Billion to Trump Accounts for Children",
+   "href": "https://www.nytimes.com/2026/12/21/business/elon-musk-spacex-trump-accounts.html",
    "source": "NYT"
   }
  ],
