@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-21T14:06-08:00",
+ "updated": "2026-12-21T19:21-08:00",
  "date": "2026-12-21",
  "date_line": "Monday · December 21 2026",
  "weather": {
   "high": 54,
   "low": 36,
-  "summary": "Slight Chance Light Rain",
-  "icon": "rain"
+  "summary": "Tomorrow · Sunny",
+  "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "342.30",
-   "change_pct": "+0.08%",
+   "price": "342.50",
+   "change_pct": "+0.14%",
    "dir": "up"
   }
  },
@@ -47,15 +47,15 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Congress Passes New Export Restrictions on A.I. Chips",
+   "title": "House Unanimously Votes to Tighten Chip Export Restrictions",
    "href": "https://www.nytimes.com/2026/12/21/us/politics/ai-chips-exports-bill.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "2026: The images that stayed with us",
-   "href": "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Congress just made it harder to sell Nvidia chips to China. Here's what's in the bill",
+   "href": "https://www.npr.org/2026/12/21/nx-s1-6087207/congress-nvidia-china-export-control-bill",
    "source": "NPR"
   },
   {
@@ -75,13 +75,13 @@
  ],
  "news": [
   {
-   "title": "Congress Passes New Export Restrictions on A.I. Chips",
+   "title": "House Unanimously Votes to Tighten Chip Export Restrictions",
    "href": "https://www.nytimes.com/2026/12/21/us/politics/ai-chips-exports-bill.html",
    "source": "NYT"
   },
   {
-   "title": "2026: The images that stayed with us",
-   "href": "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us",
+   "title": "Congress just made it harder to sell Nvidia chips to China. Here's what's in the bill",
+   "href": "https://www.npr.org/2026/12/21/nx-s1-6087207/congress-nvidia-china-export-control-bill",
    "source": "NPR"
   },
   {
