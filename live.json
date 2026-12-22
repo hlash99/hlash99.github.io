@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-22T07:53-08:00",
+ "updated": "2026-12-22T12:26-08:00",
  "date": "2026-12-22",
  "date_line": "Tuesday · December 22 2026",
  "weather": {
   "high": 54,
-  "low": 36,
+  "low": 35,
   "summary": "Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "342.61",
-  "change_pct": "+0.18%",
-  "dir": "up"
+  "price": "341.80",
+  "change_pct": "-0.06%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -38,63 +38,63 @@
  ],
  "items": [
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "U.S. Restrictions on A.I. Chips Draws Backlash From China, Europe and Japan",
-   "href": "https://www.nytimes.com/2026/12/22/business/ai-chips-export-us-china-eu-japan.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "U.S. Ramps Up Planning for Possible Strikes on Cuba",
+   "href": "https://www.nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html",
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Watchdogs, Democrats slam Trump's plan to sell Red Cross D.C. HQ to his foundation",
-   "href": "https://www.npr.org/2026/12/22/nx-s1-6088752/red-cross-dc-hq-trump-library",
+   "kind": "health",
+   "label": "HEALTH",
+   "title": "CDC releases a measles-response plan, but it's short on specifics",
+   "href": "https://www.npr.org/2026/12/22/nx-s1-6088934/cdc-releases-a-measles-response-plan-but-its-short-on-specifics",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Sixth man jailed for sexual abuse of Joanne Young",
-   "href": "https://www.bbc.co.uk/news/articles/cjqllvyeql4yo?at_medium=RSS&at_campaign=rss",
+   "title": "Police hunt seventh suspect in Joanne Young case",
+   "href": "https://www.bbc.co.uk/news/articles/c6vgglnmgjymo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "House Unanimously Votes to Tighten Chip Export Restrictions",
-   "href": "https://www.nytimes.com/2026/12/21/us/politics/ai-chips-exports-bill.html",
+   "title": "Hegseth Summoned to Testify Before Senate Panel in January",
+   "href": "https://www.nytimes.com/2026/12/22/us/politics/hegseth-senate-hearing-iran.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "U.S. Restrictions on A.I. Chips Draws Backlash From China, Europe and Japan",
-   "href": "https://www.nytimes.com/2026/12/22/business/ai-chips-export-us-china-eu-japan.html",
+   "title": "U.S. Ramps Up Planning for Possible Strikes on Cuba",
+   "href": "https://www.nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html",
    "source": "NYT"
   },
   {
-   "title": "Watchdogs, Democrats slam Trump's plan to sell Red Cross D.C. HQ to his foundation",
-   "href": "https://www.npr.org/2026/12/22/nx-s1-6088752/red-cross-dc-hq-trump-library",
+   "title": "CDC releases a measles-response plan, but it's short on specifics",
+   "href": "https://www.npr.org/2026/12/22/nx-s1-6088934/cdc-releases-a-measles-response-plan-but-its-short-on-specifics",
    "source": "NPR"
   },
   {
-   "title": "Sixth man jailed for sexual abuse of Joanne Young",
-   "href": "https://www.bbc.co.uk/news/articles/cjqllvyeql4yo?at_medium=RSS&at_campaign=rss",
+   "title": "Police hunt seventh suspect in Joanne Young case",
+   "href": "https://www.bbc.co.uk/news/articles/c6vgglnmgjymo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "House Unanimously Votes to Tighten Chip Export Restrictions",
-   "href": "https://www.nytimes.com/2026/12/21/us/politics/ai-chips-exports-bill.html",
+   "title": "Hegseth Summoned to Testify Before Senate Panel in January",
+   "href": "https://www.nytimes.com/2026/12/22/us/politics/hegseth-senate-hearing-iran.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 83,
+  "checked": 84,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 62,
-   "BaT": 3
+   "BaT": 4
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
@@ -122,7 +122,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "dupont_evo"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
