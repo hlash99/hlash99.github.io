@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:26-08:00",
+ "updated": "2026-12-22T13:26-08:00",
  "date": "2026-12-22",
  "date_line": "Tuesday · December 22 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "341.80",
-  "change_pct": "-0.06%",
-  "dir": "down"
+  "price": "341.54",
+  "change_pct": "-0.14%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "341.88",
+   "change_pct": "+0.10%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -90,10 +97,10 @@
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 84,
+  "checked": 83,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 62,
+   "CorvetteForum": 61,
    "BaT": 4
   },
   "label": "Red Mist Z06 · <$100k · lift",
@@ -122,9 +129,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "dupont_evo"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
