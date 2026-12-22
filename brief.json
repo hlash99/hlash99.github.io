@@ -1,43 +1,20 @@
 {
- "updated": "2026-12-21T19:25-08:00",
- "date": "2026-12-21",
- "date_line": "Monday · December 21 2026",
+ "updated": "2026-12-22T07:53-08:00",
+ "date": "2026-12-22",
+ "date_line": "Tuesday · December 22 2026",
  "weather": {
   "high": 54,
-  "low": 37,
-  "icon": "rain",
-  "summary": "Rain, then sun"
+  "low": 36,
+  "icon": "sun",
+  "summary": "Sunny"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "342.01",
-  "change_pct": "+1.26%",
-  "dir": "up",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "342.30",
-   "change_pct": "+0.08%",
-   "dir": "up"
-  }
+  "price": "342.36",
+  "change_pct": "+0.10%",
+  "dir": "up"
  },
  "cars": [
-  {
-   "group": "Acura NSX-T"
-  },
-  {
-   "car": "1999 NSX-T 6-speed, modified",
-   "color": "Formula Red / Onyx",
-   "miles": "59k",
-   "price": "$79,500 bid, ended Dec 21",
-   "title": "Clean (New York)",
-   "seller": "BaT auction (Local Partner)",
-   "location": "New Jersey",
-   "flag": "",
-   "href": "https://bringatrailer.com/listing/1999-acura-nsx-t-14/",
-   "source": "BaT",
-   "vin": "JH4NA2161XT000095"
-  },
   {
    "group": "Lamborghini Huracán EVO RWD"
   },
