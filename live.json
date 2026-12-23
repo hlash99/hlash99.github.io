@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:26-08:00",
+ "updated": "2026-12-22T17:26-08:00",
  "date": "2026-12-22",
  "date_line": "Tuesday · December 22 2026",
  "weather": {
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "341.88",
-   "change_pct": "+0.10%",
-   "dir": "up"
+   "price": "341.01",
+   "change_pct": "-0.16%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -47,8 +47,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "U.S. Ramps Up Planning for Possible Strikes on Cuba",
-   "href": "https://www.nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html",
+   "title": "On Israeli Streets and U.S. Media, Netanyahu Pushes to Topple New Government",
+   "href": "https://www.nytimes.com/2026/12/22/world/middleeast/netanyahu-undermine-eisenkot-government.html",
    "source": "NYT"
   },
   {
@@ -66,17 +66,17 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Hegseth Summoned to Testify Before Senate Panel in January",
-   "href": "https://www.nytimes.com/2026/12/22/us/politics/hegseth-senate-hearing-iran.html",
-   "source": "NYT"
+   "kind": "tech",
+   "label": "TECH",
+   "title": "OpenAI agents wrote poetry and organized a 'wedding'",
+   "href": "https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "U.S. Ramps Up Planning for Possible Strikes on Cuba",
-   "href": "https://www.nytimes.com/2026/12/22/us/politics/us-cuba-strike-planning.html",
+   "title": "On Israeli Streets and U.S. Media, Netanyahu Pushes to Topple New Government",
+   "href": "https://www.nytimes.com/2026/12/22/world/middleeast/netanyahu-undermine-eisenkot-government.html",
    "source": "NYT"
   },
   {
@@ -90,9 +90,9 @@
    "source": "BBC"
   },
   {
-   "title": "Hegseth Summoned to Testify Before Senate Panel in January",
-   "href": "https://www.nytimes.com/2026/12/22/us/politics/hegseth-senate-hearing-iran.html",
-   "source": "NYT"
+   "title": "OpenAI agents wrote poetry and organized a 'wedding'",
+   "href": "https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding",
+   "source": "NPR"
   }
  ],
  "alerts": {},
