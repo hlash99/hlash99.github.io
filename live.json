@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-23T07:43-08:00",
+ "updated": "2026-12-23T11:58-08:00",
  "date": "2026-12-23",
  "date_line": "Wednesday · December 23 2026",
  "weather": {
   "high": 56,
-  "low": 37,
-  "summary": "Areas Of Frost then Sunny",
-  "icon": "sun"
+  "low": 35,
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "341.67",
-  "change_pct": "+0.04%",
+  "price": "342.33",
+  "change_pct": "+0.23%",
   "dir": "up"
  },
  "cars": [
@@ -40,51 +40,51 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "The U.S. Takeover of Venezuela: Backroom Deals and Democracy Deferred",
-   "href": "https://www.nytimes.com/2026/12/23/us/politics/venezuela-trump-maduro-rodriguez-oil.html",
+   "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+   "href": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II",
-   "href": "https://www.npr.org/2026/12/23/nx-s1-6088943/julie-k-brown-jeffrey-epstein-investigation",
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "Snow and heavy rains are making a mess of Christmas holiday travel",
+   "href": "https://www.npr.org/2026/12/23/nx-s1-6090353/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
-   "href": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+   "href": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Here’s How the United States Is Ruling Venezuela",
-   "href": "https://www.nytimes.com/article/venezuela-government-us-trump.html",
+   "title": "Clint Eastwood, Hollywood’s Tough Guy Titan and Oscar-Winning Director, Dies at 96",
+   "href": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "The U.S. Takeover of Venezuela: Backroom Deals and Democracy Deferred",
-   "href": "https://www.nytimes.com/2026/12/23/us/politics/venezuela-trump-maduro-rodriguez-oil.html",
+   "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+   "href": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
    "source": "NYT"
   },
   {
-   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II",
-   "href": "https://www.npr.org/2026/12/23/nx-s1-6088943/julie-k-brown-jeffrey-epstein-investigation",
+   "title": "Snow and heavy rains are making a mess of Christmas holiday travel",
+   "href": "https://www.npr.org/2026/12/23/nx-s1-6090353/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel",
    "source": "NPR"
   },
   {
-   "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
-   "href": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
+   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+   "href": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Here’s How the United States Is Ruling Venezuela",
-   "href": "https://www.nytimes.com/article/venezuela-government-us-trump.html",
+   "title": "Clint Eastwood, Hollywood’s Tough Guy Titan and Oscar-Winning Director, Dies at 96",
+   "href": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html",
    "source": "NYT"
   }
  ],
