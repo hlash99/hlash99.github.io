@@ -1025,16 +1025,20 @@ function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t
 const REPO_KEY="hub_repos", REPO_TTL=6*36e5;
 (()=>{
   const c=lsGet(REPO_KEY), known=c&&Array.isArray(c.repos)&&c.repos.length?c.repos:null;
-  let shown=known||fallbackRepos();
+  /* A remembered list saved under an older built-in list can lack a tile added since: show the
+     missing ones at once and check GitHub now instead of waiting out the 6 h. */
+  const man=MANIFEST.map(m=>m.name).join(","), current=!!known&&c.m===man;
+  let shown=!known?fallbackRepos():current?known:
+    known.concat(fallbackRepos().filter(f=>!known.some(r=>r.name===f.name)));
   build(shown);                                     // synchronous: cards exist before any request returns
-  if(known&&Date.now()-c.t<REPO_TTL) return;
+  if(current&&Date.now()-c.t<REPO_TTL) return;
   fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`)
    .then(r=>r.ok?r.json():Promise.reject(r.status))
    .then(repos=>{
      if(!Array.isArray(repos)||!repos.length) throw "rate-limited";
      const slim=repos.map(r=>({name:r.name,has_pages:!!r.has_pages,language:r.language,html_url:r.html_url,
                                description:r.description,updated_at:r.updated_at}));
-     lsSet(REPO_KEY,{t:Date.now(),repos:slim});
+     lsSet(REPO_KEY,{t:Date.now(),m:man,repos:slim});
      if(repoSig(slim)!==repoSig(shown)){ build(slim); return; }   // a repo appeared, vanished or changed Pages status
      slim.forEach(r=>{ if(!isHub(r)){ repoDate[r.name]=r.updated_at; setBadge(r.name); } });
    }).catch(()=>{});   // rate-limited / offline → the built-in list is already on screen
