@@ -328,6 +328,10 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
     .js-motion .card:not(.in){opacity:1}
   }
+  .askrow{display:flex;gap:7px;margin:12px 0 10px}
+  .askrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(7,13,23,.6);color:inherit}
+  .askrow button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;padding:0 13px;cursor:pointer;background:#d95926;color:#fff}
+  .arranging .askrow{pointer-events:none;opacity:.5}
 </style>
 </head>
 <body>
@@ -577,6 +581,22 @@ const META={
       return {stats, cols:2, updated:d.updated};
     }
   },
+  "rental-analyzer":{
+    title:"Rental Analyzer", icon:"🔑", color:"#d95926", data:"index.enc.json",   // on demand: no refresh schedule
+    blurb:"Paste an address or a Redfin, Zillow or realtor.com link: likely sale price, realistic rent, cap rate and return, with any ADU counted. Worked out on GitHub's servers from nearby sales and rentals.",
+    ask:"Address or link",
+    preview:d=>{
+      const it=(d.items||[])[0]; if(!it) return {stats:[], bullets:["Paste a home above to see its price, rent and return."]};
+      const h=it.hub||{}, m=v=>v==null?"–":(v<0?"−":"")+"$"+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(2)+"M":Math.round(Math.abs(v)).toLocaleString("en-US"));
+      const r=v=>v==null?null:Math.round(v/5)*5;
+      return {cols:2, updated:d.updated, stats:[
+        {v:m(it.value), l:"likely sale price"+(it.adu?" · ADU":"")},
+        {v:m(r(h.rent||it.rent)), l:"rent a month"},
+        {v:h.cap==null?"–":(h.cap*100).toFixed(1)+"%", l:"cap rate at "+m(h.price)},
+        {v:m(r(h.cashFlow)), l:"cash flow a month, 25% down"}],
+        bullets:[(it.address||"").split(",")[0]+(d.items.length>1?" · "+(d.items.length-1)+" more saved":"")]};
+    }
+  },
   "gas-tracker":{
     title:"Gas", icon:"⛽", color:"#2a78d6", refresh:"refresh.yml", data:"data.enc.json", staleH:240,   // weekly (Tue)
     blurb:"Did the Volvo V60 cut gas use vs the Mini? Monarch fill-ups converted to gallons with EIA's weekly SF premium price, so the 2026 price spike doesn't distort it.",
@@ -727,6 +747,7 @@ const MANIFEST=[
   {name:"substack-brief",         pages:true,  language:"Python"},
   {name:"car-value-tracker",      pages:true,  language:"HTML"},
   {name:"property-tracker",       pages:true,  language:"HTML"},
+  {name:"rental-analyzer",        pages:true,  language:"HTML"},
   {name:"gas-tracker",            pages:true,  language:"HTML"},
   {name:"asset-tracker",          pages:true,  language:"HTML"},
   {name:"sc-dentist-tracker",     pages:true,  language:"JavaScript"},
@@ -789,6 +810,7 @@ function render(sel,list,live){
          <span class="accent" style="background:${color}"></span>
          <div class="corner">${rfr}<span class="arrow">↗</span></div>
          <div class="head"><div class="ic" style="background:${color}22">${m.icon||"📦"}</div><h3>${esc(m.title||r.name)}</h3><span class="mv"><button type="button" data-mv="-1" aria-label="Move ${esc(m.title||r.name)} earlier">↑</button><button type="button" data-mv="1" aria-label="Move ${esc(m.title||r.name)} later">↓</button><span class="gr" aria-hidden="true">⠿</span></span></div>
+         ${m.ask?`<div class="askrow"><input type="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(m.ask)}" placeholder="${esc(m.ask)}"><button type="button">Analyze</button></div>`:""}
          ${m.preview?`<div class="preview" id="pv-${r.name}"><span class="empty" style="font-size:12px">loading preview…</span></div>`:`<p>${blurb||"—"}</p>`}
          <div class="meta"><span class="badge" id="up-${r.name}">updated</span></div>
        </a>`);
@@ -980,6 +1002,20 @@ function manageToken(){
   if(v===null) return;
   if(v.trim()===""){localStorage.removeItem("gh_pat");toast("Token cleared.");}
   else{localStorage.setItem("gh_pat",v.trim());toast("Token saved in this browser ✓ — ↻ now does one-click refresh.");}
+}
+
+/* ---- tiles with an input (META.ask): hand the text to that dashboard without putting it in a URL ---- */
+document.addEventListener("click",e=>{
+  const row=e.target.closest(".askrow"); if(!row) return;
+  e.preventDefault(); e.stopPropagation();             // the tile itself is a link
+  if(e.target.closest("button")) askGo(row); else row.querySelector("input").focus();
+},true);
+document.addEventListener("keydown",e=>{const row=e.target.closest&&e.target.closest(".askrow"); if(row&&e.key==="Enter"){e.preventDefault();askGo(row);}});
+document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest(".askrow")||document.activeElement&&document.activeElement.closest(".askrow")){e.preventDefault();e.stopPropagation();}},true);
+function askGo(row){
+  const v=row.querySelector("input").value.trim(), card=row.closest(".card"); if(!v) return row.querySelector("input").focus();
+  try{sessionStorage.setItem("ra_q",v);}catch(e){}
+  location.href=card.href;
 }
 
 let toastT;
