@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-23T00:50-08:00",
+ "updated": "2026-12-23T07:43-08:00",
  "date": "2026-12-23",
  "date_line": "Wednesday · December 23 2026",
  "weather": {
   "high": 56,
-  "low": 35,
-  "summary": "Tomorrow · Areas Of Frost then Sun",
+  "low": 37,
+  "summary": "Areas Of Frost then Sunny",
   "icon": "sun"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "341.54",
-  "change_pct": "-0.14%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "341.01",
-   "change_pct": "-0.16%",
-   "dir": "down"
-  }
+  "price": "341.67",
+  "change_pct": "+0.04%",
+  "dir": "up"
  },
  "cars": [
   {
@@ -45,54 +38,54 @@
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump, After Meeting With Israel’s Eisenkot, Warns Iran to ‘Behave’",
-   "href": "https://www.nytimes.com/2026/12/22/us/politics/trump-eisenkot-meeting-israel.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "The U.S. Takeover of Venezuela: Backroom Deals and Democracy Deferred",
+   "href": "https://www.nytimes.com/2026/12/23/us/politics/venezuela-trump-maduro-rodriguez-oil.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Dirty Harry to Million Dollar Baby: Watch the highlights of Clint Eastwood's Hollywood career",
-   "href": "https://www.bbc.co.uk/news/videos/cmzxxdr3p9ego?at_medium=RSS&at_campaign=rss",
+   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II",
+   "href": "https://www.npr.org/2026/12/23/nx-s1-6088943/julie-k-brown-jeffrey-epstein-investigation",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+   "href": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "On Israeli Streets and U.S. Media, Netanyahu Pushes to Topple New Government",
-   "href": "https://www.nytimes.com/2026/12/22/world/middleeast/netanyahu-undermine-eisenkot-government.html",
+   "title": "Here’s How the United States Is Ruling Venezuela",
+   "href": "https://www.nytimes.com/article/venezuela-government-us-trump.html",
    "source": "NYT"
-  },
-  {
-   "kind": "health",
-   "label": "HEALTH",
-   "title": "CDC releases a measles-response plan, but it's short on specifics",
-   "href": "https://www.npr.org/2026/12/22/nx-s1-6088934/cdc-releases-a-measles-response-plan-but-its-short-on-specifics",
-   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Trump, After Meeting With Israel’s Eisenkot, Warns Iran to ‘Behave’",
-   "href": "https://www.nytimes.com/2026/12/22/us/politics/trump-eisenkot-meeting-israel.html",
+   "title": "The U.S. Takeover of Venezuela: Backroom Deals and Democracy Deferred",
+   "href": "https://www.nytimes.com/2026/12/23/us/politics/venezuela-trump-maduro-rodriguez-oil.html",
    "source": "NYT"
   },
   {
-   "title": "Dirty Harry to Million Dollar Baby: Watch the highlights of Clint Eastwood's Hollywood career",
-   "href": "https://www.bbc.co.uk/news/videos/cmzxxdr3p9ego?at_medium=RSS&at_campaign=rss",
+   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II",
+   "href": "https://www.npr.org/2026/12/23/nx-s1-6088943/julie-k-brown-jeffrey-epstein-investigation",
+   "source": "NPR"
+  },
+  {
+   "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+   "href": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "On Israeli Streets and U.S. Media, Netanyahu Pushes to Topple New Government",
-   "href": "https://www.nytimes.com/2026/12/22/world/middleeast/netanyahu-undermine-eisenkot-government.html",
+   "title": "Here’s How the United States Is Ruling Venezuela",
+   "href": "https://www.nytimes.com/article/venezuela-government-us-trump.html",
    "source": "NYT"
-  },
-  {
-   "title": "CDC releases a measles-response plan, but it's short on specifics",
-   "href": "https://www.npr.org/2026/12/22/nx-s1-6088934/cdc-releases-a-measles-response-plan-but-its-short-on-specifics",
-   "source": "NPR"
   }
  ],
  "alerts": {},
