@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T19:26-08:00",
+ "updated": "2026-12-23T23:28-08:00",
  "date": "2026-12-23",
  "date_line": "Wednesday · December 23 2026",
  "weather": {
   "high": 60,
   "low": 35,
-  "summary": "Tomorrow · Mostly Cloudy then Slig",
-  "icon": "rain"
+  "summary": "Tomorrow · Mostly Cloudy",
+  "icon": "cloud"
  },
  "stock": {
   "symbol": "AAPL",
@@ -52,16 +52,16 @@
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "Snow and heavy rains are making a mess of Christmas holiday travel",
-   "href": "https://www.npr.org/2026/12/23/nx-s1-6090353/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel",
+   "kind": "economy",
+   "label": "ECONOMY",
+   "title": "U.S. and China agree to extend their trade truce for 6 months until July",
+   "href": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Two-day Christmas ceasefire between Ukraine and Russia begins",
+   "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
    "href": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
@@ -80,12 +80,12 @@
    "source": "NYT"
   },
   {
-   "title": "Snow and heavy rains are making a mess of Christmas holiday travel",
-   "href": "https://www.npr.org/2026/12/23/nx-s1-6090353/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel",
+   "title": "U.S. and China agree to extend their trade truce for 6 months until July",
+   "href": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
    "source": "NPR"
   },
   {
-   "title": "Two-day Christmas ceasefire between Ukraine and Russia begins",
+   "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
    "href": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
@@ -129,7 +129,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "dupont_evo"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
