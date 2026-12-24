@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-23T23:28-08:00",
- "date": "2026-12-23",
- "date_line": "Wednesday · December 23 2026",
+ "updated": "2026-12-24T07:49-08:00",
+ "date": "2026-12-24",
+ "date_line": "Thursday · December 24 2026",
  "weather": {
   "high": 60,
-  "low": 35,
-  "summary": "Tomorrow · Mostly Cloudy",
+  "low": 47,
+  "summary": "Mostly Cloudy",
   "icon": "cloud"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "342.43",
-  "change_pct": "+0.26%",
-  "dir": "up",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "342.42",
-   "change_pct": "+0.00%",
-   "dir": "up"
-  }
+  "price": "344.72",
+  "change_pct": "+0.67%",
+  "dir": "up"
  },
  "cars": [
   {
@@ -45,63 +38,63 @@
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Signs Sweeping Farm Bill Into Law With SNAP Cuts Delayed",
-   "href": "https://www.nytimes.com/2026/12/23/us/politics/trump-farm-bill-signing.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Decades Apart, Jane Does Who Fought Fraternities Tell the Same Story",
+   "href": "https://www.nytimes.com/2026/12/24/us/fraternities-jane-doe-sexual-assault.html",
    "source": "NYT"
   },
   {
-   "kind": "economy",
-   "label": "ECONOMY",
-   "title": "U.S. and China agree to extend their trade truce for 6 months until July",
-   "href": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+   "href": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
-   "href": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+   "title": "Ukraine and European allies call for 48-hour truce to extend into January",
+   "href": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "The Senate Confirmed a Slew of Trump Nominees. They May Be His Last.",
-   "href": "https://www.nytimes.com/2026/12/23/us/politics/senate-trump-executive-judicial-nominees.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
+   "href": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump Signs Sweeping Farm Bill Into Law With SNAP Cuts Delayed",
-   "href": "https://www.nytimes.com/2026/12/23/us/politics/trump-farm-bill-signing.html",
+   "title": "Decades Apart, Jane Does Who Fought Fraternities Tell the Same Story",
+   "href": "https://www.nytimes.com/2026/12/24/us/fraternities-jane-doe-sexual-assault.html",
    "source": "NYT"
   },
   {
-   "title": "U.S. and China agree to extend their trade truce for 6 months until July",
-   "href": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
+   "title": "Russia and Ukraine accuse each other of violating Christmas ceasefire",
+   "href": "https://www.npr.org/2026/12/24/nx-s1-6091208/russia-and-ukraine-accuse-each-other-of-violating-christmas-ceasefire",
    "source": "NPR"
   },
   {
-   "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
-   "href": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+   "title": "Ukraine and European allies call for 48-hour truce to extend into January",
+   "href": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "The Senate Confirmed a Slew of Trump Nominees. They May Be His Last.",
-   "href": "https://www.nytimes.com/2026/12/23/us/politics/senate-trump-executive-judicial-nominees.html",
+   "title": "How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
+   "href": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 84,
+  "checked": 83,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 62,
-   "BaT": 4
+   "BaT": 3
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
@@ -129,9 +122,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "dupont_evo"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
