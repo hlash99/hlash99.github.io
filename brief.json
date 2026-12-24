@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:49-08:00",
+ "updated": "2026-12-24T13:25-08:00",
  "date": "2026-12-24",
  "date_line": "Thursday · December 24 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "344.71",
-  "change_pct": "+0.66%",
-  "dir": "up"
+  "price": "345.67",
+  "change_pct": "+0.95%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "345.75",
+   "change_pct": "+0.02%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -22,7 +29,7 @@
    "car": "2020 Huracán EVO RWD coupe",
    "color": "—",
    "miles": "28k",
-   "price": "$255,479",
+   "price": "$254,999",
    "title": "Clean (CarGurus)",
    "seller": "6677 Auto",
    "location": "Irvine, CA",
@@ -61,7 +68,7 @@
    "car": "2020 Huracán EVO RWD Spyder",
    "color": "Grigio Lynx / Nero Ade, Rosso Alala",
    "miles": "48k",
-   "price": "$250,002",
+   "price": "$249,777",
    "title": "Clean (Carfax)",
    "seller": "Texas Autos Direct",
    "location": "Mesquite, TX",
@@ -74,7 +81,7 @@
    "car": "2021 Huracán EVO RWD Spyder",
    "color": "Rosso Mars / Nero Ade, Rosso Alala",
    "miles": "49k",
-   "price": "$220,374",
+   "price": "$219,977",
    "title": "Clean (CarGurus)",
    "seller": "Barrett Auto Gallery",
    "location": "San Juan, TX",
