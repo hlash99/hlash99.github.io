@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T11:58-08:00",
+ "updated": "2026-12-23T16:26-08:00",
  "date": "2026-12-23",
  "date_line": "Wednesday · December 23 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "342.33",
-  "change_pct": "+0.23%",
-  "dir": "up"
+  "price": "342.43",
+  "change_pct": "+0.26%",
+  "dir": "up",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "342.67",
+   "change_pct": "+0.07%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -38,10 +45,10 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
-   "href": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Signs Sweeping Farm Bill Into Law With SNAP Cuts Delayed",
+   "href": "https://www.nytimes.com/2026/12/23/us/politics/trump-farm-bill-signing.html",
    "source": "NYT"
   },
   {
@@ -54,22 +61,22 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-   "href": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+   "title": "Two-day Christmas ceasefire between Ukraine and Russia begins",
+   "href": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Clint Eastwood, Hollywood’s Tough Guy Titan and Oscar-Winning Director, Dies at 96",
-   "href": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "The Senate Confirmed a Slew of Trump Nominees. They May Be His Last.",
+   "href": "https://www.nytimes.com/2026/12/23/us/politics/senate-trump-executive-judicial-nominees.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
-   "href": "https://www.nytimes.com/2026/12/23/business/iran-oil-exports-blockade.html",
+   "title": "Trump Signs Sweeping Farm Bill Into Law With SNAP Cuts Delayed",
+   "href": "https://www.nytimes.com/2026/12/23/us/politics/trump-farm-bill-signing.html",
    "source": "NYT"
   },
   {
@@ -78,13 +85,13 @@
    "source": "NPR"
   },
   {
-   "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-   "href": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
+   "title": "Two-day Christmas ceasefire between Ukraine and Russia begins",
+   "href": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Clint Eastwood, Hollywood’s Tough Guy Titan and Oscar-Winning Director, Dies at 96",
-   "href": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html",
+   "title": "The Senate Confirmed a Slew of Trump Nominees. They May Be His Last.",
+   "href": "https://www.nytimes.com/2026/12/23/us/politics/senate-trump-executive-judicial-nominees.html",
    "source": "NYT"
   }
  ],
