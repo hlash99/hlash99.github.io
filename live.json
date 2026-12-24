@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:59-08:00",
+ "updated": "2026-12-24T13:26-08:00",
  "date": "2026-12-24",
  "date_line": "Thursday · December 24 2026",
  "weather": {
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "345.91",
-   "change_pct": "+0.07%",
-   "dir": "up"
+   "price": "345.65",
+   "change_pct": "-0.01%",
+   "dir": "down"
   }
  },
  "cars": [
