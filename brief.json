@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-25T08:25-08:00",
+ "updated": "2026-12-25T13:25-08:00",
  "date": "2026-12-25",
  "date_line": "Friday · December 25 2026",
  "weather": {
-  "high": 62,
-  "low": 50,
+  "high": 61,
+  "low": 49,
   "icon": "sun",
   "summary": "Fog, then sunny"
  },
@@ -85,7 +85,7 @@
    "title": "Clean (CarGurus)",
    "seller": "Barrett Auto Gallery",
    "location": "San Juan, TX",
-   "flag": "",
+   "flag": "1 accident reported",
    "href": "https://www.cargurus.com/details/453415565",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF6MLA16389"
