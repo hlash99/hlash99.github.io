@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:26-08:00",
+ "updated": "2026-12-24T16:18-08:00",
  "date": "2026-12-24",
  "date_line": "Thursday · December 24 2026",
  "weather": {
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "345.65",
-   "change_pct": "-0.01%",
+   "price": "345.53",
+   "change_pct": "-0.04%",
    "dir": "down"
   }
  },
@@ -52,10 +52,10 @@
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "Small fixes helping cities like New York recover faster from heavy rains and floods",
-   "href": "https://www.npr.org/2026/12/24/g-s1-160976/small-fixes-helping-cities-like-new-york-recover-faster-from-heavy-rains-and-floods",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel",
+   "href": "https://www.npr.org/2026/12/24/g-s1-161067/nairobi-kenya-machakos-country-bus-station-airport-holiday-travel",
    "source": "NPR"
   },
   {
@@ -80,8 +80,8 @@
    "source": "NYT"
   },
   {
-   "title": "Small fixes helping cities like New York recover faster from heavy rains and floods",
-   "href": "https://www.npr.org/2026/12/24/g-s1-160976/small-fixes-helping-cities-like-new-york-recover-faster-from-heavy-rains-and-floods",
+   "title": "Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel",
+   "href": "https://www.npr.org/2026/12/24/g-s1-161067/nairobi-kenya-machakos-country-bus-station-airport-holiday-travel",
    "source": "NPR"
   },
   {
