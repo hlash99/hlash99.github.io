@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-24T23:42-08:00",
- "date": "2026-12-24",
- "date_line": "Thursday · December 24 2026",
+ "updated": "2026-12-25T07:29-08:00",
+ "date": "2026-12-25",
+ "date_line": "Friday · December 25 2026",
  "weather": {
   "high": 61,
-  "low": 47,
-  "summary": "Tomorrow · Slight Chance Rain Show",
-  "icon": "rain"
+  "low": 49,
+  "summary": "Patchy Fog then Mostly Sunny",
+  "icon": "fog"
  },
  "stock": {
   "symbol": "AAPL",
@@ -41,61 +41,98 @@
   },
   {
    "group": "Chevrolet Corvette Z06"
+  },
+  {
+   "car": "2024 Corvette Z06 2LZ coupe",
+   "color": "Red Mist / Natural",
+   "miles": "7k",
+   "price": "$99,943",
+   "seller": "Sunset Auto Center",
+   "location": "Lompoc, CA",
+   "href": "https://www.cargurus.com/details/460201437",
+   "source": "CarGurus",
+   "stated_title": "Clean (CarGurus)",
+   "flags": [
+    "Lift unconfirmed"
+   ],
+   "vin": "1G1YE2D3XR5602403",
+   "title": "Clean (CarGurus)",
+   "flag": "New, History unconfirmed, Lift unconfirmed",
+   "note": "CarGurus: 1 owner, no accidents · Carfax says the seller removed the listing Nov 28, but the dealer's page is live · front lift not in the dealer's list"
   }
  ],
  "items": [
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
-   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
-   "source": "NYT"
-  },
-  {
-   "kind": "local",
-   "label": "LOCAL",
-   "title": "California encourages Colorado River states to follow its lead",
-   "href": "https://www.npr.org/2026/12/25/nx-s1-6081527/california-says-it-can-help-colorado-river-crisis",
-   "source": "NPR"
+   "kind": "car",
+   "label": "NEW LISTING",
+   "title": "New listing: 2024 Corvette Z06 2LZ coupe, 7k mi, Lompoc, CA",
+   "href": "https://www.cargurus.com/details/460201437",
+   "source": "CarGurus",
+   "stat": "$99,943",
+   "alert": true
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
-   "href": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+   "title": "Blasts in Serbia Send Message to Russia’s Onetime Friends: No One Is Safe",
+   "href": "https://www.nytimes.com/2026/12/25/world/europe/serbia-blasts-russia-armenia-moldova.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
+   "href": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+   "source": "NPR"
+  },
+  {
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Technology must never eclipse light of humanity, King says in Christmas broadcast",
+   "href": "https://www.bbc.co.uk/news/articles/c9m2201g30l7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Says He Will Sign AI Chip Exports Control Bill Despite His Reservations",
-   "href": "https://www.nytimes.com/2026/12/24/us/politics/trump-ai-chips-exports-bill.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
+   "href": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
-   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
+   "title": "Blasts in Serbia Send Message to Russia’s Onetime Friends: No One Is Safe",
+   "href": "https://www.nytimes.com/2026/12/25/world/europe/serbia-blasts-russia-armenia-moldova.html",
    "source": "NYT"
   },
   {
-   "title": "California encourages Colorado River states to follow its lead",
-   "href": "https://www.npr.org/2026/12/25/nx-s1-6081527/california-says-it-can-help-colorado-river-crisis",
+   "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
+   "href": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
    "source": "NPR"
   },
   {
-   "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
-   "href": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+   "title": "Technology must never eclipse light of humanity, King says in Christmas broadcast",
+   "href": "https://www.bbc.co.uk/news/articles/c9m2201g30l7o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Trump Says He Will Sign AI Chip Exports Control Bill Despite His Reservations",
-   "href": "https://www.nytimes.com/2026/12/24/us/politics/trump-ai-chips-exports-bill.html",
+   "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
+   "href": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
    "source": "NYT"
   }
  ],
- "alerts": {},
+ "alerts": {
+  "car:1G1YE2D3XR5602403": {
+   "kind": "car",
+   "label": "New listing",
+   "stat": "$99,943",
+   "source": "CarGurus",
+   "title": "New listing: 2024 Corvette Z06 2LZ coupe, 7k mi, Lompoc, CA",
+   "href": "https://www.cargurus.com/details/460201437",
+   "date": "2026-12-25"
+  }
+ },
  "z06_watch": {
   "checked": 83,
   "by_source": {
@@ -129,9 +166,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "raffle"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
@@ -149,6 +184,7 @@
   "1G1YF3D32R5603290": "2026-12-12",
   "https://bringatrailer.com/listing/1999-acura-nsx-t-14/": "2026-12-14",
   "ZHWUF5ZF4MLA16057": "2026-12-17",
-  "ZHWUF5ZF8MLA16238": "2026-12-17"
+  "ZHWUF5ZF8MLA16238": "2026-12-17",
+  "1G1YE2D3XR5602403": "2026-12-25"
  }
 }
