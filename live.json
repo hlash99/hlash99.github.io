@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-24T16:18-08:00",
+ "updated": "2026-12-24T23:42-08:00",
  "date": "2026-12-24",
  "date_line": "Thursday · December 24 2026",
  "weather": {
-  "high": 60,
+  "high": 61,
   "low": 47,
-  "summary": "Mostly Cloudy",
-  "icon": "cloud"
+  "summary": "Tomorrow · Slight Chance Rain Show",
+  "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
@@ -47,51 +47,51 @@
   {
    "kind": "tech",
    "label": "TECH",
-   "title": "How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
-   "href": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html",
+   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
+   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel",
-   "href": "https://www.npr.org/2026/12/24/g-s1-161067/nairobi-kenya-machakos-country-bus-station-airport-holiday-travel",
+   "kind": "local",
+   "label": "LOCAL",
+   "title": "California encourages Colorado River states to follow its lead",
+   "href": "https://www.npr.org/2026/12/25/nx-s1-6081527/california-says-it-can-help-colorado-river-crisis",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-   "href": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+   "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+   "href": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Inside Elon Musk’s Relationship With Jensen Huang",
-   "href": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Says He Will Sign AI Chip Exports Control Bill Despite His Reservations",
+   "href": "https://www.nytimes.com/2026/12/24/us/politics/trump-ai-chips-exports-bill.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
-   "href": "https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html",
+   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
+   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
    "source": "NYT"
   },
   {
-   "title": "Greetings from Nairobi's Machakos 'airport,' a hub for holiday travel",
-   "href": "https://www.npr.org/2026/12/24/g-s1-161067/nairobi-kenya-machakos-country-bus-station-airport-holiday-travel",
+   "title": "California encourages Colorado River states to follow its lead",
+   "href": "https://www.npr.org/2026/12/25/nx-s1-6081527/california-says-it-can-help-colorado-river-crisis",
    "source": "NPR"
   },
   {
-   "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-   "href": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+   "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+   "href": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Inside Elon Musk’s Relationship With Jensen Huang",
-   "href": "https://www.nytimes.com/2026/12/23/business/elon-musk-jensen-huang-nvidia.html",
+   "title": "Trump Says He Will Sign AI Chip Exports Control Bill Despite His Reservations",
+   "href": "https://www.nytimes.com/2026/12/24/us/politics/trump-ai-chips-exports-bill.html",
    "source": "NYT"
   }
  ],
@@ -129,7 +129,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "raffle"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
