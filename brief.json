@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-24T13:25-08:00",
- "date": "2026-12-24",
- "date_line": "Thursday · December 24 2026",
+ "updated": "2026-12-25T07:29-08:00",
+ "date": "2026-12-25",
+ "date_line": "Friday · December 25 2026",
  "weather": {
-  "high": 60,
-  "low": 47,
-  "icon": "cloud",
-  "summary": "Cloudy, rain tonight"
+  "high": 62,
+  "low": 50,
+  "icon": "sun",
+  "summary": "Fog, then sunny"
  },
  "stock": {
   "symbol": "AAPL",
   "price": "345.67",
   "change_pct": "+0.95%",
   "dir": "up",
-  "session": "Close",
+  "session": "Close Thu",
   "after": {
    "label": "After hours",
-   "price": "345.75",
-   "change_pct": "+0.02%",
-   "dir": "up"
+   "price": "345.53",
+   "change_pct": "-0.04%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -89,6 +89,22 @@
    "href": "https://www.cargurus.com/details/453415565",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF6MLA16389"
+  },
+  {
+   "group": "Chevrolet Corvette Z06"
+  },
+  {
+   "car": "2024 Z06 2LZ coupe",
+   "color": "Red Mist / Natural",
+   "miles": "7k",
+   "price": "$99,943",
+   "title": "Clean (CarGurus)",
+   "seller": "Sunset Auto Center",
+   "location": "Lompoc, CA",
+   "flag": "New, lift and history unconfirmed",
+   "href": "https://www.cargurus.com/details/460201437",
+   "source": "CarGurus",
+   "vin": "1G1YE2D3XR5602403"
   }
  ]
 }
