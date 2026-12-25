@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:53-08:00",
+ "updated": "2026-12-25T13:26-08:00",
  "date": "2026-12-25",
  "date_line": "Friday · December 25 2026",
  "weather": {
@@ -166,7 +166,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
