@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-25T08:25-08:00",
+ "updated": "2026-12-25T11:53-08:00",
  "date": "2026-12-25",
  "date_line": "Friday · December 25 2026",
  "weather": {
   "high": 61,
-  "low": 49,
-  "summary": "Patchy Fog then Sunny",
-  "icon": "fog"
+  "low": 48,
+  "summary": "Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
@@ -72,17 +72,17 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Blasts in Serbia Send Message to Russia’s Onetime Friends: No One Is Safe",
-   "href": "https://www.nytimes.com/2026/12/25/world/europe/serbia-blasts-russia-armenia-moldova.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
+   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
-   "href": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
+   "href": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
    "source": "NPR"
   },
   {
@@ -93,22 +93,22 @@
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
-   "href": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
+   "href": "https://www.nytimes.com/2026/12/25/us/politics/chip-crackdown-congress-china.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Blasts in Serbia Send Message to Russia’s Onetime Friends: No One Is Safe",
-   "href": "https://www.nytimes.com/2026/12/25/world/europe/serbia-blasts-russia-armenia-moldova.html",
+   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
+   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
    "source": "NYT"
   },
   {
-   "title": "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
-   "href": "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message",
+   "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
+   "href": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
    "source": "NPR"
   },
   {
@@ -117,8 +117,8 @@
    "source": "BBC"
   },
   {
-   "title": "Russian Threats in Europe Are Rising. Companies Want to Defend Themselves.",
-   "href": "https://www.nytimes.com/2026/12/25/business/russia-drones-europe-companies-defense.html",
+   "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
+   "href": "https://www.nytimes.com/2026/12/25/us/politics/chip-crackdown-congress-china.html",
    "source": "NYT"
   }
  ],
