@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-26T07:56-08:00",
+ "updated": "2026-12-26T10:54-08:00",
  "date": "2026-12-26",
  "date_line": "Saturday · December 26 2026",
  "weather": {
   "high": 60,
-  "low": 40,
+  "low": 41,
   "summary": "Showers And Thunderstorms",
   "icon": "storm"
  },
@@ -81,9 +81,10 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "The stirring stories behind 12 of our favorite Global South photos from 2026",
-   "href": "https://www.npr.org/2026/12/26/g-s1-158451/photos-photography-global-ebola-nuns",
-   "source": "NPR"
+   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+   "href": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
+   "source": "NPR",
+   "stat": "4 people"
   },
   {
    "kind": "world",
@@ -107,8 +108,8 @@
    "source": "NYT"
   },
   {
-   "title": "The stirring stories behind 12 of our favorite Global South photos from 2026",
-   "href": "https://www.npr.org/2026/12/26/g-s1-158451/photos-photography-global-ebola-nuns",
+   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+   "href": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
    "source": "NPR"
   },
   {
@@ -166,7 +167,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "raffle"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
