@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-26T05:14-08:00",
+ "updated": "2026-12-26T07:56-08:00",
  "date": "2026-12-26",
  "date_line": "Saturday · December 26 2026",
  "weather": {
   "high": 60,
-  "low": 48,
-  "summary": "Tomorrow · Showers And Thunderstor",
+  "low": 40,
+  "summary": "Showers And Thunderstorms",
   "icon": "storm"
  },
  "stock": {
@@ -81,8 +81,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Perspective: Another year, another chat with the man in the big red suit",
-   "href": "https://www.npr.org/2026/12/26/nx-s1-6077383/perspective-another-year-another-chat-with-the-man-in-the-big-red-suit",
+   "title": "The stirring stories behind 12 of our favorite Global South photos from 2026",
+   "href": "https://www.npr.org/2026/12/26/g-s1-158451/photos-photography-global-ebola-nuns",
    "source": "NPR"
   },
   {
@@ -107,8 +107,8 @@
    "source": "NYT"
   },
   {
-   "title": "Perspective: Another year, another chat with the man in the big red suit",
-   "href": "https://www.npr.org/2026/12/26/nx-s1-6077383/perspective-another-year-another-chat-with-the-man-in-the-big-red-suit",
+   "title": "The stirring stories behind 12 of our favorite Global South photos from 2026",
+   "href": "https://www.npr.org/2026/12/26/g-s1-158451/photos-photography-global-ebola-nuns",
    "source": "NPR"
   },
   {
