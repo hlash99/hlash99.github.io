@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T21:59-08:00",
- "date": "2026-12-25",
- "date_line": "Friday · December 25 2026",
+ "updated": "2026-12-26T05:14-08:00",
+ "date": "2026-12-26",
+ "date_line": "Saturday · December 26 2026",
  "weather": {
   "high": 60,
   "low": 48,
@@ -72,53 +72,53 @@
    "alert": true
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
-   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
    "source": "NYT"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "Faith leaders warn AI personhood would harm society",
-   "href": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Perspective: Another year, another chat with the man in the big red suit",
+   "href": "https://www.npr.org/2026/12/26/nx-s1-6077383/perspective-another-year-another-chat-with-the-man-in-the-big-red-suit",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Russia strikes leave much of Kyiv without water after Christmas ceasefire ends, says city mayor",
-   "href": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+   "title": "Police investigating double murderer Simon Levy over new sexual assault reports",
+   "href": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
-   "href": "https://www.nytimes.com/2026/12/25/us/politics/chip-crackdown-congress-china.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/heres-how-lawmakers-forced-votes-the-gop-tried-to-avoid.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "China Uses Spies, Front Companies and Smugglers in Its Hunt for Taiwan’s Chips",
-   "href": "https://www.nytimes.com/2026/12/25/world/asia/taiwan-chips-spies-smuggling-china-nvidia.html",
+   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
    "source": "NYT"
   },
   {
-   "title": "Faith leaders warn AI personhood would harm society",
-   "href": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
+   "title": "Perspective: Another year, another chat with the man in the big red suit",
+   "href": "https://www.npr.org/2026/12/26/nx-s1-6077383/perspective-another-year-another-chat-with-the-man-in-the-big-red-suit",
    "source": "NPR"
   },
   {
-   "title": "Russia strikes leave much of Kyiv without water after Christmas ceasefire ends, says city mayor",
-   "href": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+   "title": "Police investigating double murderer Simon Levy over new sexual assault reports",
+   "href": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
-   "href": "https://www.nytimes.com/2026/12/25/us/politics/chip-crackdown-congress-china.html",
+   "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/heres-how-lawmakers-forced-votes-the-gop-tried-to-avoid.html",
    "source": "NYT"
   }
  ],
