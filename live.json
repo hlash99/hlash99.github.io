@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:26-08:00",
+ "updated": "2026-12-25T16:06-08:00",
  "date": "2026-12-25",
  "date_line": "Friday · December 25 2026",
  "weather": {
@@ -79,10 +79,10 @@
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
-   "href": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "Faith leaders warn AI personhood would harm society",
+   "href": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
    "source": "NPR"
   },
   {
@@ -107,8 +107,8 @@
    "source": "NYT"
   },
   {
-   "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
-   "href": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
+   "title": "Faith leaders warn AI personhood would harm society",
+   "href": "https://www.npr.org/2026/12/25/nx-s1-6092077/faith-leaders-legal-personhood-ai-artificial-intelligence",
    "source": "NPR"
   },
   {
@@ -166,9 +166,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
