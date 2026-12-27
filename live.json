@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27T02:24-08:00",
+ "updated": "2026-12-27T07:18-08:00",
  "date": "2026-12-27",
  "date_line": "Sunday · December 27 2026",
  "weather": {
   "high": 61,
-  "low": 41,
-  "summary": "Tomorrow · Mostly Sunny",
+  "low": 46,
+  "summary": "Mostly Sunny",
   "icon": "partly"
  },
  "stock": {
@@ -74,52 +74,52 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Will Serbia’s New Government Take On Russia?",
-   "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
+   "title": "How Ukraine Is Fighting Russia Around the World",
+   "href": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
-   "href": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
+   "title": "Israel kills Hezbollah military chief in major attack in Lebanon",
+   "href": "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "England faces more water restrictions this summer unless heavy rain falls",
-   "href": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Will Serbia’s New Government Take On Russia?",
+   "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
+   "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
-   "source": "NYT"
+   "kind": "health",
+   "label": "HEALTH",
+   "title": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+   "href": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
+   "source": "NPR"
   }
  ],
  "news": [
   {
+   "title": "How Ukraine Is Fighting Russia Around the World",
+   "href": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Israel kills Hezbollah military chief in major attack in Lebanon",
+   "href": "https://www.npr.org/2026/12/27/g-s1-161208/israel-kills-hezbollah-military-chief-in-major-attack-in-lebanon",
+   "source": "NPR"
+  },
+  {
    "title": "Will Serbia’s New Government Take On Russia?",
    "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
    "source": "NYT"
   },
   {
-   "title": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
-   "href": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
+   "title": "Dementia symptoms can cause a psychiatric crisis. Healthcare systems aren't prepared",
+   "href": "https://www.npr.org/2026/12/27/nx-s1-6035816/dementia-psychiatric-crisis-suicide-alzheimers-aging-montana",
    "source": "NPR"
-  },
-  {
-   "title": "England faces more water restrictions this summer unless heavy rain falls",
-   "href": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
-   "source": "NYT"
   }
  ],
  "alerts": {
