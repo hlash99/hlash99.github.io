@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27T07:18-08:00",
+ "updated": "2026-12-27T10:54-08:00",
  "date": "2026-12-27",
  "date_line": "Sunday · December 27 2026",
  "weather": {
   "high": 61,
-  "low": 46,
+  "low": 45,
   "summary": "Mostly Sunny",
   "icon": "partly"
  },
@@ -74,8 +74,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "How Ukraine Is Fighting Russia Around the World",
-   "href": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
+   "title": "Secret Report Found Air Force Was Unprepared for Iran War",
+   "href": "https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html",
    "source": "NYT"
   },
   {
@@ -88,8 +88,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Will Serbia’s New Government Take On Russia?",
-   "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
+   "title": "The Obscure Federal Program That May Shape the Future of U.S. Science",
+   "href": "https://www.nytimes.com/2026/12/26/science/xlabs-nsf-science-funding.html",
    "source": "NYT"
   },
   {
@@ -102,8 +102,8 @@
  ],
  "news": [
   {
-   "title": "How Ukraine Is Fighting Russia Around the World",
-   "href": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
+   "title": "Secret Report Found Air Force Was Unprepared for Iran War",
+   "href": "https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html",
    "source": "NYT"
   },
   {
@@ -112,8 +112,8 @@
    "source": "NPR"
   },
   {
-   "title": "Will Serbia’s New Government Take On Russia?",
-   "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
+   "title": "The Obscure Federal Program That May Shape the Future of U.S. Science",
+   "href": "https://www.nytimes.com/2026/12/26/science/xlabs-nsf-science-funding.html",
    "source": "NYT"
   },
   {
@@ -134,10 +134,10 @@
   }
  },
  "z06_watch": {
-  "checked": 82,
+  "checked": 83,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 62,
+   "CorvetteForum": 63,
    "BaT": 2
   },
   "label": "Red Mist Z06 · <$100k · lift",
