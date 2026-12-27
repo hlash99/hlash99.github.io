@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-26T14:49-08:00",
+ "updated": "2026-12-26T18:38-08:00",
  "date": "2026-12-26",
  "date_line": "Saturday · December 26 2026",
  "weather": {
   "high": 60,
   "low": 41,
-  "summary": "Rain",
-  "icon": "rain"
+  "summary": "Tomorrow · Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
@@ -81,10 +81,9 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-   "href": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
-   "source": "NPR",
-   "stat": "4 people"
+   "title": "Nor'easter could disrupt travel as millions head home after Christmas",
+   "href": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
+   "source": "NPR"
   },
   {
    "kind": "world",
@@ -94,10 +93,10 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/heres-how-lawmakers-forced-votes-the-gop-tried-to-avoid.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Rubio Finds in History a Blueprint for a New U.S. Imperialism",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html",
    "source": "NYT"
   }
  ],
@@ -108,8 +107,8 @@
    "source": "NYT"
   },
   {
-   "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
-   "href": "https://www.npr.org/2026/12/26/nx-s1-6092722/israeli-fire-kills-at-least-4-people-in-gaza-and-other-mideast-news",
+   "title": "Nor'easter could disrupt travel as millions head home after Christmas",
+   "href": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
    "source": "NPR"
   },
   {
@@ -118,8 +117,8 @@
    "source": "BBC"
   },
   {
-   "title": "Here’s How Lawmakers Forced Votes the G.O.P. Tried to Avoid",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/heres-how-lawmakers-forced-votes-the-gop-tried-to-avoid.html",
+   "title": "Rubio Finds in History a Blueprint for a New U.S. Imperialism",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html",
    "source": "NYT"
   }
  ],
