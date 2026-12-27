@@ -727,6 +727,19 @@ const META={
       ], bullets, updated:d.updated};
     }
   },
+  "piano":{   // a folder of this repo (see LOCAL), not a repo of its own
+    title:"Piano", icon:"🎹", color:"#d8a657", data:"log.json",
+    blurb:"Running log of the piano's calibration tests: tuning, loudness and touch, with an interactive report for each test.",
+    preview:d=>{
+      const T=(d.entries||[]).filter(e=>e.measures).sort((a,b)=>a.date<b.date?-1:1), e=T[T.length-1], was=T[T.length-2], m=e.measures, sg=v=>(v>0?"+":v<0?"−":"")+Math.abs(Math.round(v));
+      const last=(d.entries||[]).reduce((a,b)=>b.date>a.date?b:a,e);
+      return {stats:[
+        {v:m.a4.toFixed(1)+" Hz", l:"middle A · goal 440"+(was?" · was "+was.measures.a4.toFixed(1):"")},
+        {v:Math.abs(Math.round(m.voice))+" dB", l:(m.voice<0?"quieter":"louder")+" than speech at its quietest"+(was?" · was "+sg(was.measures.voice):"")}
+      ], bullets:[(m.silent?m.silent+" keys silent":"All 88 keys sound")+(m.missing?`, ${m.missing} notes missing`:", no notes missing"),
+        `${m.off} keys more than 4 cents out of tune`+(was?` (was ${was.measures.off})`:"")].concat(last!==e?[last.title]:[]), cols:2, updated:last.date+"T12:00"};
+    }
+  },
   "ctcl-gene-explorer":{title:"CTCL Gene Explorer", icon:"🧬", blurb:"Single-cell RNA-seq dashboard distinguishing CTCL from benign dermatoses."},
   "collatz-lab":{
     title:"Collatz Lab", icon:"🌀", color:"#7f77dd", data:"data.json",
@@ -756,6 +769,8 @@ const MANIFEST=[
   {name:"stanford-giving-tracker",pages:true,  language:"Python"},
   {name:"ctcl-gene-explorer",     pages:false, language:"R"},
 ];
+/* Pages that are folders of this repo: GitHub's repo list never names them, so build() adds them. */
+const LOCAL=["piano"].map(name=>({name, has_pages:true, language:"HTML", html_url:`https://github.com/${USER}/${USER}.github.io/tree/main/${name}`, description:"", updated_at:null}));
 const fallbackRepos=()=>MANIFEST.map(m=>({
   name:m.name, has_pages:m.pages, language:m.language,
   html_url:`https://github.com/${USER}/${m.name}`,
@@ -767,7 +782,7 @@ const repoDate={}, dataInfo={};   // name → repo "updated_at" · name → {rel
 
 function build(repos){
   const sites=[],others=[];
-  repos.forEach(r=>{ if(isHub(r)) return; repoDate[r.name]=r.updated_at||null; (r.has_pages?sites:others).push(r); });
+  repos.concat(LOCAL.filter(l=>!repos.some(r=>r.name===l.name))).forEach(r=>{ if(isHub(r)) return; repoDate[r.name]=r.updated_at||null; (r.has_pages?sites:others).push(r); });
   render("#sites",sites,true); render("#repos",others,false);
   if(!sites.length)document.querySelector("#sites").innerHTML='<div class="empty">No published Pages sites yet.</div>';
   const sub=document.getElementById("sub");

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d11">
+<meta name="description" content="A running log of listening tests on a self-playing Yamaha grand: tuning, loudness and touch, test by test.">
+<title>Piano calibration log</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Same look as the reports it links to. Data: log.json, written by the test kit's log.py. */
+:root{color-scheme:dark;--ink:#100d11;--panel:#1a151b;--paper:#fff4df;--gold:#f4cd8a;--rose:#ff9c8b;--mint:#98ddba;--dim:#c9bbb0;--line:#ffffff24;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 900px 420px at 50% -80px,#512a3088,transparent) no-repeat,var(--ink);color:var(--paper);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 24px 72px}
+a{color:var(--gold);text-underline-offset:4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #8ce6ff;outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.14;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px);margin:26px 0 14px}
+h2{font-size:clamp(27px,3.4vw,36px);margin:64px 0 8px}
+h3{font-size:25px}
+p{margin:0;max-width:66ch}
+.dim{color:var(--dim)}.small{font-size:15px}
+.rows{margin-top:22px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(200px,1.1fr) 2fr minmax(150px,.6fr);gap:8px 28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:500;display:block}
+.now{text-align:right;font:400 25px/1.15 var(--serif);color:var(--gold);white-space:nowrap}
+.now small{display:block;font:14px/1.4 var(--sans);color:var(--dim)}
+.strip{position:relative;height:34px}.strip:empty{display:none}.strip:empty+.now{grid-column:-2}
+.strip i{position:absolute;top:16px;left:0;right:0;height:2px;background:var(--line);border-radius:2px}
+.goal{position:absolute;top:9px;height:16px;min-width:4px;background:var(--mint);opacity:.5;border-radius:4px}
+.dot{position:absolute;top:17px;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.dot.old{background:var(--ink);border:2px solid var(--gold);opacity:.7;width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+.link{position:absolute;top:16px;height:2px;background:var(--gold);opacity:.55}
+.key{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}.key span{display:inline-flex;align-items:center;gap:8px}
+.key u{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--gold)}
+.key u.o{background:none;border:2px solid var(--gold);opacity:.7}.key u.g{border-radius:3px;background:var(--mint);opacity:.6}
+.pick{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 4px;font-size:15px;color:var(--dim)}
+.pick label{display:inline-flex;align-items:center;gap:9px}
+select{font:inherit;font-size:16px;min-height:44px;color:var(--paper);background:var(--panel);border:1px solid #ffffff42;border-radius:10px;padding:6px 12px}
+figure{margin:14px 0 0}
+#chart{display:block;width:100%;height:270px;touch-action:pan-y;cursor:crosshair}
+#read{min-height:26px;font-size:15px;color:var(--dim)}#read b{color:var(--paper);font-weight:500}
+details{margin-top:14px;font-size:15px}summary{cursor:pointer;color:var(--gold);padding:10px 0;width:max-content}
+.scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 14px;text-align:right;border-bottom:1px solid #ffffff14}th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--panel);font-weight:500}
+.entry{display:grid;grid-template-columns:150px 1fr;gap:10px 30px;padding:28px 0;border-bottom:1px solid var(--line)}
+.log{border-top:1px solid var(--line);margin-top:22px}
+.when{color:var(--gold);font-size:15px;padding-top:5px}
+.entry ul{margin:14px 0 0;padding-left:20px;color:var(--dim)}.entry li{margin:5px 0;max-width:64ch}
+.entry p{margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;margin-top:20px;border-radius:40px;background:linear-gradient(115deg,#dfad61,#ffe6b1 50%,#edc17d);color:#28160f;font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+@media(max-width:700px){.wrap{padding:12px 18px 56px}.row{grid-template-columns:1fr auto;gap:2px 16px}.strip{grid-column:1/-1;grid-row:2}.entry{grid-template-columns:1fr;gap:2px}h2{margin-top:52px}#chart{height:220px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="../">‹&nbsp; Dashboard</a></nav>
+<main>
+  <h1>Piano calibration log</h1>
+  <p class="dim" id="lead">Loading the results…</p>
+
+  <section id="measures" hidden>
+    <h2>Where it stands</h2>
+    <p class="dim small" id="msub"></p>
+    <div class="key" id="mkey"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section id="tuning" hidden>
+    <h2>Tuning, key by key</h2>
+    <p class="dim small">Each dot is one key against the smooth curve a tuner aims for. A cent is 1/100 of a semitone. Most people can hear a difference of about 5 cents. The lowest and highest notes are measured less exactly.</p>
+    <div class="pick" id="pick"></div>
+    <figure><svg id="chart" role="img" aria-label="Cents sharp or flat for each of the 88 keys"></svg><div id="read" aria-live="polite"></div></figure>
+    <details><summary>All 88 keys as a table</summary><div class="scroll" tabindex="0"><table id="table"></table></div></details>
+  </section>
+
+  <section id="history" hidden>
+    <h2>The log</h2>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const day=(d,o)=>new Date(d+"T12:00").toLocaleDateString("en-US",o||{year:"numeric",month:"long",day:"numeric"});
+const short=d=>day(d,{year:"numeric",month:"short",day:"numeric"});
+const NAMES=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"], key=m=>NAMES[m%12]+(Math.floor(m/12)-1);
+const signed=(v,n=0)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(n);
+/* One line per measure: what it is, the scale's ends, the goal, and how to say the value. */
+const MEASURES=[
+  {k:"voice", name:"Quietest playback vs. speech", sub:"1 meter from the keys, lid closed", lo:-20, hi:20, goal:[-20,-10], say:v=>Math.abs(v).toFixed(0)+" dB "+(v<0?"quieter":"louder"), aim:"10 dB quieter"},
+  {k:"a4", name:"Middle A", lo:437, hi:443, goal:[439.9,440.1], say:v=>v.toFixed(1)+" Hz", aim:"440 Hz"},
+  {k:"step", name:"Step between Eb3 and E3", sub:"the clearest tuning fault", lo:0, hi:15, goal:[0,1], say:v=>v.toFixed(0)+(v.toFixed(0)==="1"?" cent":" cents"), aim:"close to 0"},
+  {k:"off", name:"Keys more than 4 cents off", lo:0, hi:20, goal:[0,4], say:v=>v+" of 88", aim:"fewer than 5"},
+  {k:"beating", name:"Keys whose strings disagree", lo:0, hi:20, goal:[0,1], say:v=>v+" of 88", aim:"nearly none"},
+  {k:"silent", name:"Keys that stay silent", plain:true, say:v=>v?v+" of 88":"None", aim:"none"},
+  {k:"missing", name:"Notes missing in the music", plain:true, say:v=>v?String(v):"None", aim:"none"},
+];
+fetch("log.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw r.status;return r.json();}).then(start)
+  .catch(e=>{console.error(e);$("lead").textContent="The results could not be loaded. Reload the page to try again.";});
+
+function start(d){
+  const log=d.entries.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0), tests=log.filter(e=>e.measures), now=tests[tests.length-1];
+  $("lead").textContent=now?now.headline:"No tests yet.";
+  if(now){measures(tests,now);tuning(tests);}
+  const box=$("log");
+  log.slice().reverse().forEach(e=>{
+    const a=el("article","entry"), b=el("div");
+    a.append(el("div","when",day(e.date)),b); b.append(el("h3","",e.title)); if(e.text)b.append(el("p","dim",e.text));
+    if(e.points&&e.points.length){const u=el("ul");e.points.forEach(p=>u.append(el("li","",p)));b.append(u);}
+    if(e.report){const l=el("a","btn","Open the interactive report");l.href=e.report;b.append(l);}
+    box.append(a);
+  });
+  $("history").hidden=false;
+}
+function measures(tests,now){
+  const many=tests.length>1, before=many?tests[tests.length-2]:null;
+  $("msub").textContent=many?`Latest test: ${short(now.date)}. The one before: ${short(before.date)}.`:`From the first test, ${short(now.date)}. The next test will show here beside it.`;
+  const k=$("mkey"), item=(c,t)=>{const s=el("span"),u=el("u",c);s.append(u,t);k.append(s);};
+  item("",many?"Latest":"Measured"); if(many)item("o","Earlier tests"); item("g","Goal");
+  MEASURES.forEach(m=>{
+    const v=now.measures[m.k]; if(v==null)return;
+    const at=x=>Math.max(0,Math.min(100,(x-m.lo)/(m.hi-m.lo)*100)), r=el("div","row"), n=el("div"), s=el("div","strip"), w=el("div","now",m.say(v));
+    n.append(el("b","",m.name)); if(m.sub)n.append(el("span","dim small",m.sub));
+    const p=before&&before.measures[m.k];
+    s.setAttribute("aria-hidden","true"); if(!m.plain)marks();
+    function marks(){ s.append(el("i"));
+    const g=el("div","goal"); g.style.left=at(m.goal[0])+"%"; g.style.width=at(m.goal[1])-at(m.goal[0])+"%"; s.append(g);
+    if(p!=null){const l=el("div","link");l.style.left=Math.min(at(p),at(v))+"%";l.style.width=Math.abs(at(p)-at(v))+"%";s.append(l);}
+    tests.forEach(t=>{const x=t.measures[m.k];if(x==null)return;const o=el("div",t===now?"dot":"dot old");o.style.left=at(x)+"%";o.title=short(t.date)+": "+m.say(x);s.append(o);});
+    }
+    if(p!=null)w.append(el("small","","was "+m.say(p).replace("None","none"))); w.append(el("small","","goal: "+m.aim));
+    r.append(n,s,w); $("rows").append(r);
+  });
+  $("measures").hidden=false;
+}
+function tuning(tests){
+  const T=tests.filter(t=>t.cents&&t.cents.length===88).reverse(); if(!T.length)return;
+  let a=T[0], b=T[1]||null; const NS="http://www.w3.org/2000/svg", svg=$("chart");
+  const mk=(t,p,x)=>{const e=document.createElementNS(NS,t);for(const k in p)e.setAttribute(k,p[k]);if(x!=null)e.textContent=x;svg.append(e);return e;};
+  if(T.length>1){
+    const add=(label,cur,none,on)=>{const l=el("label","",label),s=el("select");if(none)s.append(new Option("nothing",""));T.forEach((t,i)=>s.append(new Option(short(t.date),i)));s.value=cur;s.onchange=()=>on(s.value);l.append(s);$("pick").append(l);};
+    add("Show",0,false,v=>{a=T[v];draw();}); add("Compare with",1,true,v=>{b=v===""?null:T[v];draw();});
+  }else $("pick").append(el("span","","Measured "+short(a.date)));
+  let sel=null, X, Y, cmp=null, cmpBox=null;
+  function say(){
+    const i=sel, r=$("read"); r.textContent="";
+    if(i==null){r.textContent=matchMedia("(hover:hover)").matches?"Point at a key for its number.":"Tap a key for its number.";return;}
+    const w=v=>Math.abs(v)<.05?"on the curve":Math.abs(v).toFixed(1)+" cents "+(v>0?"sharp":"flat");
+    r.append(el("b","",key(21+i)),": "+w(a.cents[i])+(b?` (${short(a.date)}); ${w(b.cents[i])} (${short(b.date)})`:""));
+  }
+  function draw(){
+    const W=svg.clientWidth||900, H=svg.clientHeight||270, L=44, R=8, top=14, bot=28; svg.textContent=""; svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    const M=Math.max(10,Math.ceil(Math.max(...a.cents.concat(b?b.cents:[]).map(Math.abs))/5)*5);
+    X=i=>L+(W-L-R)*(i+.5)/88; Y=v=>top+(H-top-bot)*(M-v)/(2*M); const rad=Math.max(2.4,Math.min(b?4:5,(W-L-R)/88*(b?.46:.36)));
+    mk("rect",{x:L,y:Y(4),width:W-L-R,height:Y(-4)-Y(4),fill:"#98ddba",opacity:.1});
+    const T5=[];for(let v=-M;v<=M;v+=M>20?10:5)T5.push(v); T5.forEach(v=>{mk("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"#fff",opacity:v?.1:.42});mk("text",{x:L-9,y:Y(v)+4,"text-anchor":"end",fill:"#c9bbb0","font-size":13},signed(v));});
+    for(let m=24;m<=108;m+=12)mk("text",{x:X(m-21),y:H-7,"text-anchor":m===108?"end":"middle",fill:"#c9bbb0","font-size":13},key(m));
+    if(sel!=null)mk("line",{x1:X(sel),x2:X(sel),y1:top,y2:H-bot,stroke:"#fff4df",opacity:.5});
+    if(b)b.cents.forEach((v,i)=>mk("circle",{cx:X(i),cy:Y(v),r:Math.max(2.5,rad),fill:"none",stroke:"#f4cd8a","stroke-width":1,opacity:.55}));
+    a.cents.forEach((v,i)=>{mk("circle",{cx:X(i),cy:Y(v),r:i===sel?rad+2:rad,fill:Math.abs(v)>4?"#ff9c8b":"#f4cd8a"});});
+    [...$("table").children].forEach(c=>c.remove());
+    const th=el("thead"),hr=el("tr"),tb=el("tbody");[["Key"],[short(a.date)],b?[short(b.date)]:null].filter(Boolean).forEach(h=>hr.append(el("th","",h[0])));th.append(hr);
+    a.cents.forEach((v,i)=>{const r=el("tr");r.append(el("td","",key(21+i)),el("td","",signed(v,1)));if(b)r.append(el("td","",signed(b.cents[i],1)));tb.append(r);});$("table").append(th,tb);if(cmp){cmpBox.hidden=!b;if(b)cmp.textContent=short(b.date);}say();
+  }
+  const move=e=>{const q=svg.getBoundingClientRect(),i=Math.max(0,Math.min(87,Math.floor((e.clientX-q.left-44)/(q.width-52)*88)));if(i!==sel){sel=i;draw();}};
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);
+  let w=innerWidth; addEventListener("resize",()=>{if(innerWidth!==w){w=innerWidth;draw();}});
+  const k=$("tuning").querySelector("figure"), g=el("div","key"); [["","Within 4 cents"],["r","More than 4 cents off"]].forEach(([c,t])=>{const s=el("span"),u=el("u");if(c)u.style.background="var(--rose)";s.append(u,t);g.append(s);});
+  if(T.length>1){const s=el("span");cmp=el("span");s.append(el("u","o"),cmp);cmpBox=s;g.append(s);} k.append(g);
+  $("tuning").hidden=false; draw();
+}
+</script>
+</body>
+</html>
