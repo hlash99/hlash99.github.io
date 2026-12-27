@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-26T19:26-08:00",
- "date": "2026-12-26",
- "date_line": "Saturday · December 26 2026",
+ "updated": "2026-12-27T02:24-08:00",
+ "date": "2026-12-27",
+ "date_line": "Sunday · December 27 2026",
  "weather": {
-  "high": 60,
+  "high": 61,
   "low": 41,
   "summary": "Tomorrow · Mostly Sunny",
   "icon": "partly"
@@ -74,51 +74,51 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
+   "title": "Will Serbia’s New Government Take On Russia?",
+   "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Nor'easter could disrupt travel as millions head home after Christmas",
-   "href": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
+   "title": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
+   "href": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Police investigating double murderer Simon Levy over new sexual assault reports",
-   "href": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po?at_medium=RSS&at_campaign=rss",
+   "title": "England faces more water restrictions this summer unless heavy rain falls",
+   "href": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Rubio Finds in History a Blueprint for a New U.S. Imperialism",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html",
+   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
+   "title": "Will Serbia’s New Government Take On Russia?",
+   "href": "https://www.nytimes.com/2026/12/27/world/europe/serbia-russia-explosives-factory.html",
    "source": "NYT"
   },
   {
-   "title": "Nor'easter could disrupt travel as millions head home after Christmas",
-   "href": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
+   "title": "Get stronger in 2027. Sign up for our 5-day Guide to Building Strength",
+   "href": "https://www.npr.org/2026/12/27/g-s1-160746/get-stronger-in-2027-sign-up-for-our-5-day-guide-to-building-strength",
    "source": "NPR"
   },
   {
-   "title": "Police investigating double murderer Simon Levy over new sexual assault reports",
-   "href": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po?at_medium=RSS&at_campaign=rss",
+   "title": "England faces more water restrictions this summer unless heavy rain falls",
+   "href": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Rubio Finds in History a Blueprint for a New U.S. Imperialism",
-   "href": "https://www.nytimes.com/2026/12/26/us/politics/rubio-trump-history-empire.html",
+   "title": "G.O.P. Arrives at an Economic Crossroads as Vance Makes a Populist Push",
+   "href": "https://www.nytimes.com/2026/12/26/us/politics/vance-gop-economic-crossroads.html",
    "source": "NYT"
   }
  ],
