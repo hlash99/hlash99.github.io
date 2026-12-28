@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-28T07:51-08:00",
+ "updated": "2026-12-28T15:50-08:00",
  "date": "2026-12-28",
  "date_line": "Monday · December 28 2026",
  "weather": {
   "high": 58,
-  "low": 42,
-  "summary": "Rain",
+  "low": 43,
+  "summary": "Light Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "343.73",
-  "change_pct": "-0.56%",
-  "dir": "down"
+  "price": "343.76",
+  "change_pct": "-0.55%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "343.77",
+   "change_pct": "+0.00%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -65,55 +72,54 @@
    "alert": true
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
-   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Marco Rubio’s Goal of Remaking Cuba Is Bolstered by U.S. Strikes",
+   "href": "https://www.nytimes.com/2026/12/28/us/politics/us-strike-cuba-marco-rubio.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
-   "href": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
+   "title": "Cubans in Florida rejoice, see glimmer of hope in US strike",
+   "href": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
    "source": "NPR"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "$25 Minimum Wage Emerges as Target for Potential 2028 Democrat Candidates",
-   "href": "https://www.nytimes.com/2026/12/28/us/politics/minimum-wage-democrats-2028-election.html",
-   "source": "NYT",
-   "stat": "$25"
+   "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+   "href": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Republicans in Texas Senate Debate the Future: Bipartisanship or Blockade?",
-   "href": "https://www.nytimes.com/2026/12/28/us/texas-legislature-republicans-democrats.html",
-   "source": "NYT"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "'It's bombs, not thunder': Cubans at home and abroad react",
+   "href": "https://www.bbc.co.uk/news/articles/ckn88ye6e4v5o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
-   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
+   "title": "Marco Rubio’s Goal of Remaking Cuba Is Bolstered by U.S. Strikes",
+   "href": "https://www.nytimes.com/2026/12/28/us/politics/us-strike-cuba-marco-rubio.html",
    "source": "NYT"
   },
   {
-   "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
-   "href": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
+   "title": "Cubans in Florida rejoice, see glimmer of hope in US strike",
+   "href": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
    "source": "NPR"
   },
   {
-   "title": "$25 Minimum Wage Emerges as Target for Potential 2028 Democrat Candidates",
-   "href": "https://www.nytimes.com/2026/12/28/us/politics/minimum-wage-democrats-2028-election.html",
-   "source": "NYT"
+   "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+   "href": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "title": "Republicans in Texas Senate Debate the Future: Bipartisanship or Blockade?",
-   "href": "https://www.nytimes.com/2026/12/28/us/texas-legislature-republicans-democrats.html",
-   "source": "NYT"
+   "title": "'It's bombs, not thunder': Cubans at home and abroad react",
+   "href": "https://www.bbc.co.uk/news/articles/ckn88ye6e4v5o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "alerts": {
@@ -128,11 +134,11 @@
   }
  },
  "z06_watch": {
-  "checked": 83,
+  "checked": 82,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 63,
-   "BaT": 2
+   "BaT": 1
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
