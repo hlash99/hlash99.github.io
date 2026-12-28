@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-28T03:40-08:00",
+ "updated": "2026-12-28T07:51-08:00",
  "date": "2026-12-28",
  "date_line": "Monday · December 28 2026",
  "weather": {
   "high": 58,
-  "low": 45,
-  "summary": "Tomorrow · Rain",
+  "low": 42,
+  "summary": "Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "345.67",
-  "change_pct": "+0.95%",
-  "dir": "up",
-  "session": "Close",
-  "after": {
-   "label": "Pre-market",
-   "price": "346.34",
-   "change_pct": "+0.19%",
-   "dir": "up"
-  }
+  "price": "343.73",
+  "change_pct": "-0.56%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -58,7 +51,7 @@
    "vin": "1G1YE2D3XR5602403",
    "title": "Clean (CarGurus)",
    "flag": "History unconfirmed, Lift unconfirmed",
-   "note": "CarGurus: 1 owner, no accidents · Carfax says the seller removed the listing Nov 28, but the dealer's page is live · front lift not in the dealer's list"
+   "note": "CarGurus: 1 owner, no accidents · Carfax page for this VIN is gone as of Dec 28 · front lift not in the dealer's list"
   }
  ],
  "items": [
@@ -72,25 +65,18 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "What to Know About the U.S. Military Strike on Cuba",
-   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
+   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Remembering the actors, writers and artists we lost in 2026",
-   "href": "https://www.npr.org/2026/12/28/nx-s1-6022250/obituaries-2026",
+   "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+   "href": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
    "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Why has the US struck Cuba and what do we know so far?",
-   "href": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
   },
   {
    "kind": "politics",
@@ -99,27 +85,34 @@
    "href": "https://www.nytimes.com/2026/12/28/us/politics/minimum-wage-democrats-2028-election.html",
    "source": "NYT",
    "stat": "$25"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Republicans in Texas Senate Debate the Future: Bipartisanship or Blockade?",
+   "href": "https://www.nytimes.com/2026/12/28/us/texas-legislature-republicans-democrats.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "What to Know About the U.S. Military Strike on Cuba",
-   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
+   "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
+   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
    "source": "NYT"
   },
   {
-   "title": "Remembering the actors, writers and artists we lost in 2026",
-   "href": "https://www.npr.org/2026/12/28/nx-s1-6022250/obituaries-2026",
+   "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+   "href": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
    "source": "NPR"
-  },
-  {
-   "title": "Why has the US struck Cuba and what do we know so far?",
-   "href": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
   },
   {
    "title": "$25 Minimum Wage Emerges as Target for Potential 2028 Democrat Candidates",
    "href": "https://www.nytimes.com/2026/12/28/us/politics/minimum-wage-democrats-2028-election.html",
+   "source": "NYT"
+  },
+  {
+   "title": "Republicans in Texas Senate Debate the Future: Bipartisanship or Blockade?",
+   "href": "https://www.nytimes.com/2026/12/28/us/texas-legislature-republicans-democrats.html",
    "source": "NYT"
   }
  ],
