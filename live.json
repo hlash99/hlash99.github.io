@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-27T19:26-08:00",
- "date": "2026-12-27",
- "date_line": "Sunday · December 27 2026",
+ "updated": "2026-12-28T03:40-08:00",
+ "date": "2026-12-28",
+ "date_line": "Monday · December 28 2026",
  "weather": {
   "high": 58,
   "low": 45,
-  "summary": "Tomorrow · Showers And Thunderstor",
-  "icon": "storm"
+  "summary": "Tomorrow · Rain",
+  "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
@@ -15,10 +15,10 @@
   "dir": "up",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "345.53",
-   "change_pct": "-0.04%",
-   "dir": "down"
+   "label": "Pre-market",
+   "price": "346.34",
+   "change_pct": "+0.19%",
+   "dir": "up"
   }
  },
  "cars": [
@@ -57,7 +57,7 @@
    ],
    "vin": "1G1YE2D3XR5602403",
    "title": "Clean (CarGurus)",
-   "flag": "New, History unconfirmed, Lift unconfirmed",
+   "flag": "History unconfirmed, Lift unconfirmed",
    "note": "CarGurus: 1 owner, no accidents · Carfax says the seller removed the listing Nov 28, but the dealer's page is live · front lift not in the dealer's list"
   }
  ],
@@ -74,51 +74,52 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Secret Report Found Air Force Was Unprepared for Iran War",
-   "href": "https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html",
+   "title": "What to Know About the U.S. Military Strike on Cuba",
+   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
    "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Remembering the actors, writers and artists we lost in 2026",
+   "href": "https://www.npr.org/2026/12/28/nx-s1-6022250/obituaries-2026",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Why has the US struck Cuba and what do we know so far?",
+   "href": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Lawmakers warn Trump not to attack Cuba as US flexes its muscle",
-   "href": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle",
-   "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-   "href": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks",
-   "href": "https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html",
-   "source": "NYT"
+   "title": "$25 Minimum Wage Emerges as Target for Potential 2028 Democrat Candidates",
+   "href": "https://www.nytimes.com/2026/12/28/us/politics/minimum-wage-democrats-2028-election.html",
+   "source": "NYT",
+   "stat": "$25"
   }
  ],
  "news": [
   {
-   "title": "Secret Report Found Air Force Was Unprepared for Iran War",
-   "href": "https://www.nytimes.com/2026/12/27/us/politics/air-force-iran-war-china.html",
+   "title": "What to Know About the U.S. Military Strike on Cuba",
+   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
    "source": "NYT"
   },
   {
-   "title": "Lawmakers warn Trump not to attack Cuba as US flexes its muscle",
-   "href": "https://www.npr.org/2026/12/27/nx-s1-6093325/lawmakers-warn-trump-not-to-attack-cuba-as-us-flexes-its-muscle",
+   "title": "Remembering the actors, writers and artists we lost in 2026",
+   "href": "https://www.npr.org/2026/12/28/nx-s1-6022250/obituaries-2026",
    "source": "NPR"
   },
   {
-   "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-   "href": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+   "title": "Why has the US struck Cuba and what do we know so far?",
+   "href": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks",
-   "href": "https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html",
+   "title": "$25 Minimum Wage Emerges as Target for Potential 2028 Democrat Candidates",
+   "href": "https://www.nytimes.com/2026/12/28/us/politics/minimum-wage-democrats-2028-election.html",
    "source": "NYT"
   }
  ],
@@ -166,9 +167,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
