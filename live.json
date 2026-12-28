@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-27T14:54-08:00",
+ "updated": "2026-12-27T18:52-08:00",
  "date": "2026-12-27",
  "date_line": "Sunday · December 27 2026",
  "weather": {
-  "high": 61,
+  "high": 58,
   "low": 45,
-  "summary": "Mostly Sunny",
-  "icon": "partly"
+  "summary": "Tomorrow · Showers And Thunderstor",
+  "icon": "storm"
  },
  "stock": {
   "symbol": "AAPL",
@@ -93,10 +93,10 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Says He Will Not Sign A.I. Chip Bill",
-   "href": "https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks",
+   "href": "https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html",
    "source": "NYT"
   }
  ],
@@ -117,8 +117,8 @@
    "source": "BBC"
   },
   {
-   "title": "Trump Says He Will Not Sign A.I. Chip Bill",
-   "href": "https://www.nytimes.com/2026/12/27/us/politics/trump-says-he-will-not-sign-ai-chip-bills.html",
+   "title": "Vance and Bessent Sent Letter to Iran’s Leaders Seeking Direct Talks",
+   "href": "https://www.nytimes.com/2026/12/27/us/politics/vance-bessent-iran-letter.html",
    "source": "NYT"
   }
  ],
