@@ -1,35 +1,22 @@
 {
- "updated": "2026-12-28T07:51-08:00",
- "date": "2026-12-28",
- "date_line": "Monday · December 28 2026",
+ "updated": "2026-12-29T07:57-08:00",
+ "date": "2026-12-29",
+ "date_line": "Tuesday · December 29 2026",
  "weather": {
-  "high": 58,
-  "low": 42,
+  "high": 59,
+  "low": 51,
   "icon": "rain",
-  "summary": "Rain"
+  "summary": "Rain, high wind"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "343.65",
-  "change_pct": "-0.58%",
+  "price": "343.33",
+  "change_pct": "-0.13%",
   "dir": "down"
  },
  "cars": [
   {
    "group": "Lamborghini Huracán EVO RWD"
-  },
-  {
-   "car": "2020 Huracán EVO RWD coupe",
-   "color": "—",
-   "miles": "28k",
-   "price": "$254,999",
-   "title": "Clean (CarGurus)",
-   "seller": "6677 Auto",
-   "location": "Irvine, CA",
-   "flag": "History unconfirmed",
-   "href": "https://www.cargurus.com/details/466907380",
-   "source": "CarGurus",
-   "vin": "ZHWUF5ZF9LLA15324"
   },
   {
    "car": "2021 Huracán EVO RWD",
