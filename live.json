@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:57-08:00",
+ "updated": "2026-12-29T13:15-08:00",
  "date": "2026-12-29",
  "date_line": "Tuesday · December 29 2026",
  "weather": {
@@ -10,9 +10,16 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "343.48",
-  "change_pct": "-0.08%",
-  "dir": "down"
+  "price": "343.36",
+  "change_pct": "-0.12%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "343.20",
+   "change_pct": "-0.05%",
+   "dir": "down"
+  }
  },
  "cars": [
   {
@@ -56,63 +63,63 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts",
-   "href": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+   "href": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Spacewalk to replace faulty pump on ISS successful",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6095121/spacewalk-to-replace-faulty-pump-on-iss-successful",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "UK 'can't support' US strikes on Cuba, says Burnham",
-   "href": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+   "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
-   "href": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+   "href": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts",
-   "href": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html",
+   "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+   "href": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
    "source": "NYT"
   },
   {
-   "title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race",
+   "title": "Spacewalk to replace faulty pump on ISS successful",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6095121/spacewalk-to-replace-faulty-pump-on-iss-successful",
    "source": "NPR"
   },
   {
-   "title": "UK 'can't support' US strikes on Cuba, says Burnham",
-   "href": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+   "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
-   "href": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+   "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+   "href": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
    "source": "NYT"
   }
  ],
  "alerts": {},
  "z06_watch": {
-  "checked": 81,
+  "checked": 80,
   "by_source": {
    "duPont": 18,
    "CorvetteForum": 62,
-   "BaT": 1
+   "BaT": 0
   },
   "label": "Red Mist Z06 · <$100k · lift",
   "sources": [
