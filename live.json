@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-28T23:15-08:00",
- "date": "2026-12-28",
- "date_line": "Monday · December 28 2026",
+ "updated": "2026-12-29T07:57-08:00",
+ "date": "2026-12-29",
+ "date_line": "Tuesday · December 29 2026",
  "weather": {
   "high": 59,
-  "low": 43,
-  "summary": "Tomorrow · Rain",
+  "low": 51,
+  "summary": "Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "343.76",
-  "change_pct": "-0.55%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "343.55",
-   "change_pct": "-0.06%",
-   "dir": "down"
-  }
+  "price": "343.48",
+  "change_pct": "-0.08%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -58,86 +51,67 @@
    "vin": "1G1YE2D3XR5602403",
    "title": "Clean (CarGurus)",
    "flag": "History unconfirmed, Lift unconfirmed",
-   "note": "CarGurus: 1 owner, no accidents · Carfax page for this VIN is gone as of Dec 28 · front lift not in the dealer's list"
+   "note": "CarGurus: 1 owner, no accidents · Carfax page for this VIN is gone since Dec 28 · front lift not in the dealer's list"
   }
  ],
  "items": [
   {
-   "kind": "car",
-   "label": "NEW LISTING",
-   "title": "New listing: 2024 Corvette Z06 2LZ coupe, 7k mi, Lompoc, CA",
-   "href": "https://www.cargurus.com/details/460201437",
-   "source": "CarGurus",
-   "stat": "$99,943",
-   "alert": true
+   "kind": "world",
+   "label": "WORLD",
+   "title": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts",
+   "href": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html",
+   "source": "NYT"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "After U.S. Strikes Cuba, Trump Warns ‘We’re Not Finished’",
-   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-trump.html",
+   "title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race",
+   "source": "NPR"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+   "href": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
+  },
+  {
+   "kind": "tech",
+   "label": "TECH",
+   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+   "href": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
    "source": "NYT"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
-   "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-   "href": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
-   "source": "NPR"
-  },
-  {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "Several dead as powerful storm hits East Coast with rain and snow",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
-   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "After U.S. Strikes Cuba, Trump Warns ‘We’re Not Finished’",
-   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-trump.html",
+   "title": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts",
+   "href": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html",
    "source": "NYT"
   },
   {
-   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
+   "title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race",
    "source": "NPR"
   },
   {
-   "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-   "href": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
-   "source": "NPR"
+   "title": "UK 'can't support' US strikes on Cuba, says Burnham",
+   "href": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "title": "Several dead as powerful storm hits East Coast with rain and snow",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
-   "source": "NPR"
+   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+   "href": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+   "source": "NYT"
   }
  ],
- "alerts": {
-  "car:1G1YE2D3XR5602403": {
-   "kind": "car",
-   "label": "New listing",
-   "stat": "$99,943",
-   "source": "CarGurus",
-   "title": "New listing: 2024 Corvette Z06 2LZ coupe, 7k mi, Lompoc, CA",
-   "href": "https://www.cargurus.com/details/460201437",
-   "date": "2026-12-25"
-  }
- },
+ "alerts": {},
  "z06_watch": {
-  "checked": 82,
+  "checked": 81,
   "by_source": {
    "duPont": 18,
-   "CorvetteForum": 63,
+   "CorvetteForum": 62,
    "BaT": 1
   },
   "label": "Red Mist Z06 · <$100k · lift",
