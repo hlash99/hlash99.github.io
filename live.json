@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28T15:50-08:00",
+ "updated": "2026-12-28T23:15-08:00",
  "date": "2026-12-28",
  "date_line": "Monday · December 28 2026",
  "weather": {
-  "high": 58,
+  "high": 59,
   "low": 43,
-  "summary": "Light Rain",
+  "summary": "Tomorrow · Rain",
   "icon": "rain"
  },
  "stock": {
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "343.77",
-   "change_pct": "+0.00%",
-   "dir": "up"
+   "price": "343.55",
+   "change_pct": "-0.06%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -72,54 +72,54 @@
    "alert": true
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Marco Rubio’s Goal of Remaking Cuba Is Bolstered by U.S. Strikes",
-   "href": "https://www.nytimes.com/2026/12/28/us/politics/us-strike-cuba-marco-rubio.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "After U.S. Strikes Cuba, Trump Warns ‘We’re Not Finished’",
+   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-trump.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Cubans in Florida rejoice, see glimmer of hope in US strike",
-   "href": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
+   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
    "source": "NPR"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
-   "href": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "'It's bombs, not thunder': Cubans at home and abroad react",
-   "href": "https://www.bbc.co.uk/news/articles/ckn88ye6e4v5o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
+   "href": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
+   "source": "NPR"
+  },
+  {
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "Several dead as powerful storm hits East Coast with rain and snow",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
+   "source": "NPR"
   }
  ],
  "news": [
   {
-   "title": "Marco Rubio’s Goal of Remaking Cuba Is Bolstered by U.S. Strikes",
-   "href": "https://www.nytimes.com/2026/12/28/us/politics/us-strike-cuba-marco-rubio.html",
+   "title": "After U.S. Strikes Cuba, Trump Warns ‘We’re Not Finished’",
+   "href": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-trump.html",
    "source": "NYT"
   },
   {
-   "title": "Cubans in Florida rejoice, see glimmer of hope in US strike",
-   "href": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
+   "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
    "source": "NPR"
   },
   {
-   "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
-   "href": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
+   "href": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
+   "source": "NPR"
   },
   {
-   "title": "'It's bombs, not thunder': Cubans at home and abroad react",
-   "href": "https://www.bbc.co.uk/news/articles/ckn88ye6e4v5o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Several dead as powerful storm hits East Coast with rain and snow",
+   "href": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
+   "source": "NPR"
   }
  ],
  "alerts": {
