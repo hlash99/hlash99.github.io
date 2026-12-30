@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30T08:25-08:00",
+ "updated": "2026-12-30T13:25-08:00",
  "date": "2026-12-30",
  "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
-  "low": 46,
-  "icon": "storm",
-  "summary": "Storms, then rain"
+  "low": 45,
+  "icon": "rain",
+  "summary": "Rain"
  },
  "stock": {
   "symbol": "AAPL",
