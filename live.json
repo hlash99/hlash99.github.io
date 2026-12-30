@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-30T08:26-08:00",
+ "updated": "2026-12-30T12:48-08:00",
  "date": "2026-12-30",
  "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
-  "low": 46,
-  "summary": "Showers And Thunderstorms then Lig",
-  "icon": "storm"
+  "low": 45,
+  "summary": "Light Rain",
+  "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "339.96",
-  "change_pct": "-1.00%",
+  "price": "339.22",
+  "change_pct": "-1.22%",
   "dir": "down"
  },
  "cars": [
@@ -28,24 +28,24 @@
    "source": "NYT"
   },
   {
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "California will ring in the New Year with heavy rain and snow",
+   "href": "https://www.npr.org/2026/12/30/nx-s1-6096153/california-rain-flooding-extreme-weather",
+   "source": "NPR"
+  },
+  {
    "kind": "world",
    "label": "WORLD",
-   "title": "27 ways to change your life in 2027",
-   "href": "https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027",
-   "source": "NPR"
+   "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+   "href": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
-   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
    "source": "NYT"
   }
  ],
@@ -56,18 +56,18 @@
    "source": "NYT"
   },
   {
-   "title": "27 ways to change your life in 2027",
-   "href": "https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027",
+   "title": "California will ring in the New Year with heavy rain and snow",
+   "href": "https://www.npr.org/2026/12/30/nx-s1-6096153/california-rain-flooding-extreme-weather",
    "source": "NPR"
   },
   {
-   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+   "href": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
-   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
    "source": "NYT"
   }
  ],
