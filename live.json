@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:53-08:00",
+ "updated": "2026-12-30T08:26-08:00",
  "date": "2026-12-30",
  "date_line": "Wednesday · December 30 2026",
  "weather": {
@@ -10,8 +10,8 @@
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "340.80",
-  "change_pct": "-0.76%",
+  "price": "339.96",
+  "change_pct": "-1.00%",
   "dir": "down"
  },
  "cars": [
@@ -23,8 +23,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
-   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
    "source": "NYT"
   },
   {
@@ -42,17 +42,17 @@
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
-   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
    "source": "NYT"
   },
   {
@@ -66,8 +66,8 @@
    "source": "BBC"
   },
   {
-   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
+   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
    "source": "NYT"
   }
  ],
