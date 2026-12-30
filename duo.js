@@ -12,6 +12,8 @@
 (()=>{
 const D=document,R=D.documentElement,HUB=location.pathname==="/"||location.pathname==="/index.html";
 const PIN=CSS.supports("animation-timeline: scroll(root block)");
+const FIELD=["input:not([type=checkbox]):not([type=radio]):not([type=range])","textarea","select"];
+const typing=()=>!!D.activeElement&&D.activeElement.matches(FIELD.join());      // asked fresh each time: a removed field reports no blur
 const css=D.createElement("style");
 css.textContent=`
 @media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}}
@@ -34,7 +36,9 @@ background:rgba(150,162,180,.2);border:1px solid rgba(255,255,255,.16);box-sizin
 .duo-keys b.on{transform:scale(.9);background:rgba(190,202,220,.5)}
 .duo-keys b.end{opacity:.35}
 .duo-keys svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html.dash-locked .duo-keys,html[data-typing] .duo-keys{opacity:0}`;
+/* Safari fills the strip with the lock screen's own flat color: without the lock's glow no edge shows */
+html[data-strip] #gate{background-image:none!important}
+html.dash-locked .duo-keys,html:has(${FIELD.map(f=>f+":focus")}) .duo-keys{opacity:0}`;
 D.head.append(css);
 
 const coarse=matchMedia("(pointer:coarse)"),icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -112,7 +116,7 @@ const hit=t=>keys?[...keys.children].findIndex(b=>{const r=b.getBoundingClientRe
 let down=null;
 const release=()=>{if(down&&keys.children[down.i])keys.children[down.i].classList.remove("on");down=null;};
 addEventListener("touchstart",e=>{
-  if(strip!=="r"||!keys||e.touches.length!==1||R.classList.contains("dash-locked")||"typing"in R.dataset){release();return;}
+  if(strip!=="r"||!keys||e.touches.length!==1||R.classList.contains("dash-locked")||typing()){release();return;}
   const t=e.touches[0],i=t.clientX>R.clientWidth?hit(t):-1;
   if(i>=0){down={i,x:t.clientX,y:t.clientY};keys.children[i].classList.add("on");}
 },{passive:true,capture:true});
@@ -120,8 +124,6 @@ addEventListener("touchmove",e=>{if(down&&Math.hypot(e.touches[0].clientX-down.x
 addEventListener("touchend",e=>{if(!down)return;const i=down.i,ok=hit(e.changedTouches[0])===i;release();if(ok&&acts[i])acts[i].run();},{passive:true,capture:true});
 addEventListener("touchcancel",release,{passive:true,capture:true});
 
-addEventListener("focusin",e=>{if(e.target.matches&&e.target.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select"))R.dataset.typing="";});
-addEventListener("focusout",()=>{delete R.dataset.typing;});
 addEventListener("scroll",()=>{if(strip!=="r")return;if(scrollX)scrollTo(0,scrollY);if(keys)ends();},{passive:true});
 let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(update,120);};
 addEventListener("resize",()=>{update();soon();});
