@@ -1,47 +1,22 @@
 {
- "updated": "2026-12-30T01:24-08:00",
+ "updated": "2026-12-30T07:53-08:00",
  "date": "2026-12-30",
  "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
-  "low": 51,
-  "summary": "Tomorrow · Showers And Thunderstor",
+  "low": 46,
+  "summary": "Showers And Thunderstorms then Lig",
   "icon": "storm"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "343.40",
-  "change_pct": "-0.10%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "Pre-market",
-   "price": "342.47",
-   "change_pct": "-0.27%",
-   "dir": "down"
-  }
+  "price": "340.80",
+  "change_pct": "-0.76%",
+  "dir": "down"
  },
  "cars": [
   {
    "group": "Chevrolet Corvette Z06"
-  },
-  {
-   "car": "2024 Corvette Z06 2LZ coupe",
-   "color": "Red Mist / Natural",
-   "miles": "7k",
-   "price": "$99,943",
-   "seller": "Sunset Auto Center",
-   "location": "Lompoc, CA",
-   "href": "https://www.cargurus.com/details/460201437",
-   "source": "CarGurus",
-   "stated_title": "Clean (CarGurus)",
-   "flags": [
-    "Lift unconfirmed"
-   ],
-   "vin": "1G1YE2D3XR5602403",
-   "title": "Clean (CarGurus)",
-   "flag": "History unconfirmed, Lift unconfirmed",
-   "note": "CarGurus: 1 owner, no accidents · Carfax page for this VIN is gone since Dec 28 · front lift not in the dealer's list"
   }
  ],
  "items": [
@@ -53,10 +28,10 @@
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "Monster storms take aim at California with huge amounts of rain and snow possible",
-   "href": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "27 ways to change your life in 2027",
+   "href": "https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027",
    "source": "NPR"
   },
   {
@@ -67,11 +42,11 @@
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "UN Condemns U.S. Strikes while Miami cheers",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
-   "source": "NPR"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
+   "source": "NYT"
   }
  ],
  "news": [
@@ -81,8 +56,8 @@
    "source": "NYT"
   },
   {
-   "title": "Monster storms take aim at California with huge amounts of rain and snow possible",
-   "href": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
+   "title": "27 ways to change your life in 2027",
+   "href": "https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027",
    "source": "NPR"
   },
   {
@@ -91,9 +66,9 @@
    "source": "BBC"
   },
   {
-   "title": "UN Condemns U.S. Strikes while Miami cheers",
-   "href": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
-   "source": "NPR"
+   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
+   "source": "NYT"
   }
  ],
  "alerts": {},
