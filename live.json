@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T19:26-08:00",
- "date": "2026-12-29",
- "date_line": "Tuesday · December 29 2026",
+ "updated": "2026-12-30T01:24-08:00",
+ "date": "2026-12-30",
+ "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
   "low": 51,
@@ -15,30 +15,13 @@
   "dir": "down",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "343.39",
-   "change_pct": "+0.00%",
-   "dir": "up"
+   "label": "Pre-market",
+   "price": "342.47",
+   "change_pct": "-0.27%",
+   "dir": "down"
   }
  },
  "cars": [
-  {
-   "group": "Lamborghini Huracán EVO RWD"
-  },
-  {
-   "vin": "ZHWUF5ZF8MLA16238",
-   "car": "2021 Huracán EVO RWD",
-   "color": "Blue",
-   "miles": "33k",
-   "price": "$249,991",
-   "seller": "ABZ Motors",
-   "location": "Houston, TX",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
-   "source": "duPont Registry",
-   "title": "Title not stated",
-   "flag": "History unconfirmed",
-   "note": "Dealer says clean Carfax, but no free report to check it: owners and states unknown · on duPont since Dec 15"
-  },
   {
    "group": "Chevrolet Corvette Z06"
   },
@@ -63,11 +46,25 @@
  ],
  "items": [
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
-   "href": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
    "source": "NYT"
+  },
+  {
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "Monster storms take aim at California with huge amounts of rain and snow possible",
+   "href": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
+   "source": "NPR"
+  },
+  {
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "world",
@@ -75,42 +72,28 @@
    "title": "UN Condemns U.S. Strikes while Miami cheers",
    "href": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
    "source": "NPR"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
-   "href": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
-   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
-   "href": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+   "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+   "href": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
    "source": "NYT"
+  },
+  {
+   "title": "Monster storms take aim at California with huge amounts of rain and snow possible",
+   "href": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
+   "source": "NPR"
+  },
+  {
+   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "title": "UN Condemns U.S. Strikes while Miami cheers",
    "href": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
    "source": "NPR"
-  },
-  {
-   "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-   "href": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
-   "href": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
-   "source": "NYT"
   }
  ],
  "alerts": {},
