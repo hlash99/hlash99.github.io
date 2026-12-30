@@ -1,42 +1,22 @@
 {
- "updated": "2026-12-29T19:25-08:00",
- "date": "2026-12-29",
- "date_line": "Tuesday · December 29 2026",
+ "updated": "2026-12-30T07:53-08:00",
+ "date": "2026-12-30",
+ "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
-  "low": 51,
-  "icon": "rain",
-  "summary": "Rain, high wind"
+  "low": 46,
+  "icon": "storm",
+  "summary": "Storms, then rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "343.36",
-  "change_pct": "-0.12%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "After hours",
-   "price": "343.20",
-   "change_pct": "-0.05%",
-   "dir": "down"
-  }
+  "price": "341.20",
+  "change_pct": "-0.64%",
+  "dir": "down"
  },
  "cars": [
   {
    "group": "Lamborghini Huracán EVO RWD"
-  },
-  {
-   "car": "2021 Huracán EVO RWD",
-   "color": "Blu Eleos / Black",
-   "miles": "33k",
-   "price": "$249,991",
-   "title": "Title not stated",
-   "seller": "ABZ Motors",
-   "location": "Houston, TX",
-   "flag": "History unconfirmed",
-   "href": "https://www.dupontregistry.com/car/lamborghini/huracan--evo/2021/ZHWUF5ZF8MLA16238/583312",
-   "source": "duPont Registry",
-   "vin": "ZHWUF5ZF8MLA16238"
   },
   {
    "car": "2022 Huracán EVO RWD Spyder",
@@ -76,22 +56,6 @@
    "href": "https://www.cargurus.com/details/453415565",
    "source": "CarGurus",
    "vin": "ZHWUT5ZF6MLA16389"
-  },
-  {
-   "group": "Chevrolet Corvette Z06"
-  },
-  {
-   "car": "2024 Z06 2LZ coupe",
-   "color": "Red Mist / Natural",
-   "miles": "7k",
-   "price": "$99,943",
-   "title": "Clean (CarGurus)",
-   "seller": "Sunset Auto Center",
-   "location": "Lompoc, CA",
-   "flag": "Lift and history unconfirmed",
-   "href": "https://www.cargurus.com/details/460201437",
-   "source": "CarGurus",
-   "vin": "1G1YE2D3XR5602403"
   }
  ]
 }
