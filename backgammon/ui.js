@@ -1911,9 +1911,9 @@
       '<div class="lbl">Game</div><div class="seg" id="modeSeg">' + MODES.map(m => '<button type="button" data-v="' + m[0] + '" class="' + (st.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>').join('') + '</div>' +
       '<div class="lbl">Options</div><div class="toggles">' + ['tutor', 'pips', 'meter', 'autoRoll', 'sound', 'jacoby'].map(togHTML).join('') + '</div>' +
       '<details class="more"><summary>More settings</summary><div class="toggles" style="margin-top:6px">' + ['board3d', 'verdicts', 'numbers', 'autoForced', 'autoBearoff', 'pipTrainer'].map(togHTML).join('') + '</div>' + speedHTML() + '</details>' + designHTML() +
+      '<div class="home-go">' + (saved ? '<button type="button" class="btn primary wide" id="hResume">' + savedLbl + '</button>' : '<button type="button" class="btn wide primary" id="hPlay">Play</button>') + '</div>' +
       '<div class="home-actions">' +
-      (saved ? '<button type="button" class="btn primary wide" id="hResume">' + savedLbl + '</button>' : '') +
-      '<button type="button" class="btn wide' + (saved ? '' : ' primary') + '" id="hPlay">' + (saved ? 'Start a new game' : 'Play') + '</button>' +
+      (saved ? '<button type="button" class="btn wide" id="hPlay">Start a new game</button>' : '') +
       '<button type="button" class="btn" id="hStats"' + (c && c.ui && c.ui.openStats ? '' : ' disabled') + '>Stats &amp; review</button>' +
       '<button type="button" class="btn" id="hDrills"' + (c ? '' : ' disabled') + '>Drills' + (dc.all.length ? ' (' + dueN(dc) + ' due)' : '') + '</button>' +
       '<button type="button" class="btn ghost small" id="hRules">Rules &amp; about</button><button type="button" class="btn ghost small" id="hDice">Dice stats</button>' +

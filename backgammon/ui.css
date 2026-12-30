@@ -252,7 +252,7 @@ html,body{overflow:clip}   /* the canvas reaches a little past the board for its
   background:rgba(8,16,26,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:fadeIn .3s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .home-card{width:100%;max-width:620px;margin:auto 0;background:linear-gradient(180deg,rgba(22,39,60,.97),rgba(18,31,48,.97));border:1px solid var(--line);
-  border-radius:22px;padding:22px 20px 20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden}
+  border-radius:22px;padding:22px 20px 20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:clip}
 .home-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--accent),transparent)}
 .home-card h2{font-family:var(--display);font-size:30px;margin:0;font-weight:600;letter-spacing:.2px}
 .home-card h2 em{color:var(--gold);font-weight:400}
@@ -521,3 +521,12 @@ body.hinge-v #sideSheet .sheet .btns .btn{min-width:0}
 body.hinge-v #actions{grid-column:1/-1;grid-row:5;margin:0 14px 14px}
 body.hinge-v #actions .btn{height:clamp(54px,8vh,70px);font-size:16px}
 body.hinge-v #actions .btn:not(.primary){background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.11)}
+
+/* the main button stays in reach while the setup page scrolls (short screens, foldables); -28px reaches past
+   the scrolling area's own bottom padding so it sits flush with the screen edge */
+.home-go{position:sticky;bottom:-28px;z-index:3;margin:14px -20px 0;padding:12px 20px 14px;display:grid;background:linear-gradient(180deg,rgba(18,31,48,0),#142438 24%)}
+.home-go .btn.primary{height:50px;font-size:16.5px}
+.home-go + .home-actions{margin-top:4px}
+@media (max-width:520px){.home-go{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}}
+@media (max-height:520px){.screen{padding-top:12px}.home-card{padding-top:14px}.home-card .tag{display:none}.home-card .recline{margin-top:8px}.home-go{padding:12px 20px 10px}.home-go .btn.primary{height:42px}}
+@media (pointer:coarse){details.more summary{padding:11px 0}}

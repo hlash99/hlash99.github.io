@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/duo.js"></script>
 <title>hlash99 · projects</title>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🛰️</text></svg>'>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -332,6 +333,11 @@
   .askrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(7,13,23,.6);color:inherit}
   .askrow button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:10px;padding:0 13px;cursor:pointer;background:#d95926;color:#fff}
   .arranging .askrow{pointer-events:none;opacity:.5}
+  /* ---- foldables and small phones ---- */
+  .bf-k,.bf-src,.ha .k{font-size:11px}
+  @media (min-width:640px){.bf-tiles{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
+  @media (max-width:400px) and (max-height:720px){.hero p{display:none}.hero .links{margin-top:8px;gap:4px 16px}}
+  @media (pointer:coarse){.hero .links a:not(.bg-btn){padding:11px 0;margin:-5px 0}.hero .links a.bg-btn{min-height:44px}}
 </style>
 </head>
 <body>
