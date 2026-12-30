@@ -1,18 +1,25 @@
 {
- "updated": "2026-12-30T12:48-08:00",
+ "updated": "2026-12-30T13:26-08:00",
  "date": "2026-12-30",
  "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
   "low": 45,
-  "summary": "Light Rain",
+  "summary": "Light Rain Likely",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "339.22",
-  "change_pct": "-1.22%",
-  "dir": "down"
+  "price": "339.98",
+  "change_pct": "-1.00%",
+  "dir": "down",
+  "session": "Close",
+  "after": {
+   "label": "After hours",
+   "price": "340.00",
+   "change_pct": "+0.01%",
+   "dir": "up"
+  }
  },
  "cars": [
   {
@@ -37,8 +44,8 @@
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
-   "href": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+   "href": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
@@ -61,8 +68,8 @@
    "source": "NPR"
   },
   {
-   "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
-   "href": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+   "href": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
