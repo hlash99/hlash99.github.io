@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31T07:17-08:00",
+ "updated": "2026-12-31T13:25-08:00",
  "date": "2026-12-31",
  "date_line": "Thursday · December 31 2026",
  "weather": {
   "high": 56,
   "low": 41,
-  "icon": "rain",
-  "summary": "Light rain"
+  "icon": "cloud",
+  "summary": "Mostly cloudy"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "338.57",
-  "change_pct": "-0.41%",
+  "price": "336.92",
+  "change_pct": "-0.90%",
   "dir": "down"
  },
  "cars": [
@@ -48,7 +48,7 @@
    "car": "2021 Huracán EVO RWD Spyder",
    "color": "Rosso Mars / Nero Ade, Rosso Alala",
    "miles": "49k",
-   "price": "$219,977",
+   "price": "$220,374",
    "title": "Clean (CarGurus)",
    "seller": "Barrett Auto Gallery",
    "location": "San Juan, TX",
