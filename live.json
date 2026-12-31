@@ -1,25 +1,18 @@
 {
- "updated": "2026-12-31T01:30-08:00",
+ "updated": "2026-12-31T07:18-08:00",
  "date": "2026-12-31",
  "date_line": "Thursday · December 31 2026",
  "weather": {
   "high": 56,
-  "low": 45,
-  "summary": "Tomorrow · Light Rain Likely",
+  "low": 41,
+  "summary": "Light Rain Likely",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "339.98",
-  "change_pct": "-1.00%",
-  "dir": "down",
-  "session": "Close",
-  "after": {
-   "label": "Pre-market",
-   "price": "338.73",
-   "change_pct": "-0.37%",
-   "dir": "down"
-  }
+  "price": "338.71",
+  "change_pct": "-0.37%",
+  "dir": "down"
  },
  "cars": [
   {
@@ -31,22 +24,23 @@
    "kind": "world",
    "label": "WORLD",
    "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
-   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html",
+   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-planning-israel-us-strikes-khamenei.html",
    "source": "NYT"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
-   "href": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
+   "href": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Wallace & Gromit's Nick Park, Strictly's Shirley Ballas and F1 star Lando Norris lead New Year Honours list",
-   "href": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+   "href": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "31 dead"
   },
   {
    "kind": "politics",
@@ -59,17 +53,17 @@
  "news": [
   {
    "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
-   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html",
+   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-planning-israel-us-strikes-khamenei.html",
    "source": "NYT"
   },
   {
-   "title": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
-   "href": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
+   "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
+   "href": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
    "source": "NPR"
   },
   {
-   "title": "Wallace & Gromit's Nick Park, Strictly's Shirley Ballas and F1 star Lando Norris lead New Year Honours list",
-   "href": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go?at_medium=RSS&at_campaign=rss",
+   "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+   "href": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
