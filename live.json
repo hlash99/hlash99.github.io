@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31T07:18-08:00",
+ "updated": "2026-12-31T12:56-08:00",
  "date": "2026-12-31",
  "date_line": "Thursday · December 31 2026",
  "weather": {
   "high": 56,
   "low": 41,
-  "summary": "Light Rain Likely",
+  "summary": "Slight Chance Light Rain",
   "icon": "rain"
  },
  "stock": {
   "symbol": "AAPL",
-  "price": "338.71",
-  "change_pct": "-0.37%",
+  "price": "336.92",
+  "change_pct": "-0.90%",
   "dir": "down"
  },
  "cars": [
@@ -21,17 +21,17 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
-   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-planning-israel-us-strikes-khamenei.html",
+   "kind": "local",
+   "label": "LOCAL",
+   "title": "El Niño’s Havoc in California Is ‘Just the Beginning,’ Scientists Say",
+   "href": "https://www.nytimes.com/2026/12/31/climate/el-nino-atmospheric-river-extreme-weather.html",
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
-   "href": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
+   "kind": "tech",
+   "label": "TECH",
+   "title": "2026 was the year that AI became impossible to ignore",
+   "href": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
    "source": "NPR"
   },
   {
@@ -43,22 +43,22 @@
    "stat": "31 dead"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Weighs New Round of Major Strikes Against Iran",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
+   "kind": "local",
+   "label": "LOCAL",
+   "title": "New Year’s Plans Scrapped as Strong Rains Drench California",
+   "href": "https://www.nytimes.com/2026/12/31/weather/california-storm-los-angeles.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
-   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-planning-israel-us-strikes-khamenei.html",
+   "title": "El Niño’s Havoc in California Is ‘Just the Beginning,’ Scientists Say",
+   "href": "https://www.nytimes.com/2026/12/31/climate/el-nino-atmospheric-river-extreme-weather.html",
    "source": "NYT"
   },
   {
-   "title": "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
-   "href": "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker",
+   "title": "2026 was the year that AI became impossible to ignore",
+   "href": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
    "source": "NPR"
   },
   {
@@ -67,8 +67,8 @@
    "source": "BBC"
   },
   {
-   "title": "Trump Weighs New Round of Major Strikes Against Iran",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
+   "title": "New Year’s Plans Scrapped as Strong Rains Drench California",
+   "href": "https://www.nytimes.com/2026/12/31/weather/california-storm-los-angeles.html",
    "source": "NYT"
   }
  ],
