@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T17:44-08:00",
- "date": "2026-12-30",
- "date_line": "Wednesday · December 30 2026",
+ "updated": "2026-12-31T01:30-08:00",
+ "date": "2026-12-31",
+ "date_line": "Thursday · December 31 2026",
  "weather": {
-  "high": 59,
+  "high": 56,
   "low": 45,
-  "summary": "Chance Light Rain",
+  "summary": "Tomorrow · Light Rain Likely",
   "icon": "rain"
  },
  "stock": {
@@ -15,9 +15,9 @@
   "dir": "down",
   "session": "Close",
   "after": {
-   "label": "After hours",
-   "price": "339.84",
-   "change_pct": "-0.04%",
+   "label": "Pre-market",
+   "price": "338.73",
+   "change_pct": "-0.37%",
    "dir": "down"
   }
  },
@@ -28,10 +28,10 @@
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Trump Weighing New Round of Major Strikes Against Iran",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
+   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html",
    "source": "NYT"
   },
   {
@@ -49,17 +49,17 @@
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Weighs New Round of Major Strikes Against Iran",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump Weighing New Round of Major Strikes Against Iran",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
+   "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
+   "href": "https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html",
    "source": "NYT"
   },
   {
@@ -73,8 +73,8 @@
    "source": "BBC"
   },
   {
-   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
+   "title": "Trump Weighs New Round of Major Strikes Against Iran",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
    "source": "NYT"
   }
  ],
