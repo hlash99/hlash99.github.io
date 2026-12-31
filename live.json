@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T13:26-08:00",
+ "updated": "2026-12-30T17:44-08:00",
  "date": "2026-12-30",
  "date_line": "Wednesday · December 30 2026",
  "weather": {
   "high": 59,
   "low": 45,
-  "summary": "Light Rain Likely",
+  "summary": "Chance Light Rain",
   "icon": "rain"
  },
  "stock": {
@@ -16,9 +16,9 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "340.00",
-   "change_pct": "+0.01%",
-   "dir": "up"
+   "price": "339.84",
+   "change_pct": "-0.04%",
+   "dir": "down"
   }
  },
  "cars": [
@@ -28,53 +28,53 @@
  ],
  "items": [
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Weighing New Round of Major Strikes Against Iran",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "California will ring in the New Year with heavy rain and snow",
-   "href": "https://www.npr.org/2026/12/30/nx-s1-6096153/california-rain-flooding-extreme-weather",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
+   "href": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
-   "href": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "title": "Wallace & Gromit's Nick Park, Strictly's Shirley Ballas and F1 star Lando Norris lead New Year Honours list",
+   "href": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
    "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
+   "title": "Trump Weighing New Round of Major Strikes Against Iran",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html",
    "source": "NYT"
   },
   {
-   "title": "California will ring in the New Year with heavy rain and snow",
-   "href": "https://www.npr.org/2026/12/30/nx-s1-6096153/california-rain-flooding-extreme-weather",
+   "title": "Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows",
+   "href": "https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch",
    "source": "NPR"
   },
   {
-   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
-   "href": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+   "title": "Wallace & Gromit's Nick Park, Strictly's Shirley Ballas and F1 star Lando Norris lead New Year Honours list",
+   "href": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "The D.S.A. Extols the Cuban Government, and Some Democrats Wince",
-   "href": "https://www.nytimes.com/2026/12/30/us/politics/dsa-cuban-government-statement.html",
+   "title": "Chinese Intelligence Used WilmerHale Lawyer to Target U.S. Diplomats With Sex",
+   "href": "https://www.nytimes.com/2026/12/30/us/politics/china-spying-wilmerhale-lawyer.html",
    "source": "NYT"
   }
  ],
