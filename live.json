@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T19:26-08:00",
- "date": "2026-12-31",
- "date_line": "Thursday · December 31 2026",
+ "updated": "2027-01-01T01:51-08:00",
+ "date": "2027-01-01",
+ "date_line": "Friday · January 1 2027",
  "weather": {
   "high": 53,
   "low": 41,
@@ -35,10 +35,10 @@
    "source": "NYT"
   },
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain",
-   "href": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Morning news brief",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
    "source": "NPR"
   },
   {
@@ -49,11 +49,11 @@
    "source": "BBC"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Energy bills rise for millions as new price cap kicks in",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "California high court rejects governor's request to commute hundreds of death row sentences",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
+   "source": "NPR"
   }
  ],
  "news": [
@@ -63,8 +63,8 @@
    "source": "NYT"
   },
   {
-   "title": "Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain",
-   "href": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
+   "title": "Morning news brief",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
    "source": "NPR"
   },
   {
@@ -73,9 +73,9 @@
    "source": "BBC"
   },
   {
-   "title": "Energy bills rise for millions as new price cap kicks in",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "California high court rejects governor's request to commute hundreds of death row sentences",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
+   "source": "NPR"
   }
  ],
  "alerts": {},
@@ -112,7 +112,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "corvetteforum"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
