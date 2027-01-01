@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:26-08:00",
+ "updated": "2026-12-31T17:55-08:00",
  "date": "2026-12-31",
  "date_line": "Thursday · December 31 2026",
  "weather": {
@@ -16,8 +16,8 @@
   "session": "Close",
   "after": {
    "label": "After hours",
-   "price": "336.95",
-   "change_pct": "-0.11%",
+   "price": "337.01",
+   "change_pct": "-0.09%",
    "dir": "down"
   }
  },
@@ -28,55 +28,54 @@
  ],
  "items": [
   {
-   "kind": "local",
-   "label": "LOCAL",
-   "title": "El Niño’s Havoc in California Is ‘Just the Beginning,’ Scientists Say",
-   "href": "https://www.nytimes.com/2026/12/31/climate/el-nino-atmospheric-river-extreme-weather.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War",
+   "href": "https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html",
    "source": "NYT"
   },
   {
-   "kind": "tech",
-   "label": "TECH",
-   "title": "2026 was the year that AI became impossible to ignore",
-   "href": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain",
+   "href": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-   "href": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "31 dead"
+   "title": "Watch: Fireworks, drones and bell tolling at new year celebrations across the world",
+   "href": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "California Faces Flooding as Storm Disrupts New Years Plans",
-   "href": "https://www.nytimes.com/2026/12/31/weather/california-storm-los-angeles.html",
-   "source": "NYT"
+   "kind": "world",
+   "label": "WORLD",
+   "title": "Energy bills rise for millions as new price cap kicks in",
+   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "El Niño’s Havoc in California Is ‘Just the Beginning,’ Scientists Say",
-   "href": "https://www.nytimes.com/2026/12/31/climate/el-nino-atmospheric-river-extreme-weather.html",
+   "title": "Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War",
+   "href": "https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html",
    "source": "NYT"
   },
   {
-   "title": "2026 was the year that AI became impossible to ignore",
-   "href": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+   "title": "Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain",
+   "href": "https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval",
    "source": "NPR"
   },
   {
-   "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-   "href": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: Fireworks, drones and bell tolling at new year celebrations across the world",
+   "href": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "California Faces Flooding as Storm Disrupts New Years Plans",
-   "href": "https://www.nytimes.com/2026/12/31/weather/california-storm-los-angeles.html",
-   "source": "NYT"
+   "title": "Energy bills rise for millions as new price cap kicks in",
+   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "alerts": {},
