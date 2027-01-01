@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T07:20-08:00",
+ "updated": "2027-01-01T13:22-08:00",
  "date": "2027-01-01",
  "date_line": "Friday · January 1 2027",
  "weather": {
   "high": 53,
-  "low": 42,
+  "low": 41,
   "summary": "Chance Light Rain",
   "icon": "rain"
  },
@@ -28,11 +28,18 @@
  ],
  "items": [
   {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "A New Dilemma for Republicans in Congress: Cooperate or Capitulate",
-   "href": "https://www.nytimes.com/2027/01/01/us/republicans-majority-democrats.html",
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "During California Storm, Altadena Tornado Flips a Trailer With Its Owner Still Inside",
+   "href": "https://www.nytimes.com/2027/01/01/us/california-altadena-storm-tornado-trailer.html",
    "source": "NYT"
+  },
+  {
+   "kind": "weather",
+   "label": "WEATHER",
+   "title": "Storm Eric brings snow and ice for parts of the UK",
+   "href": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "world",
@@ -48,20 +55,18 @@
    "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
    "source": "BBC",
    "stat": "26%"
-  },
-  {
-   "kind": "politics",
-   "label": "POLITICS",
-   "title": "The Coming Collision Between Congress’s Wish List and Social Security",
-   "href": "https://www.nytimes.com/2027/01/01/business/congress-social-security-benefits.html",
-   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "A New Dilemma for Republicans in Congress: Cooperate or Capitulate",
-   "href": "https://www.nytimes.com/2027/01/01/us/republicans-majority-democrats.html",
+   "title": "During California Storm, Altadena Tornado Flips a Trailer With Its Owner Still Inside",
+   "href": "https://www.nytimes.com/2027/01/01/us/california-altadena-storm-tornado-trailer.html",
    "source": "NYT"
+  },
+  {
+   "title": "Storm Eric brings snow and ice for parts of the UK",
+   "href": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
@@ -72,11 +77,6 @@
    "title": "Energy bills rise for millions as price cap jumps by 26%",
    "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
-  },
-  {
-   "title": "The Coming Collision Between Congress’s Wish List and Social Security",
-   "href": "https://www.nytimes.com/2027/01/01/business/congress-social-security-benefits.html",
-   "source": "NYT"
   }
  ],
  "alerts": {},
