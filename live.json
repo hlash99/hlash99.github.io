@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01T01:51-08:00",
+ "updated": "2027-01-01T07:20-08:00",
  "date": "2027-01-01",
  "date_line": "Friday · January 1 2027",
  "weather": {
   "high": 53,
-  "low": 41,
-  "summary": "Tomorrow · Chance Light Rain",
+  "low": 42,
+  "summary": "Chance Light Rain",
   "icon": "rain"
  },
  "stock": {
@@ -30,52 +30,53 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War",
-   "href": "https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html",
+   "title": "A New Dilemma for Republicans in Congress: Cooperate or Capitulate",
+   "href": "https://www.nytimes.com/2027/01/01/us/republicans-majority-democrats.html",
    "source": "NYT"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Morning news brief",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
+   "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Watch: Fireworks, drones and bell tolling at new year celebrations across the world",
-   "href": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
+   "title": "Energy bills rise for millions as price cap jumps by 26%",
+   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC",
+   "stat": "26%"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "California high court rejects governor's request to commute hundreds of death row sentences",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
-   "source": "NPR"
+   "title": "The Coming Collision Between Congress’s Wish List and Social Security",
+   "href": "https://www.nytimes.com/2027/01/01/business/congress-social-security-benefits.html",
+   "source": "NYT"
   }
  ],
  "news": [
   {
-   "title": "Trump to Raise Tariffs on Canadian Cars, Reigniting Trade War",
-   "href": "https://www.nytimes.com/2026/12/31/business/trump-canadian-tariffs-cars.html",
+   "title": "A New Dilemma for Republicans in Congress: Cooperate or Capitulate",
+   "href": "https://www.nytimes.com/2027/01/01/us/republicans-majority-democrats.html",
    "source": "NYT"
   },
   {
-   "title": "Morning news brief",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
+   "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center",
    "source": "NPR"
   },
   {
-   "title": "Watch: Fireworks, drones and bell tolling at new year celebrations across the world",
-   "href": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
+   "title": "Energy bills rise for millions as price cap jumps by 26%",
+   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "California high court rejects governor's request to commute hundreds of death row sentences",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
-   "source": "NPR"
+   "title": "The Coming Collision Between Congress’s Wish List and Social Security",
+   "href": "https://www.nytimes.com/2027/01/01/business/congress-social-security-benefits.html",
+   "source": "NYT"
   }
  ],
  "alerts": {},
@@ -112,9 +113,7 @@
   }
  ],
  "parcels": [],
- "stale": [
-  "corvetteforum"
- ],
+ "stale": [],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
