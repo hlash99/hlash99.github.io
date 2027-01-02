@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01T13:22-08:00",
+ "updated": "2027-01-01T18:42-08:00",
  "date": "2027-01-01",
  "date_line": "Friday · January 1 2027",
  "weather": {
-  "high": 53,
+  "high": 55,
   "low": 41,
-  "summary": "Chance Light Rain",
+  "summary": "Tomorrow · Slight Chance Light Rai",
   "icon": "rain"
  },
  "stock": {
@@ -28,54 +28,53 @@
  ],
  "items": [
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "During California Storm, Altadena Tornado Flips a Trailer With Its Owner Still Inside",
-   "href": "https://www.nytimes.com/2027/01/01/us/california-altadena-storm-tornado-trailer.html",
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Trump Cites Iran’s Conduct and Diplomatic Failures in Announcing the New Strikes",
+   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/trump-iran-strikes-diplomatic-failures.html",
    "source": "NYT"
   },
   {
-   "kind": "weather",
-   "label": "WEATHER",
-   "title": "Storm Eric brings snow and ice for parts of the UK",
-   "href": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center",
+   "kind": "sports",
+   "label": "SPORTS",
+   "title": "Rose Bowl Game postponed as severe weather pummels Southern California",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
    "source": "NPR"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "Energy bills rise for millions as price cap jumps by 26%",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC",
-   "stat": "26%"
+   "title": "Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran",
+   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html",
+   "source": "NYT"
+  },
+  {
+   "kind": "world",
+   "label": "WORLD",
+   "title": "'We're hearing sirens sound' - BBC reporter in Jerusalem",
+   "href": "https://www.bbc.co.uk/news/videos/cw8dd17gjn0jo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   }
  ],
  "news": [
   {
-   "title": "During California Storm, Altadena Tornado Flips a Trailer With Its Owner Still Inside",
-   "href": "https://www.nytimes.com/2027/01/01/us/california-altadena-storm-tornado-trailer.html",
+   "title": "Trump Cites Iran’s Conduct and Diplomatic Failures in Announcing the New Strikes",
+   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/trump-iran-strikes-diplomatic-failures.html",
    "source": "NYT"
   },
   {
-   "title": "Storm Eric brings snow and ice for parts of the UK",
-   "href": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC"
-  },
-  {
-   "title": "Reporter's Notebook: Looking back at the year that upended the Kennedy Center",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6098035/reporters-notebook-looking-back-at-the-year-that-upended-the-kennedy-center",
+   "title": "Rose Bowl Game postponed as severe weather pummels Southern California",
+   "href": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
    "source": "NPR"
   },
   {
-   "title": "Energy bills rise for millions as price cap jumps by 26%",
-   "href": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+   "title": "Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran",
+   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html",
+   "source": "NYT"
+  },
+  {
+   "title": "'We're hearing sirens sound' - BBC reporter in Jerusalem",
+   "href": "https://www.bbc.co.uk/news/videos/cw8dd17gjn0jo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   }
  ],
