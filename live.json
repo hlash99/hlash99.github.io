@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T19:26-08:00",
- "date": "2027-01-01",
- "date_line": "Friday · January 1 2027",
+ "updated": "2027-01-02T02:29-08:00",
+ "date": "2027-01-02",
+ "date_line": "Saturday · January 2 2027",
  "weather": {
   "high": 55,
   "low": 41,
-  "summary": "Tomorrow · Slight Chance Light Rai",
-  "icon": "rain"
+  "summary": "Tomorrow · Mostly Sunny",
+  "icon": "partly"
  },
  "stock": {
   "symbol": "AAPL",
@@ -35,24 +35,24 @@
    "source": "NYT"
   },
   {
-   "kind": "sports",
-   "label": "SPORTS",
-   "title": "Rose Bowl Game postponed as severe weather pummels Southern California",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
+   "kind": "world",
+   "label": "WORLD",
+   "title": "The FDA says estrogen patches are available. Women hunting for them beg to differ",
+   "href": "https://www.npr.org/2027/01/02/nx-s1-6097375/estrogen-patch-estradiol-menopause-fda-shortage",
    "source": "NPR"
   },
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-   "href": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+   "href": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
    "kind": "world",
    "label": "WORLD",
-   "title": "'We're hearing sirens sound' - BBC reporter in Jerusalem",
-   "href": "https://www.bbc.co.uk/news/videos/cw8dd17gjn0jo?at_medium=RSS&at_campaign=rss",
+   "title": "What we know about US and Israel's latest strikes on Iran",
+   "href": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   }
  ],
@@ -63,18 +63,18 @@
    "source": "NYT"
   },
   {
-   "title": "Rose Bowl Game postponed as severe weather pummels Southern California",
-   "href": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
+   "title": "The FDA says estrogen patches are available. Women hunting for them beg to differ",
+   "href": "https://www.npr.org/2027/01/02/nx-s1-6097375/estrogen-patch-estradiol-menopause-fda-shortage",
    "source": "NPR"
   },
   {
-   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-   "href": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+   "href": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   },
   {
-   "title": "'We're hearing sirens sound' - BBC reporter in Jerusalem",
-   "href": "https://www.bbc.co.uk/news/videos/cw8dd17gjn0jo?at_medium=RSS&at_campaign=rss",
+   "title": "What we know about US and Israel's latest strikes on Iran",
+   "href": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
    "source": "BBC"
   }
  ],
@@ -112,7 +112,9 @@
   }
  ],
  "parcels": [],
- "stale": [],
+ "stale": [
+  "dupont_evo"
+ ],
  "first_seen": {
   "JH4NA2160VT000148": "2000-01-01",
   "ZFF68NHA4D0190471": "2000-01-01",
