@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:42-08:00",
+ "updated": "2027-01-01T19:26-08:00",
  "date": "2027-01-01",
  "date_line": "Friday · January 1 2027",
  "weather": {
@@ -30,8 +30,8 @@
   {
    "kind": "politics",
    "label": "POLITICS",
-   "title": "Trump Cites Iran’s Conduct and Diplomatic Failures in Announcing the New Strikes",
-   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/trump-iran-strikes-diplomatic-failures.html",
+   "title": "Facing a New Political Order, Trump Shows That He Can Still Set the Agenda",
+   "href": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-war-power.html",
    "source": "NYT"
   },
   {
@@ -42,11 +42,11 @@
    "source": "NPR"
   },
   {
-   "kind": "world",
-   "label": "WORLD",
-   "title": "Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran",
-   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html",
-   "source": "NYT"
+   "kind": "politics",
+   "label": "POLITICS",
+   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "href": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "kind": "world",
@@ -58,8 +58,8 @@
  ],
  "news": [
   {
-   "title": "Trump Cites Iran’s Conduct and Diplomatic Failures in Announcing the New Strikes",
-   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/trump-iran-strikes-diplomatic-failures.html",
+   "title": "Facing a New Political Order, Trump Shows That He Can Still Set the Agenda",
+   "href": "https://www.nytimes.com/2027/01/01/us/politics/trump-iran-war-power.html",
    "source": "NYT"
   },
   {
@@ -68,9 +68,9 @@
    "source": "NPR"
   },
   {
-   "title": "Eisenkot to Israelis: Prepare for ‘Challenging Days’ of War With Iran",
-   "href": "https://www.nytimes.com/2027/01/01/world/middleeast/iran-war-eisenkot-warning.html",
-   "source": "NYT"
+   "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+   "href": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC"
   },
   {
    "title": "'We're hearing sirens sound' - BBC reporter in Jerusalem",
