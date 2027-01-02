@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-01T07:20-08:00",
+ "updated": "2027-01-01T19:25-08:00",
  "date": "2027-01-01",
  "date_line": "Friday · January 1 2027",
  "weather": {
   "high": 53,
-  "low": 42,
-  "icon": "rain",
-  "summary": "Chance of rain"
+  "low": 41,
+  "icon": "partly",
+  "summary": "Partly sunny"
  },
  "stock": {
   "symbol": "AAPL",
